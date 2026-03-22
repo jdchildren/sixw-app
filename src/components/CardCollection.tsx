@@ -103,6 +103,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           </div>
 
           {/* Hidden A4 print area */}
+          {/* Hidden A4 print area – columns × columns grid */}
           <div className="overflow-hidden" style={{ height: 0 }}>
             <div
               ref={printRef}
@@ -113,29 +114,33 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 padding: '32px',
                 display: 'grid',
                 gridTemplateColumns: `repeat(${columns}, 1fr)`,
-                gap: '16px',
-                alignContent: 'start',
+                gridTemplateRows: `repeat(${columns}, 1fr)`,
+                gap: columns === 2 ? '20px' : columns === 3 ? '16px' : '12px',
               }}
             >
-              {cards.map(card => (
+              {cards.slice(0, columns * columns).map(card => (
                 <div key={card.id} style={{
                   border: '2px solid hsl(340, 75%, 85%)',
                   borderRadius: '16px',
-                  padding: '16px',
+                  padding: columns === 2 ? '20px' : columns === 3 ? '14px' : '10px',
                   background: '#fff',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  aspectRatio: '3/4',
                 }}>
                   <img src={card.imageUrl} alt={card.sentence} style={{
                     width: '80%',
                     objectFit: 'contain',
                     borderRadius: '12px',
-                    marginBottom: '12px',
+                    marginBottom: columns === 2 ? '16px' : '10px',
                   }} />
-                  <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '20px', fontFamily: 'Jua, Noto Sans KR, sans-serif' }}>{card.sentence}</p>
+                  <p style={{
+                    textAlign: 'center',
+                    fontWeight: 700,
+                    fontSize: columns === 2 ? '24px' : columns === 3 ? '18px' : '14px',
+                    fontFamily: 'Jua, Noto Sans KR, sans-serif',
+                  }}>{card.sentence}</p>
                 </div>
               ))}
             </div>
