@@ -97,7 +97,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   <X className="w-4 h-4" />
                 </button>
                 <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1" />
-                <p className="text-center font-bold text-lg leading-tight">{card.sentence}</p>
+                <p className="text-center font-bold text-xl leading-tight">{card.sentence}</p>
               </div>
             ))}
           </div>
@@ -139,7 +139,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   <p style={{
                     textAlign: 'center',
                     fontWeight: 700,
-                    fontSize: columns === 2 ? '28px' : columns === 3 ? '22px' : '16px',
+                    fontSize: columns === 2 ? '34px' : columns === 3 ? '26px' : '20px',
                     fontFamily: 'Jua, Noto Sans KR, sans-serif',
                     lineHeight: 1.2,
                     whiteSpace: 'nowrap',
