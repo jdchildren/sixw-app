@@ -1,12 +1,11 @@
 import { useState, useCallback } from 'react';
 import { BookOpen } from 'lucide-react';
-import { SentenceCard, loadWords, loadLinks, SentenceLink, WordItem } from '@/lib/cardStore';
+import { SentenceCard } from '@/lib/cardStore';
+import { sampleWords, sampleLinks } from '@/lib/sampleData';
 import SentenceBuilder from '@/components/SentenceBuilder';
 import CardCollection from '@/components/CardCollection';
 
 export default function Index() {
-  const [words] = useState<WordItem[]>(loadWords);
-  const [links] = useState<SentenceLink[]>(loadLinks);
   const [cards, setCards] = useState<SentenceCard[]>([]);
 
   const addCard = useCallback((card: Omit<SentenceCard, 'id'>) => {
@@ -32,12 +31,10 @@ export default function Index() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
-        {/* Sentence builder */}
         <section>
-          <SentenceBuilder words={words} links={links} onAddCard={addCard} />
+          <SentenceBuilder words={sampleWords} links={sampleLinks} onAddCard={addCard} />
         </section>
 
-        {/* Card collection */}
         {cards.length > 0 && (
           <section>
             <CardCollection cards={cards} onRemove={removeCard} />

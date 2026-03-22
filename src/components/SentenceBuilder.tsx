@@ -13,9 +13,9 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
 
-  const subjects = words.filter(w => w.category === 'subject');
+  const subjects = words.filter(w => w.category === 'subject').sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
-  // 주어 선택 시 → 해당 주어에 연결된 목적어만
+  // 주어 선택 시 → 해당 주어에 연결된 목적어만 (가나다순)
   const availableObjectIds = subjectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId).map(l => l.objectId))]
     : [];
