@@ -215,7 +215,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         addCanvasToPdf(firstCanvas, true);
 
         for (let i = 1; i < pages.length; i++) {
-          const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
+          const canvas = await renderPageToCanvas(pages[i], layout);
           addCanvasToPdf(canvas, false);
         }
 
