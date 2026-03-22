@@ -26,59 +26,126 @@ function toDataURL(src: string): Promise<string> {
   });
 }
 
+/** 카드 배열을 페이지 단위로 분할 */
+function chunkArray<T>(arr: T[], size: number): T[][] {
+  const chunks: T[][] = [];
+  for (let i = 0; i < arr.length; i += size) {
+    chunks.push(arr.slice(i, i + size));
+  }
+  return chunks;
+}
+
+/** 오프스크린 페이지를 렌더링하고 캡쳐 */
+async function renderPageToCanvas(
+  pageCards: SentenceCard[],
+  columns: number,
+  fontSize: number,
+): Promise<HTMLCanvasElement> {
+  const container = document.createElement('div');
+  container.style.cssText = `
+    position: fixed; left: -9999px; top: 0;
+    width: 794px; padding: 32px; background: #ffffff;
+    display: grid;
+    grid-template-columns: repeat(${columns}, 1fr);
+    gap: ${columns === 2 ? '20px' : columns === 3 ? '16px' : '12px'};
+  `;
+
+  // base64 변환을 먼저 수행
+  const dataUrls = await Promise.all(
+    pageCards.map(card => toDataURL(card.imageUrl).catch(() => card.imageUrl))
+  );
+
+  pageCards.forEach((card, i) => {
+    const cell = document.createElement('div');
+    cell.style.cssText = `
+      border: 2px solid hsl(340, 75%, 85%);
+      border-radius: 16px; padding: 8px; background: #fff;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; aspect-ratio: 3/4; overflow: hidden;
+    `;
+
+    const img = document.createElement('img');
+    img.src = dataUrls[i];
+    img.style.cssText = `
+      width: 95%; flex: 1; object-fit: contain;
+      border-radius: 12px; margin-bottom: 4px; min-height: 0;
+    `;
+
+    const p = document.createElement('p');
+    p.textContent = card.sentence;
+    p.style.cssText = `
+      text-align: center; font-weight: 700;
+      font-size: ${fontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
+      line-height: 1.2; white-space: nowrap;
+    `;
+
+    cell.appendChild(img);
+    cell.appendChild(p);
+    container.appendChild(cell);
+  });
+
+  document.body.appendChild(container);
+
+  // 이미지 로드 대기
+  await new Promise(r => setTimeout(r, 200));
+
+  const canvas = await html2canvas(container, {
+    scale: 2,
+    backgroundColor: '#ffffff',
+    useCORS: true,
+    allowTaint: true,
+  });
+
+  document.body.removeChild(container);
+  return canvas;
+}
+
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
   const [columns, setColumns] = useState(3);
   const [downloading, setDownloading] = useState(false);
-  const gridRef = useRef<HTMLDivElement>(null);
+
+  const perPage = columns * columns;
+  const fontSize = columns === 2 ? 34 : columns === 3 ? 26 : 20;
 
   const downloadAs = async (format: 'png' | 'pdf') => {
-    if (!gridRef.current || cards.length === 0) return;
+    if (cards.length === 0) return;
     setDownloading(true);
     try {
-      // 이미지를 모두 base64로 변환
-      const imgs = gridRef.current.querySelectorAll('img');
-      const originals: string[] = [];
-      await Promise.all(
-        Array.from(imgs).map(async (img) => {
-          originals.push(img.src);
-          try {
-            img.src = await toDataURL(img.src);
-          } catch {
-            // 변환 실패 시 원본 유지
-          }
-        })
-      );
-
-      // 삭제 버튼 숨기기
-      const removeButtons = gridRef.current.querySelectorAll('[data-remove-btn]');
-      removeButtons.forEach(btn => (btn as HTMLElement).style.display = 'none');
-
-      await new Promise(r => setTimeout(r, 100));
-
-      const canvas = await html2canvas(gridRef.current, {
-        scale: 2,
-        backgroundColor: '#ffffff',
-        useCORS: true,
-        allowTaint: true,
-      });
-
-      // 원본 복원
-      Array.from(imgs).forEach((img, i) => { img.src = originals[i]; });
-      removeButtons.forEach(btn => (btn as HTMLElement).style.display = '');
+      const pages = chunkArray(cards, perPage);
 
       if (format === 'png') {
-        const link = document.createElement('a');
-        link.download = '문장카드.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+        for (let i = 0; i < pages.length; i++) {
+          const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
+          const link = document.createElement('a');
+          link.download = pages.length === 1
+            ? '문장카드.png'
+            : `문장카드_${i + 1}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          // 브라우저 다운로드 간 약간의 딜레이
+          if (i < pages.length - 1) await new Promise(r => setTimeout(r, 500));
+        }
       } else {
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
         const pdf = new jsPDF({
-          orientation: canvas.width > canvas.height ? 'landscape' : 'portrait',
+          orientation: 'portrait',
           unit: 'px',
-          format: [canvas.width, canvas.height],
+          format: [firstCanvas.width, firstCanvas.height],
         });
-        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
+        pdf.addImage(
+          firstCanvas.toDataURL('image/jpeg', 0.95),
+          'JPEG', 0, 0, firstCanvas.width, firstCanvas.height,
+        );
+
+        for (let i = 1; i < pages.length; i++) {
+          const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
+          pdf.addPage([canvas.width, canvas.height]);
+          pdf.addImage(
+            canvas.toDataURL('image/jpeg', 0.95),
+            'JPEG', 0, 0, canvas.width, canvas.height,
+          );
+        }
+
         pdf.save('문장카드.pdf');
       }
     } finally {
@@ -86,11 +153,13 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
     }
   };
 
+  const totalPages = Math.ceil(cards.length / perPage);
+
   return (
     <div className="rounded-2xl border-2 border-accent/20 bg-card p-6 card-shadow">
       <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
         <h2 className="font-bold text-xl">
-          선택한 카드 🃏 <span className="text-muted-foreground font-normal text-base">({cards.length}장)</span>
+          선택한 카드 🃏 <span className="text-muted-foreground font-normal text-base">({cards.length}장{totalPages > 1 ? ` · ${totalPages}페이지` : ''})</span>
         </h2>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
@@ -128,19 +197,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         </div>
       ) : (
         <div
-          ref={gridRef}
           className="grid gap-4"
-          style={{
-            gridTemplateColumns: `repeat(${columns}, 1fr)`,
-            backgroundColor: '#ffffff',
-            padding: '8px',
-            borderRadius: '12px',
-          }}
+          style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
         >
           {cards.map(card => (
             <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
               <button
-                data-remove-btn
                 onClick={() => onRemove(card.id)}
                 className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
               >
