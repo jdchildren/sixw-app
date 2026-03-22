@@ -72,11 +72,17 @@ async function renderPageToCanvas(
       justify-content: center; box-sizing: border-box;
     `;
 
+    const imgWrapper = document.createElement('div');
+    const imgHeight = cellHeight - fontSize - 40; // padding + text + margins
+    imgWrapper.style.cssText = `
+      width: 95%; height: ${imgHeight}px;
+      display: flex; align-items: center; justify-content: center;
+    `;
     const img = document.createElement('img');
     img.src = dataUrls[i];
     img.style.cssText = `
-      width: 95%; flex: 1; object-fit: contain;
-      border-radius: 12px; margin-bottom: 4px; min-height: 0;
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      border-radius: 12px;
     `;
 
     const p = document.createElement('p');
