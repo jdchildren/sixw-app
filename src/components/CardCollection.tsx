@@ -35,27 +35,39 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
   return chunks;
 }
 
+type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string };
+
+const LAYOUTS: GridLayout[] = [
+  { cols: 2, rows: 2, perPage: 4, fontSize: 26, label: '2×2 (4장)' },
+  { cols: 3, rows: 3, perPage: 9, fontSize: 22, label: '3×3 (9장)' },
+  { cols: 4, rows: 2, perPage: 8, fontSize: 16, label: '4×2 (8장)' },
+];
+
 /** 오프스크린 페이지를 렌더링하고 캡쳐 */
 async function renderPageToCanvas(
   pageCards: SentenceCard[],
-  columns: number,
-  fontSize: number,
+  layout: GridLayout,
 ): Promise<HTMLCanvasElement> {
-  const gap = columns === 2 ? 16 : columns === 3 ? 12 : 8;
-  const pad = columns === 2 ? 32 : columns === 3 ? 24 : 16;
+  const { cols, rows, fontSize } = layout;
+  const gap = cols === 2 ? 16 : cols === 3 ? 12 : 8;
+  const pad = cols === 2 ? 32 : cols === 3 ? 24 : 16;
   const containerWidth = 794;
+  const containerHeight = 1123; // A4 비율
   const contentWidth = containerWidth - pad * 2;
-  const totalGap = gap * (columns - 1);
-  const cellWidth = Math.floor((contentWidth - totalGap) / columns);
-  const cellHeight = Math.floor(cellWidth * 4 / 3); // 3:4 비율
+  const contentHeight = containerHeight - pad * 2;
+  const totalGapX = gap * (cols - 1);
+  const totalGapY = gap * (rows - 1);
+  const cellWidth = Math.floor((contentWidth - totalGapX) / cols);
+  const cellHeight = Math.floor((contentHeight - totalGapY) / rows);
 
   const container = document.createElement('div');
   container.style.cssText = `
     position: absolute; left: -100000px; top: 0;
-    width: ${containerWidth}px; padding: ${pad}px; background: #ffffff;
+    width: ${containerWidth}px; height: ${containerHeight}px;
+    padding: ${pad}px; background: #ffffff;
     display: grid;
-    grid-template-columns: repeat(${columns}, ${cellWidth}px);
-    grid-auto-rows: ${cellHeight}px;
+    grid-template-columns: repeat(${cols}, ${cellWidth}px);
+    grid-template-rows: repeat(${rows}, ${cellHeight}px);
     gap: ${gap}px;
   `;
 
