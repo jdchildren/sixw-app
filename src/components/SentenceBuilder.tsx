@@ -14,7 +14,12 @@ export default function SentenceBuilder({ words, onAddCard }: SentenceBuilderPro
 
   const subjects = words.filter(w => w.category === 'subject');
   const objects = words.filter(w => w.category === 'object');
-  const verbs = words.filter(w => w.category === 'verb');
+  const allVerbs = words.filter(w => w.category === 'verb');
+
+  // 목적어가 선택되면 해당 목적어에 연결된 동사만 표시
+  const verbs = objectId
+    ? allVerbs.filter(v => (v.linkedObjectIds || []).includes(objectId))
+    : allVerbs;
 
   const subject = subjects.find(w => w.id === subjectId);
   const object = objects.find(w => w.id === objectId);
