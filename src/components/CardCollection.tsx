@@ -101,8 +101,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
-                <img src={card.imageUrl} alt={card.sentence} className="w-3/4 object-contain rounded-lg mb-3" />
-                <p className="text-center font-bold text-sm">{card.sentence}</p>
+                <img src={card.imageUrl} alt={card.sentence} className="w-4/5 object-contain rounded-lg mb-3" />
+                <p className="text-center font-bold text-base">{card.sentence}</p>
               </div>
             ))}
           </div>
@@ -135,12 +135,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   aspectRatio: '3/4',
                 }}>
                   <img src={card.imageUrl} alt={card.sentence} style={{
-                    width: '75%',
+                    width: '80%',
                     objectFit: 'contain',
                     borderRadius: '8px',
                     marginBottom: '12px',
                   }} />
-                  <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '16px', fontFamily: 'Noto Sans KR, sans-serif' }}>{card.sentence}</p>
+                  <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '20px', fontFamily: 'Noto Sans KR, sans-serif' }}>{card.sentence}</p>
                 </div>
               ))}
             </div>
