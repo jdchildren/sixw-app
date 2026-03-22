@@ -97,7 +97,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   <X className="w-4 h-4" />
                 </button>
                 <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1" />
-                <p className="text-center font-bold text-lg leading-tight">{card.sentence}</p>
+                <p className="text-center font-bold text-xl leading-tight">{card.sentence}</p>
               </div>
             ))}
           </div>
