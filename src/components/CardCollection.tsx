@@ -135,12 +135,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   aspectRatio: '3/4',
                 }}>
                   <img src={card.imageUrl} alt={card.sentence} style={{
-                    width: '75%',
+                    width: '80%',
                     objectFit: 'contain',
                     borderRadius: '8px',
                     marginBottom: '12px',
                   }} />
-                  <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '16px', fontFamily: 'Noto Sans KR, sans-serif' }}>{card.sentence}</p>
+                  <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '20px', fontFamily: 'Noto Sans KR, sans-serif' }}>{card.sentence}</p>
                 </div>
               ))}
             </div>
