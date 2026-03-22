@@ -19,15 +19,16 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
 
-  const filteredLinks = links.filter(l =>
-    (!subjectId || l.subjectId === subjectId) &&
-    (!objectId || l.objectId === objectId) &&
-    (!verbId || l.verbId === verbId)
+  // 각 드롭다운의 선택지는 "다른 두 필드"의 선택값만으로 필터링
+  const availableSubjectIds = new Set(
+    links.filter(l => (!objectId || l.objectId === objectId) && (!verbId || l.verbId === verbId)).map(l => l.subjectId)
   );
-
-  const availableSubjectIds = new Set(filteredLinks.map(l => l.subjectId));
-  const availableObjectIds = new Set(filteredLinks.map(l => l.objectId));
-  const availableVerbIds = new Set(filteredLinks.map(l => l.verbId));
+  const availableObjectIds = new Set(
+    links.filter(l => (!subjectId || l.subjectId === subjectId) && (!verbId || l.verbId === verbId)).map(l => l.objectId)
+  );
+  const availableVerbIds = new Set(
+    links.filter(l => (!subjectId || l.subjectId === subjectId) && (!objectId || l.objectId === objectId)).map(l => l.verbId)
+  );
 
   const subjects = words.filter(w => w.category === 'subject' && availableSubjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
   const objects = words.filter(w => w.category === 'object' && availableObjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
