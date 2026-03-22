@@ -49,7 +49,9 @@ async function renderPageToCanvas(
 
   const container = document.createElement('div');
   container.style.cssText = `
-    position: absolute; left: -9999px; top: 0;
+    position: fixed; left: 0; top: 0;
+    width: 794px; padding: 32px; background: #ffffff;
+    z-index: -9999; pointer-events: none; opacity: 0;
     width: 794px; padding: 32px; background: #ffffff;
     display: grid;
     grid-template-columns: repeat(${columns}, ${cellWidth}px);
