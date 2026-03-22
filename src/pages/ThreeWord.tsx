@@ -22,12 +22,12 @@ export default function ThreeWord() {
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
-            <BookOpen className="w-5 h-5 text-primary-foreground" />
-          </div>
+          <button onClick={() => navigate('/')} className="w-10 h-10 rounded-xl border flex items-center justify-center hover:bg-muted transition-colors active:scale-[0.97]">
+            <ArrowLeft className="w-5 h-5" />
+          </button>
           <div>
-            <h1 className="font-bold text-lg leading-tight">그림 문장 카드</h1>
-            <p className="text-xs text-muted-foreground">3어절 문장 만들기</p>
+            <h1 className="font-bold text-lg leading-tight">3어절 문장 카드</h1>
+            <p className="text-xs text-muted-foreground">누가 + 무엇을 + 해요</p>
           </div>
         </div>
       </header>
