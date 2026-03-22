@@ -122,7 +122,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 <div key={card.id} style={{
                   border: '2px solid hsl(340, 75%, 85%)',
                   borderRadius: '16px',
-                  padding: columns === 2 ? '20px' : columns === 3 ? '14px' : '10px',
+                  padding: '8px',
                   background: '#fff',
                   display: 'flex',
                   flexDirection: 'column',
@@ -130,16 +130,19 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   justifyContent: 'center',
                 }}>
                   <img src={card.imageUrl} alt={card.sentence} style={{
-                    width: '80%',
+                    width: '95%',
+                    flex: 1,
                     objectFit: 'contain',
                     borderRadius: '12px',
-                    marginBottom: columns === 2 ? '16px' : '10px',
+                    marginBottom: '4px',
                   }} />
                   <p style={{
                     textAlign: 'center',
                     fontWeight: 700,
-                    fontSize: columns === 2 ? '24px' : columns === 3 ? '18px' : '14px',
+                    fontSize: columns === 2 ? '28px' : columns === 3 ? '22px' : '16px',
                     fontFamily: 'Jua, Noto Sans KR, sans-serif',
+                    lineHeight: 1.2,
+                    whiteSpace: 'nowrap',
                   }}>{card.sentence}</p>
                 </div>
               ))}
