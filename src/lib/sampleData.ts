@@ -17,6 +17,7 @@ import foxHouseBuild from '@/assets/fox-house-build.png';
 import foxAppleEat from '@/assets/fox-apple-eat.png';
 import foxApplePeel from '@/assets/fox-apple-peel.png';
 import foxAppleWash from '@/assets/fox-apple-wash.png';
+import foxAppleGrind from '@/assets/fox-apple-grind.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
