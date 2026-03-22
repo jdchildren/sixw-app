@@ -89,15 +89,15 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
           >
             {cards.map(card => (
-              <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-background p-4 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
+              <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
                 <button
                   onClick={() => onRemove(card.id)}
-                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
                 >
                   <X className="w-4 h-4" />
                 </button>
-                <img src={card.imageUrl} alt={card.sentence} className="w-4/5 object-contain rounded-xl mb-3" />
-                <p className="text-center font-bold text-base">{card.sentence}</p>
+                <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1" />
+                <p className="text-center font-bold text-lg leading-tight">{card.sentence}</p>
               </div>
             ))}
           </div>
