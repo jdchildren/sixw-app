@@ -98,10 +98,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
-                <div className="flex gap-2 justify-center mb-2">
-                  {[card.subject, card.object, card.verb].map((w, i) => (
-                    <img key={i} src={w.imageUrl} alt={w.text} className="w-16 h-16 object-cover rounded-lg" />
-                  ))}
+                <div className="flex justify-center mb-2">
+                  <img src={card.imageUrl} alt={card.sentence} className="w-24 h-24 object-cover rounded-lg" />
                 </div>
                 <p className="text-center font-bold text-sm">{card.sentence}</p>
               </div>
