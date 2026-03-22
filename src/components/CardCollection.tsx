@@ -145,12 +145,11 @@ async function renderPageToCanvas(
 }
 
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
-  const [columns, setColumns] = useState(3);
+  const [layoutIdx, setLayoutIdx] = useState(1); // default 3×3
   const [downloading, setDownloading] = useState(false);
 
-  const perPage = columns * columns;
-  // 배열별 폰트 크기 (화면·다운로드 공통)
-  const fontSize = columns === 2 ? 26 : columns === 3 ? 22 : 16;
+  const layout = LAYOUTS[layoutIdx];
+  const { cols: columns, perPage, fontSize } = layout;
 
   const downloadAs = async (format: 'png' | 'pdf') => {
     if (cards.length === 0) return;
