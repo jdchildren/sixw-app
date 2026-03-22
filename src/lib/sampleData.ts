@@ -4,11 +4,14 @@ import rabbitAppleSpit from '@/assets/rabbit-apple-spit.png';
 import rabbitAppleGrind from '@/assets/rabbit-apple-grind.png';
 import rabbitAppleWash from '@/assets/rabbit-apple-wash.png';
 import rabbitAppleSplit from '@/assets/rabbit-apple-split.png';
+import rabbitAppleCut from '@/assets/rabbit-apple-cut.png';
 import bearAppleEat from '@/assets/bear-apple-eat.png';
 import bearAppleSpit from '@/assets/bear-apple-spit.png';
 import bearApplePeel from '@/assets/bear-apple-peel.png';
 import bearAppleWash from '@/assets/bear-apple-wash.png';
 import bearAppleGrind from '@/assets/bear-apple-grind.png';
+import bearAppleSplit from '@/assets/bear-apple-split.png';
+import bearAppleCut from '@/assets/bear-apple-cut.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -21,6 +24,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-grind', category: 'verb', text: '갈아요' },
   { id: 'verb-wash', category: 'verb', text: '씻어요' },
   { id: 'verb-split', category: 'verb', text: '쪼개요' },
+  { id: 'verb-cut', category: 'verb', text: '잘라요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -30,9 +34,12 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: rabbitAppleGrind },
   { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: rabbitAppleWash },
   { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-split', imageUrl: rabbitAppleSplit },
+  { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-cut', imageUrl: rabbitAppleCut },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-eat', imageUrl: bearAppleEat },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-spit', imageUrl: bearAppleSpit },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-peel', imageUrl: bearApplePeel },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: bearAppleWash },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: bearAppleGrind },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-split', imageUrl: bearAppleSplit },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-cut', imageUrl: bearAppleCut },
 ];
