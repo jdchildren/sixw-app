@@ -35,12 +35,12 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
   return chunks;
 }
 
-type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string };
+type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string; landscape: boolean };
 
 const LAYOUTS: GridLayout[] = [
-  { cols: 2, rows: 2, perPage: 4, fontSize: 26, label: '2×2 (4장)' },
-  { cols: 3, rows: 3, perPage: 9, fontSize: 22, label: '3×3 (9장)' },
-  { cols: 4, rows: 2, perPage: 8, fontSize: 16, label: '4×2 (8장)' },
+  { cols: 2, rows: 2, perPage: 4, fontSize: 26, label: '2×2 (4장)', landscape: false },
+  { cols: 3, rows: 3, perPage: 9, fontSize: 22, label: '3×3 (9장)', landscape: false },
+  { cols: 4, rows: 2, perPage: 8, fontSize: 16, label: '4×2 (8장)', landscape: true },
 ];
 
 /** 오프스크린 페이지를 렌더링하고 캡쳐 */
