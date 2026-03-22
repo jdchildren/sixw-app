@@ -23,6 +23,10 @@ export default function Index() {
     updateWords(words.filter(w => w.id !== id));
   }, [words, updateWords]);
 
+  const updateWord = useCallback((id: string, updates: Partial<WordItem>) => {
+    updateWords(words.map(w => w.id === id ? { ...w, ...updates } : w));
+  }, [words, updateWords]);
+
   const addCard = useCallback((card: Omit<SentenceCard, 'id'>) => {
     setCards(prev => [...prev, { ...card, id: crypto.randomUUID() }]);
   }, []);
@@ -51,7 +55,7 @@ export default function Index() {
           <h2 className="font-bold text-base mb-3 text-muted-foreground">1. 단어 등록</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {(['subject', 'object', 'verb'] as const).map(cat => (
-              <WordManager key={cat} category={cat} words={words} onAdd={addWord} onRemove={removeWord} />
+              <WordManager key={cat} category={cat} words={words} onAdd={addWord} onRemove={removeWord} onUpdate={updateWord} />
             ))}
           </div>
         </section>

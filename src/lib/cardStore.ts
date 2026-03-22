@@ -5,6 +5,7 @@ export interface WordItem {
   category: WordCategory;
   text: string;
   imageUrl: string; // base64 data URL
+  linkedObjectIds?: string[]; // 동사에만 사용: 연결된 목적어 ID 목록
 }
 
 export interface SentenceCard {
