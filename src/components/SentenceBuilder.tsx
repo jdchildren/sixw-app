@@ -13,19 +13,19 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
 
-  const subjects = words.filter(w => w.category === 'subject');
+  const subjects = words.filter(w => w.category === 'subject').sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
-  // 주어 선택 시 → 해당 주어에 연결된 목적어만
+  // 주어 선택 시 → 해당 주어에 연결된 목적어만 (가나다순)
   const availableObjectIds = subjectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId).map(l => l.objectId))]
     : [];
-  const objects = words.filter(w => w.category === 'object' && availableObjectIds.includes(w.id));
+  const objects = words.filter(w => w.category === 'object' && availableObjectIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
   // 주어+목적어 선택 시 → 해당 조합에 연결된 동사만
   const availableVerbIds = subjectId && objectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId && l.objectId === objectId).map(l => l.verbId))]
     : [];
-  const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.includes(w.id));
+  const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
   const subject = subjects.find(w => w.id === subjectId);
   const object = objects.find(w => w.id === objectId);
