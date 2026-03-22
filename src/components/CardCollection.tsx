@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { X, FileImage, FileText } from 'lucide-react';
+import { X, FileImage, FileText, Loader2 } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import { SentenceCard } from '@/lib/cardStore';
@@ -197,20 +197,28 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
               ))}
             </select>
           </div>
-          <button
-            onClick={() => downloadAs('png')}
-            disabled={cards.length === 0 || downloading}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-blue))] text-white text-sm font-bold disabled:opacity-40 btn-puffy"
-          >
-            <FileImage className="w-4 h-4" /> PNG
-          </button>
-          <button
-            onClick={() => downloadAs('pdf')}
-            disabled={cards.length === 0 || downloading}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-orange))] text-white text-sm font-bold disabled:opacity-40 btn-puffy"
-          >
-            <FileText className="w-4 h-4" /> PDF
-          </button>
+          {downloading ? (
+            <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-muted text-muted-foreground text-sm font-bold animate-pulse">
+              <Loader2 className="w-4 h-4 animate-spin" /> 다운로드 중...
+            </div>
+          ) : (
+            <>
+              <button
+                onClick={() => downloadAs('png')}
+                disabled={cards.length === 0}
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-blue))] text-white text-sm font-bold disabled:opacity-40 btn-puffy"
+              >
+                <FileImage className="w-4 h-4" /> PNG
+              </button>
+              <button
+                onClick={() => downloadAs('pdf')}
+                disabled={cards.length === 0}
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-orange))] text-white text-sm font-bold disabled:opacity-40 btn-puffy"
+              >
+                <FileText className="w-4 h-4" /> PDF
+              </button>
+            </>
+          )}
         </div>
       </div>
 
