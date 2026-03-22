@@ -162,29 +162,32 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
       } else {
         const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
-        const firstLandscape = firstCanvas.width > firstCanvas.height;
 
         const pdf = new jsPDF({
-          orientation: firstLandscape ? 'landscape' : 'portrait',
+          orientation: 'portrait',
           unit: 'mm',
           format: 'a4',
           compress: true,
         });
 
         const addCanvasToPdf = (canvas: HTMLCanvasElement, isFirstPage: boolean) => {
-          const landscape = canvas.width > canvas.height;
-          const pageW = landscape ? 297 : 210;
-          const pageH = landscape ? 210 : 297;
+          const pageW = 210;
+          const pageH = 297;
 
           if (!isFirstPage) {
-            pdf.addPage('a4', landscape ? 'landscape' : 'portrait');
+            pdf.addPage('a4', 'portrait');
           }
 
           const imageRatio = canvas.width / canvas.height;
-          const pageRatio = pageW / pageH;
+          let renderW = pageW;
+          let renderH = renderW / imageRatio;
 
-          const renderW = imageRatio > pageRatio ? pageW : pageH * imageRatio;
-          const renderH = imageRatio > pageRatio ? pageW / imageRatio : pageH;
+          // 가로폭 우선으로 채우되, 예외적으로 세로가 넘치면 축소
+          if (renderH > pageH) {
+            renderH = pageH;
+            renderW = renderH * imageRatio;
+          }
+
           const offsetX = (pageW - renderW) / 2;
           const offsetY = (pageH - renderH) / 2;
 
