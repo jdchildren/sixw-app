@@ -19,7 +19,7 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const availableObjectIds = subjectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId).map(l => l.objectId))]
     : [];
-  const objects = words.filter(w => w.category === 'object' && availableObjectIds.includes(w.id));
+  const objects = words.filter(w => w.category === 'object' && availableObjectIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
   // 주어+목적어 선택 시 → 해당 조합에 연결된 동사만
   const availableVerbIds = subjectId && objectId
