@@ -41,13 +41,20 @@ async function renderPageToCanvas(
   columns: number,
   fontSize: number,
 ): Promise<HTMLCanvasElement> {
+  const gap = columns === 2 ? 20 : columns === 3 ? 16 : 12;
+  const contentWidth = 794 - 64; // 32px padding each side
+  const totalGap = gap * (columns - 1);
+  const cellWidth = Math.floor((contentWidth - totalGap) / columns);
+  const cellHeight = Math.floor(cellWidth * 4 / 3); // 3:4 비율
+
   const container = document.createElement('div');
   container.style.cssText = `
-    position: fixed; left: -9999px; top: 0;
+    position: absolute; left: -9999px; top: 0;
     width: 794px; padding: 32px; background: #ffffff;
     display: grid;
-    grid-template-columns: repeat(${columns}, 1fr);
-    gap: ${columns === 2 ? '20px' : columns === 3 ? '16px' : '12px'};
+    grid-template-columns: repeat(${columns}, ${cellWidth}px);
+    grid-auto-rows: ${cellHeight}px;
+    gap: ${gap}px;
   `;
 
   // base64 변환을 먼저 수행
@@ -58,17 +65,24 @@ async function renderPageToCanvas(
   pageCards.forEach((card, i) => {
     const cell = document.createElement('div');
     cell.style.cssText = `
+      width: ${cellWidth}px; height: ${cellHeight}px;
       border: 2px solid hsl(340, 75%, 85%);
       border-radius: 16px; padding: 8px; background: #fff;
       display: flex; flex-direction: column; align-items: center;
-      justify-content: center; aspect-ratio: 3/4;
+      justify-content: center; box-sizing: border-box;
     `;
 
+    const imgWrapper = document.createElement('div');
+    const imgHeight = cellHeight - fontSize - 40; // padding + text + margins
+    imgWrapper.style.cssText = `
+      width: 95%; height: ${imgHeight}px;
+      display: flex; align-items: center; justify-content: center;
+    `;
     const img = document.createElement('img');
     img.src = dataUrls[i];
     img.style.cssText = `
-      width: 95%; flex: 1; object-fit: contain;
-      border-radius: 12px; margin-bottom: 4px; min-height: 0;
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      border-radius: 12px;
     `;
 
     const p = document.createElement('p');
@@ -79,7 +93,8 @@ async function renderPageToCanvas(
       line-height: 1.2; white-space: nowrap; padding-bottom: 8px;
     `;
 
-    cell.appendChild(img);
+    imgWrapper.appendChild(img);
+    cell.appendChild(imgWrapper);
     cell.appendChild(p);
     container.appendChild(cell);
   });
