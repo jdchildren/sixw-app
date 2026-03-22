@@ -12,6 +12,23 @@ interface CardCollectionProps {
 const A4_WIDTH_PX = 794;
 const A4_HEIGHT_PX = 1123;
 
+/** 이미지 URL을 base64 data URL로 변환 */
+function toDataURL(src: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      canvas.getContext('2d')!.drawImage(img, 0, 0);
+      resolve(canvas.toDataURL('image/png'));
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
   const [columns, setColumns] = useState(3);
   const [downloading, setDownloading] = useState(false);
@@ -21,11 +38,35 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
     if (!printRef.current || cards.length === 0) return;
     setDownloading(true);
     try {
+      // 이미지를 모두 base64로 변환
+      const imgs = printRef.current.querySelectorAll('img');
+      const originals: string[] = [];
+      await Promise.all(
+        Array.from(imgs).map(async (img) => {
+          originals.push(img.src);
+          try {
+            img.src = await toDataURL(img.src);
+          } catch {
+            // 변환 실패 시 원본 유지
+          }
+        })
+      );
+
+      // 잠시 대기하여 브라우저가 src 변경을 반영하도록
+      await new Promise(r => setTimeout(r, 100));
+
       const canvas = await html2canvas(printRef.current, {
         scale: 2,
         backgroundColor: '#ffffff',
         useCORS: true,
+        allowTaint: true,
       });
+
+      // 원본 src 복원
+      Array.from(imgs).forEach((img, i) => {
+        img.src = originals[i];
+      });
+
       if (format === 'png') {
         const link = document.createElement('a');
         link.download = '문장카드.png';
@@ -103,7 +144,6 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           </div>
 
           {/* Hidden A4 print area */}
-          {/* Hidden A4 print area – columns × columns grid */}
           <div className="overflow-hidden" style={{ height: 0 }}>
             <div
               ref={printRef}
@@ -128,6 +168,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  overflow: 'hidden',
                 }}>
                   <img src={card.imageUrl} alt={card.sentence} style={{
                     width: '95%',
@@ -135,6 +176,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                     objectFit: 'contain',
                     borderRadius: '12px',
                     marginBottom: '4px',
+                    minHeight: 0,
                   }} />
                   <p style={{
                     textAlign: 'center',
