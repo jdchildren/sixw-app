@@ -145,10 +145,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
 
         for (let i = 1; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
-          pdf.addPage([canvas.width, canvas.height]);
+          const pw = canvas.width / 2;
+          const ph = canvas.height / 2;
+          pdf.addPage([pw, ph]);
           pdf.addImage(
             canvas.toDataURL('image/jpeg', 0.95),
-            'JPEG', 0, 0, canvas.width, canvas.height,
+            'JPEG', 0, 0, pw, ph,
           );
         }
 
