@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
-import { BookOpen } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { BookOpen, ArrowLeft } from 'lucide-react';
 import { SentenceCard } from '@/lib/cardStore';
 import { sampleWords, sampleLinks } from '@/lib/sampleData';
 import SentenceBuilder from '@/components/SentenceBuilder';
