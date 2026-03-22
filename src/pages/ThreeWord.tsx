@@ -6,7 +6,8 @@ import { sampleWords, sampleLinks } from '@/lib/sampleData';
 import SentenceBuilder from '@/components/SentenceBuilder';
 import CardCollection from '@/components/CardCollection';
 
-export default function Index() {
+export default function ThreeWord() {
+  const navigate = useNavigate();
   const [cards, setCards] = useState<SentenceCard[]>([]);
 
   const addCard = useCallback((card: Omit<SentenceCard, 'id'>) => {
