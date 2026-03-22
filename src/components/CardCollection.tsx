@@ -35,12 +35,12 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
   return chunks;
 }
 
-type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string };
+type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string; landscape: boolean };
 
 const LAYOUTS: GridLayout[] = [
-  { cols: 2, rows: 2, perPage: 4, fontSize: 26, label: '2×2 (4장)' },
-  { cols: 3, rows: 3, perPage: 9, fontSize: 22, label: '3×3 (9장)' },
-  { cols: 4, rows: 2, perPage: 8, fontSize: 16, label: '4×2 (8장)' },
+  { cols: 2, rows: 2, perPage: 4, fontSize: 26, label: '2×2 (4장)', landscape: false },
+  { cols: 3, rows: 3, perPage: 9, fontSize: 22, label: '3×3 (9장)', landscape: false },
+  { cols: 4, rows: 2, perPage: 8, fontSize: 16, label: '4×2 (8장)', landscape: true },
 ];
 
 /** 오프스크린 페이지를 렌더링하고 캡쳐 */
@@ -48,11 +48,12 @@ async function renderPageToCanvas(
   pageCards: SentenceCard[],
   layout: GridLayout,
 ): Promise<HTMLCanvasElement> {
-  const { cols, rows, fontSize } = layout;
+  const { cols, rows, fontSize, landscape } = layout;
   const gap = cols === 2 ? 16 : cols === 3 ? 12 : 8;
   const pad = cols === 2 ? 32 : cols === 3 ? 24 : 16;
-  const containerWidth = 794;
-  const containerHeight = 1123; // A4 비율
+  // A4 비율: 세로 794×1123, 가로 1123×794
+  const containerWidth = landscape ? 1123 : 794;
+  const containerHeight = landscape ? 794 : 1123;
   const contentWidth = containerWidth - pad * 2;
   const contentHeight = containerHeight - pad * 2;
   const totalGapX = gap * (cols - 1);
@@ -174,26 +175,28 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
       } else {
         const firstCanvas = await renderPageToCanvas(pages[0], layout);
 
+        const isLandscape = layout.landscape;
+        const orientation = isLandscape ? 'landscape' : 'portrait';
+
         const pdf = new jsPDF({
-          orientation: 'portrait',
+          orientation,
           unit: 'mm',
           format: 'a4',
           compress: true,
         });
 
         const addCanvasToPdf = (canvas: HTMLCanvasElement, isFirstPage: boolean) => {
-          const pageW = 210;
-          const pageH = 297;
+          const pageW = isLandscape ? 297 : 210;
+          const pageH = isLandscape ? 210 : 297;
 
           if (!isFirstPage) {
-            pdf.addPage('a4', 'portrait');
+            pdf.addPage('a4', orientation);
           }
 
           const imageRatio = canvas.width / canvas.height;
           let renderW = pageW;
           let renderH = renderW / imageRatio;
 
-          // 가로폭 우선으로 채우되, 예외적으로 세로가 넘치면 축소
           if (renderH > pageH) {
             renderH = pageH;
             renderW = renderH * imageRatio;
