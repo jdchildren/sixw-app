@@ -9,9 +9,6 @@ interface CardCollectionProps {
   onRemove: (id: string) => void;
 }
 
-const A4_WIDTH_PX = 794;
-const A4_HEIGHT_PX = 1123;
-
 /** 이미지 URL을 base64 data URL로 변환 */
 function toDataURL(src: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -32,14 +29,14 @@ function toDataURL(src: string): Promise<string> {
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
   const [columns, setColumns] = useState(3);
   const [downloading, setDownloading] = useState(false);
-  const printRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const downloadAs = async (format: 'png' | 'pdf') => {
-    if (!printRef.current || cards.length === 0) return;
+    if (!gridRef.current || cards.length === 0) return;
     setDownloading(true);
     try {
       // 이미지를 모두 base64로 변환
-      const imgs = printRef.current.querySelectorAll('img');
+      const imgs = gridRef.current.querySelectorAll('img');
       const originals: string[] = [];
       await Promise.all(
         Array.from(imgs).map(async (img) => {
@@ -52,20 +49,22 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         })
       );
 
-      // 잠시 대기하여 브라우저가 src 변경을 반영하도록
+      // 삭제 버튼 숨기기
+      const removeButtons = gridRef.current.querySelectorAll('[data-remove-btn]');
+      removeButtons.forEach(btn => (btn as HTMLElement).style.display = 'none');
+
       await new Promise(r => setTimeout(r, 100));
 
-      const canvas = await html2canvas(printRef.current, {
+      const canvas = await html2canvas(gridRef.current, {
         scale: 2,
         backgroundColor: '#ffffff',
         useCORS: true,
         allowTaint: true,
       });
 
-      // 원본 src 복원
-      Array.from(imgs).forEach((img, i) => {
-        img.src = originals[i];
-      });
+      // 원본 복원
+      Array.from(imgs).forEach((img, i) => { img.src = originals[i]; });
+      removeButtons.forEach(btn => (btn as HTMLElement).style.display = '');
 
       if (format === 'png') {
         const link = document.createElement('a');
@@ -74,8 +73,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         link.click();
       } else {
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+        const pdf = new jsPDF({
+          orientation: canvas.width > canvas.height ? 'landscape' : 'portrait',
+          unit: 'px',
+          format: [canvas.width, canvas.height],
+        });
+        pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
         pdf.save('문장카드.pdf');
       }
     } finally {
@@ -124,73 +127,30 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           위에서 문장을 만들고 카드를 추가해 보세요 ✨
         </div>
       ) : (
-        <>
-          <div
-            className="grid gap-4 mb-4"
-            style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
-          >
-            {cards.map(card => (
-              <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
-                <button
-                  onClick={() => onRemove(card.id)}
-                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-                <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1" />
-                <p className="text-center font-bold text-xl leading-tight">{card.sentence}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Hidden A4 print area */}
-          <div className="overflow-hidden" style={{ height: 0 }}>
-            <div
-              ref={printRef}
-              style={{
-                width: `${A4_WIDTH_PX}px`,
-                height: `${A4_HEIGHT_PX}px`,
-                backgroundColor: '#ffffff',
-                padding: '32px',
-                display: 'grid',
-                gridTemplateColumns: `repeat(${columns}, 1fr)`,
-                gridTemplateRows: `repeat(${columns}, 1fr)`,
-                gap: columns === 2 ? '20px' : columns === 3 ? '16px' : '12px',
-              }}
-            >
-              {cards.slice(0, columns * columns).map(card => (
-                <div key={card.id} style={{
-                  border: '2px solid hsl(340, 75%, 85%)',
-                  borderRadius: '16px',
-                  padding: '8px',
-                  background: '#fff',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                }}>
-                  <img src={card.imageUrl} alt={card.sentence} style={{
-                    width: '95%',
-                    flex: 1,
-                    objectFit: 'contain',
-                    borderRadius: '12px',
-                    marginBottom: '4px',
-                    minHeight: 0,
-                  }} />
-                  <p style={{
-                    textAlign: 'center',
-                    fontWeight: 700,
-                    fontSize: columns === 2 ? '34px' : columns === 3 ? '26px' : '20px',
-                    fontFamily: 'Jua, Noto Sans KR, sans-serif',
-                    lineHeight: 1.2,
-                    whiteSpace: 'nowrap',
-                  }}>{card.sentence}</p>
-                </div>
-              ))}
+        <div
+          ref={gridRef}
+          className="grid gap-4"
+          style={{
+            gridTemplateColumns: `repeat(${columns}, 1fr)`,
+            backgroundColor: '#ffffff',
+            padding: '8px',
+            borderRadius: '12px',
+          }}
+        >
+          {cards.map(card => (
+            <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
+              <button
+                data-remove-btn
+                onClick={() => onRemove(card.id)}
+                className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1" />
+              <p className="text-center font-bold text-xl leading-tight">{card.sentence}</p>
             </div>
-          </div>
-        </>
+          ))}
+        </div>
       )}
     </div>
   );
