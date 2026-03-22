@@ -101,14 +101,22 @@ async function renderPageToCanvas(
 
   document.body.appendChild(container);
 
-  // 이미지 로드 대기
-  await new Promise(r => setTimeout(r, 200));
+  // 모든 이미지가 실제로 로드될 때까지 대기
+  const imgs = container.querySelectorAll('img');
+  await Promise.all(
+    Array.from(imgs).map(img =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise(r => { img.onload = r; img.onerror = r; })
+    )
+  );
 
   const canvas = await html2canvas(container, {
     scale: 2,
     backgroundColor: '#ffffff',
     useCORS: true,
     allowTaint: true,
+    logging: false,
   });
 
   document.body.removeChild(container);
