@@ -145,28 +145,47 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
       } else {
         const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
-        // scale:2 로 캡쳐하므로 PDF 페이지 크기는 캔버스의 절반
-        const pdfW = firstCanvas.width / 2;
-        const pdfH = firstCanvas.height / 2;
+        const firstLandscape = firstCanvas.width > firstCanvas.height;
+
         const pdf = new jsPDF({
-          orientation: 'portrait',
-          unit: 'px',
-          format: [pdfW, pdfH],
+          orientation: firstLandscape ? 'landscape' : 'portrait',
+          unit: 'mm',
+          format: 'a4',
+          compress: true,
         });
-        pdf.addImage(
-          firstCanvas.toDataURL('image/jpeg', 0.95),
-          'JPEG', 0, 0, pdfW, pdfH,
-        );
+
+        const addCanvasToPdf = (canvas: HTMLCanvasElement, isFirstPage: boolean) => {
+          const landscape = canvas.width > canvas.height;
+          const pageW = landscape ? 297 : 210;
+          const pageH = landscape ? 210 : 297;
+
+          if (!isFirstPage) {
+            pdf.addPage('a4', landscape ? 'landscape' : 'portrait');
+          }
+
+          const imageRatio = canvas.width / canvas.height;
+          const pageRatio = pageW / pageH;
+
+          const renderW = imageRatio > pageRatio ? pageW : pageH * imageRatio;
+          const renderH = imageRatio > pageRatio ? pageW / imageRatio : pageH;
+          const offsetX = (pageW - renderW) / 2;
+          const offsetY = (pageH - renderH) / 2;
+
+          pdf.addImage(
+            canvas.toDataURL('image/jpeg', 0.95),
+            'JPEG',
+            offsetX,
+            offsetY,
+            renderW,
+            renderH,
+          );
+        };
+
+        addCanvasToPdf(firstCanvas, true);
 
         for (let i = 1; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
-          const pw = canvas.width / 2;
-          const ph = canvas.height / 2;
-          pdf.addPage([pw, ph]);
-          pdf.addImage(
-            canvas.toDataURL('image/jpeg', 0.95),
-            'JPEG', 0, 0, pw, ph,
-          );
+          addCanvasToPdf(canvas, false);
         }
 
         pdf.save('문장카드.pdf');
