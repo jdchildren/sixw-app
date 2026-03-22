@@ -139,7 +139,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   <p style={{
                     textAlign: 'center',
                     fontWeight: 700,
-                    fontSize: columns === 2 ? '28px' : columns === 3 ? '22px' : '16px',
+                    fontSize: columns === 2 ? '34px' : columns === 3 ? '26px' : '20px',
                     fontFamily: 'Jua, Noto Sans KR, sans-serif',
                     lineHeight: 1.2,
                     whiteSpace: 'nowrap',
