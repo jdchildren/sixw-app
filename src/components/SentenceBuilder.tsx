@@ -87,14 +87,6 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
         </div>
       </div>
 
-      {/* Preview - 1장의 이미지만 표시 */}
-      {canAdd && matchedLink && (
-        <div className="mb-4 p-4 rounded-xl bg-muted flex flex-col items-center gap-3">
-          <img src={matchedLink.imageUrl} alt={`${subject.text} ${object.text} ${verb.text}`} className="w-40 h-40 object-cover rounded-lg card-shadow" />
-          <p className="text-base font-bold">{subject.text} {object.text} {verb.text}</p>
-        </div>
-      )}
-
       <button
         onClick={handleAdd}
         disabled={!canAdd}

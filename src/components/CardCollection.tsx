@@ -9,6 +9,10 @@ interface CardCollectionProps {
   onRemove: (id: string) => void;
 }
 
+// A4 비율: 210x297mm
+const A4_WIDTH_PX = 794; // 210mm at 96dpi
+const A4_HEIGHT_PX = 1123; // 297mm at 96dpi
+
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
   const [columns, setColumns] = useState(3);
   const [downloading, setDownloading] = useState(false);
@@ -30,18 +34,17 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         link.click();
       } else {
         const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const imgW = canvas.width;
-        const imgH = canvas.height;
-        const pdfW = 210; // A4 mm
-        const pdfH = (imgH * pdfW) / imgW;
-        const pdf = new jsPDF({ orientation: pdfH > 297 ? 'portrait' : 'portrait', unit: 'mm', format: [pdfW, Math.max(pdfH, 297)] });
-        pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, pdfH);
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
         pdf.save('문장카드.pdf');
       }
     } finally {
       setDownloading(false);
     }
   };
+
+  // 카드 세로 비율 계산 (세로로 길게)
+  const cardAspect = 'aspect-[3/4]';
 
   return (
     <div className="rounded-xl border bg-card p-5 card-shadow">
@@ -85,45 +88,58 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         </div>
       ) : (
         <>
-          {/* Visible cards with remove */}
+          {/* Visible cards */}
           <div
             className="grid gap-4 mb-4"
             style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
           >
             {cards.map(card => (
-              <div key={card.id} className="relative group rounded-xl border bg-background p-3 card-shadow hover:card-shadow-hover transition-shadow">
+              <div key={card.id} className={`relative group rounded-xl border bg-background p-4 card-shadow hover:card-shadow-hover transition-shadow flex flex-col items-center justify-center ${cardAspect}`}>
                 <button
                   onClick={() => onRemove(card.id)}
                   className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
-                <div className="flex justify-center mb-2">
-                  <img src={card.imageUrl} alt={card.sentence} className="w-24 h-24 object-cover rounded-lg" />
-                </div>
+                <img src={card.imageUrl} alt={card.sentence} className="w-3/4 object-contain rounded-lg mb-3" />
                 <p className="text-center font-bold text-sm">{card.sentence}</p>
               </div>
             ))}
           </div>
 
-          {/* Hidden print area */}
+          {/* Hidden A4 print area */}
           <div className="overflow-hidden" style={{ height: 0 }}>
             <div
               ref={printRef}
               style={{
+                width: `${A4_WIDTH_PX}px`,
+                height: `${A4_HEIGHT_PX}px`,
+                backgroundColor: '#ffffff',
+                padding: '32px',
                 display: 'grid',
                 gridTemplateColumns: `repeat(${columns}, 1fr)`,
                 gap: '16px',
-                padding: '24px',
-                backgroundColor: '#ffffff',
-                width: '800px',
+                alignContent: 'start',
               }}
             >
               {cards.map(card => (
-                <div key={card.id} style={{ border: '1px solid #e5e7eb', borderRadius: '12px', padding: '12px', background: '#fff' }}>
-                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
-                    <img src={card.imageUrl} alt={card.sentence} style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '8px' }} />
-                  </div>
+                <div key={card.id} style={{
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '12px',
+                  padding: '16px',
+                  background: '#fff',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  aspectRatio: '3/4',
+                }}>
+                  <img src={card.imageUrl} alt={card.sentence} style={{
+                    width: '75%',
+                    objectFit: 'contain',
+                    borderRadius: '8px',
+                    marginBottom: '12px',
+                  }} />
                   <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '16px', fontFamily: 'Noto Sans KR, sans-serif' }}>{card.sentence}</p>
                 </div>
               ))}
