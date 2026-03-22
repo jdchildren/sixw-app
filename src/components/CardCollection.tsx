@@ -98,10 +98,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
-                <div className="flex gap-2 justify-center mb-2">
-                  {[card.subject, card.object, card.verb].map((w, i) => (
-                    <img key={i} src={w.imageUrl} alt={w.text} className="w-16 h-16 object-cover rounded-lg" />
-                  ))}
+                <div className="flex justify-center mb-2">
+                  <img src={card.imageUrl} alt={card.sentence} className="w-24 h-24 object-cover rounded-lg" />
                 </div>
                 <p className="text-center font-bold text-sm">{card.sentence}</p>
               </div>
@@ -123,10 +121,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             >
               {cards.map(card => (
                 <div key={card.id} style={{ border: '1px solid #e5e7eb', borderRadius: '12px', padding: '12px', background: '#fff' }}>
-                  <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginBottom: '8px' }}>
-                    {[card.subject, card.object, card.verb].map((w, i) => (
-                      <img key={i} src={w.imageUrl} alt={w.text} style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px' }} />
-                    ))}
+                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '8px' }}>
+                    <img src={card.imageUrl} alt={card.sentence} style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '8px' }} />
                   </div>
                   <p style={{ textAlign: 'center', fontWeight: 700, fontSize: '16px', fontFamily: 'Noto Sans KR, sans-serif' }}>{card.sentence}</p>
                 </div>
