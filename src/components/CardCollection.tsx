@@ -76,7 +76,7 @@ async function renderPageToCanvas(
     p.style.cssText = `
       text-align: center; font-weight: 700;
       font-size: ${fontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
-      line-height: 1.2; white-space: nowrap;
+      line-height: 1.2; white-space: nowrap; padding-bottom: 8px;
     `;
 
     cell.appendChild(img);
@@ -114,6 +114,9 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
       const pages = chunkArray(cards, perPage);
 
       if (format === 'png') {
+        if (pages.length > 1) {
+          alert(`카드가 ${cards.length}장이라 ${pages.length}개의 PNG 파일로 나눠서 다운로드됩니다.\n브라우저에서 여러 파일 다운로드를 허용해 주세요.`);
+        }
         for (let i = 0; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
           const link = document.createElement('a');
@@ -122,7 +125,6 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             : `문장카드_${i + 1}.png`;
           link.href = canvas.toDataURL('image/png');
           link.click();
-          // 브라우저 다운로드 간 약간의 딜레이
           if (i < pages.length - 1) await new Promise(r => setTimeout(r, 500));
         }
       } else {
