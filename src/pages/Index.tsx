@@ -23,6 +23,10 @@ export default function Index() {
     updateWords(words.filter(w => w.id !== id));
   }, [words, updateWords]);
 
+  const updateWord = useCallback((id: string, updates: Partial<WordItem>) => {
+    updateWords(words.map(w => w.id === id ? { ...w, ...updates } : w));
+  }, [words, updateWords]);
+
   const addCard = useCallback((card: Omit<SentenceCard, 'id'>) => {
     setCards(prev => [...prev, { ...card, id: crypto.randomUUID() }]);
   }, []);

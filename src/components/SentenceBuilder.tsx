@@ -49,7 +49,7 @@ export default function SentenceBuilder({ words, onAddCard }: SentenceBuilderPro
         </div>
         <div>
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">목적어 (무엇을)</label>
-          <select value={objectId} onChange={e => setObjectId(e.target.value)} className={selectClass}>
+          <select value={objectId} onChange={e => { setObjectId(e.target.value); setVerbId(''); }} className={selectClass}>
             <option value="">선택하세요</option>
             {objects.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
           </select>
