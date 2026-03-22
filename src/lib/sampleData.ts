@@ -4,10 +4,15 @@ import rabbitAppleSpit from '@/assets/rabbit-apple-spit.png';
 import rabbitAppleGrind from '@/assets/rabbit-apple-grind.png';
 import rabbitAppleWash from '@/assets/rabbit-apple-wash.png';
 import rabbitAppleSplit from '@/assets/rabbit-apple-split.png';
+import bearAppleEat from '@/assets/bear-apple-eat.png';
+import bearAppleSpit from '@/assets/bear-apple-spit.png';
+import bearApplePeel from '@/assets/bear-apple-peel.png';
+import bearAppleWash from '@/assets/bear-apple-wash.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
   { id: 'subj-rabbit', category: 'subject', text: '토끼가' },
+  { id: 'subj-bear', category: 'subject', text: '곰이' },
   { id: 'obj-apple', category: 'object', text: '사과를' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
@@ -24,4 +29,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: rabbitAppleGrind },
   { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: rabbitAppleWash },
   { subjectId: 'subj-rabbit', objectId: 'obj-apple', verbId: 'verb-split', imageUrl: rabbitAppleSplit },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-eat', imageUrl: bearAppleEat },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-spit', imageUrl: bearAppleSpit },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-peel', imageUrl: bearApplePeel },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: bearAppleWash },
 ];
