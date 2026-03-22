@@ -13,38 +13,59 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
 
-  const subjects = words.filter(w => w.category === 'subject').sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  // 현재 선택 상태에 맞는 링크만 필터
+  const filteredLinks = links.filter(l =>
+    (!subjectId || l.subjectId === subjectId) &&
+    (!objectId || l.objectId === objectId) &&
+    (!verbId || l.verbId === verbId)
+  );
 
-  const availableObjectIds = subjectId
-    ? [...new Set(links.filter(l => l.subjectId === subjectId).map(l => l.objectId))]
-    : [];
-  const objects = words.filter(w => w.category === 'object' && availableObjectIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  // 각 드롭다운: 다른 두 선택에 의해 필터된 링크에서 가능한 ID 추출
+  const availableSubjectIds = new Set(filteredLinks.map(l => l.subjectId));
+  const availableObjectIds = new Set(filteredLinks.map(l => l.objectId));
+  const availableVerbIds = new Set(filteredLinks.map(l => l.verbId));
 
-  const availableVerbIds = subjectId && objectId
-    ? [...new Set(links.filter(l => l.subjectId === subjectId && l.objectId === objectId).map(l => l.verbId))]
-    : [];
-  const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  const subjects = words.filter(w => w.category === 'subject' && availableSubjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  const objects = words.filter(w => w.category === 'object' && availableObjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
-  const subject = subjects.find(w => w.id === subjectId);
-  const object = objects.find(w => w.id === objectId);
-  const verb = verbs.find(w => w.id === verbId);
+  const subject = words.find(w => w.id === subjectId);
+  const object = words.find(w => w.id === objectId);
+  const verb = words.find(w => w.id === verbId);
 
-  // 선택된 조합의 이미지 찾기
   const matchedLink = subjectId && objectId && verbId
     ? links.find(l => l.subjectId === subjectId && l.objectId === objectId && l.verbId === verbId)
     : undefined;
 
   const canAdd = subject && object && verb && matchedLink;
 
-  const handleSubjectChange = (id: string) => {
-    setSubjectId(id);
-    setObjectId('');
-    setVerbId('');
-  };
+  // 선택 변경 시 다른 필드가 유효하지 않으면 자동 해제
+  const handleChange = (field: 'subject' | 'object' | 'verb', id: string) => {
+    const next = {
+      subjectId: field === 'subject' ? id : subjectId,
+      objectId: field === 'object' ? id : objectId,
+      verbId: field === 'verb' ? id : verbId,
+    };
 
-  const handleObjectChange = (id: string) => {
-    setObjectId(id);
-    setVerbId('');
+    // 새 선택 조합으로 가능한 링크 확인
+    const valid = links.filter(l =>
+      (!next.subjectId || l.subjectId === next.subjectId) &&
+      (!next.objectId || l.objectId === next.objectId) &&
+      (!next.verbId || l.verbId === next.verbId)
+    );
+
+    const validSubjects = new Set(valid.map(l => l.subjectId));
+    const validObjects = new Set(valid.map(l => l.objectId));
+    const validVerbs = new Set(valid.map(l => l.verbId));
+
+    // 다른 필드가 유효하지 않으면 초기화
+    if (next.subjectId && !validSubjects.has(next.subjectId) && field !== 'subject') next.subjectId = '';
+    if (next.objectId && !validObjects.has(next.objectId) && field !== 'object') next.objectId = '';
+    if (next.verbId && !validVerbs.has(next.verbId) && field !== 'verb') next.verbId = '';
+
+    setSubjectId(next.subjectId);
+    setObjectId(next.objectId);
+    setVerbId(next.verbId);
   };
 
   const handleAdd = () => {
@@ -62,26 +83,22 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
         <div>
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">주어 (누가)</label>
-          <select value={subjectId} onChange={e => handleSubjectChange(e.target.value)} className={selectClass}>
+          <select value={subjectId} onChange={e => handleChange('subject', e.target.value)} className={selectClass}>
             <option value="">선택하세요</option>
             {subjects.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
           </select>
         </div>
         <div>
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">목적어 (무엇을)</label>
-          <select value={objectId} onChange={e => handleObjectChange(e.target.value)} className={selectClass} disabled={!subjectId}>
-            <option value="">
-              {subjectId ? (objects.length > 0 ? '선택하세요' : '연결된 목적어 없음') : '주어를 먼저 선택'}
-            </option>
+          <select value={objectId} onChange={e => handleChange('object', e.target.value)} className={selectClass}>
+            <option value="">선택하세요</option>
             {objects.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
           </select>
         </div>
         <div>
           <label className="text-xs font-semibold text-muted-foreground mb-1 block">동사 (어떻게)</label>
-          <select value={verbId} onChange={e => setVerbId(e.target.value)} className={selectClass} disabled={!objectId}>
-            <option value="">
-              {objectId ? (verbs.length > 0 ? '선택하세요' : '연결된 동사 없음') : '목적어를 먼저 선택'}
-            </option>
+          <select value={verbId} onChange={e => handleChange('verb', e.target.value)} className={selectClass}>
+            <option value="">선택하세요</option>
             {verbs.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
           </select>
         </div>
