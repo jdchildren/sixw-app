@@ -61,7 +61,7 @@ async function renderPageToCanvas(
       border: 2px solid hsl(340, 75%, 85%);
       border-radius: 16px; padding: 8px; background: #fff;
       display: flex; flex-direction: column; align-items: center;
-      justify-content: center; aspect-ratio: 3/4; overflow: hidden;
+      justify-content: center; aspect-ratio: 3/4;
     `;
 
     const img = document.createElement('img');
@@ -130,22 +130,27 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
       } else {
         const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
+        // scale:2 로 캡쳐하므로 PDF 페이지 크기는 캔버스의 절반
+        const pdfW = firstCanvas.width / 2;
+        const pdfH = firstCanvas.height / 2;
         const pdf = new jsPDF({
           orientation: 'portrait',
           unit: 'px',
-          format: [firstCanvas.width, firstCanvas.height],
+          format: [pdfW, pdfH],
         });
         pdf.addImage(
           firstCanvas.toDataURL('image/jpeg', 0.95),
-          'JPEG', 0, 0, firstCanvas.width, firstCanvas.height,
+          'JPEG', 0, 0, pdfW, pdfH,
         );
 
         for (let i = 1; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
-          pdf.addPage([canvas.width, canvas.height]);
+          const pw = canvas.width / 2;
+          const ph = canvas.height / 2;
+          pdf.addPage([pw, ph]);
           pdf.addImage(
             canvas.toDataURL('image/jpeg', 0.95),
-            'JPEG', 0, 0, canvas.width, canvas.height,
+            'JPEG', 0, 0, pw, ph,
           );
         }
 
