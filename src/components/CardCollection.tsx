@@ -89,15 +89,15 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
           >
             {cards.map(card => (
-              <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-background p-4 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
+              <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
                 <button
                   onClick={() => onRemove(card.id)}
-                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
                 >
                   <X className="w-4 h-4" />
                 </button>
-                <img src={card.imageUrl} alt={card.sentence} className="w-4/5 object-contain rounded-xl mb-3" />
-                <p className="text-center font-bold text-base">{card.sentence}</p>
+                <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1" />
+                <p className="text-center font-bold text-lg leading-tight">{card.sentence}</p>
               </div>
             ))}
           </div>
@@ -122,7 +122,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 <div key={card.id} style={{
                   border: '2px solid hsl(340, 75%, 85%)',
                   borderRadius: '16px',
-                  padding: columns === 2 ? '20px' : columns === 3 ? '14px' : '10px',
+                  padding: '8px',
                   background: '#fff',
                   display: 'flex',
                   flexDirection: 'column',
@@ -130,16 +130,19 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                   justifyContent: 'center',
                 }}>
                   <img src={card.imageUrl} alt={card.sentence} style={{
-                    width: '80%',
+                    width: '95%',
+                    flex: 1,
                     objectFit: 'contain',
                     borderRadius: '12px',
-                    marginBottom: columns === 2 ? '16px' : '10px',
+                    marginBottom: '4px',
                   }} />
                   <p style={{
                     textAlign: 'center',
                     fontWeight: 700,
-                    fontSize: columns === 2 ? '24px' : columns === 3 ? '18px' : '14px',
+                    fontSize: columns === 2 ? '28px' : columns === 3 ? '22px' : '16px',
                     fontFamily: 'Jua, Noto Sans KR, sans-serif',
+                    lineHeight: 1.2,
+                    whiteSpace: 'nowrap',
                   }}>{card.sentence}</p>
                 </div>
               ))}
