@@ -105,8 +105,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
   const [downloading, setDownloading] = useState(false);
 
   const perPage = columns * columns;
-  // 화면 글씨: 2col=24px(text-2xl), 3col=18px(text-lg), 4col=16px(text-base)
-  const fontSize = columns === 2 ? 24 : columns === 3 ? 18 : 16;
+  // 화면·다운로드 공통 폰트 크기
+  const fontSize = 22;
 
   const downloadAs = async (format: 'png' | 'pdf') => {
     if (cards.length === 0) return;
@@ -212,7 +212,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 <X className="w-4 h-4" />
               </button>
               <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1 min-h-0" />
-              <p className={`text-center font-bold leading-tight pb-1 ${columns === 2 ? 'text-2xl' : columns === 3 ? 'text-lg' : 'text-base'}`}>{card.sentence}</p>
+              <p className="text-center font-bold leading-tight pb-1" style={{ fontSize: '22px' }}>{card.sentence}</p>
             </div>
           ))}
         </div>
