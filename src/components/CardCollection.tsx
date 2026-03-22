@@ -49,9 +49,7 @@ async function renderPageToCanvas(
 
   const container = document.createElement('div');
   container.style.cssText = `
-    position: fixed; left: 0; top: 0;
-    width: 794px; padding: 32px; background: #ffffff;
-    z-index: -9999; pointer-events: none; opacity: 0;
+    position: absolute; left: -100000px; top: 0;
     width: 794px; padding: 32px; background: #ffffff;
     display: grid;
     grid-template-columns: repeat(${columns}, ${cellWidth}px);
@@ -103,26 +101,33 @@ async function renderPageToCanvas(
 
   document.body.appendChild(container);
 
-  // 모든 이미지가 실제로 로드될 때까지 대기
-  const imgs = container.querySelectorAll('img');
-  await Promise.all(
-    Array.from(imgs).map(img =>
-      img.complete
-        ? Promise.resolve()
-        : new Promise(r => { img.onload = r; img.onerror = r; })
-    )
-  );
+  try {
+    // 모든 이미지가 실제로 로드될 때까지 대기
+    const imgs = container.querySelectorAll('img');
+    await Promise.all(
+      Array.from(imgs).map(img =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise<void>(resolve => {
+              const done = () => resolve();
+              img.onload = done;
+              img.onerror = done;
+            })
+      )
+    );
 
-  const canvas = await html2canvas(container, {
-    scale: 2,
-    backgroundColor: '#ffffff',
-    useCORS: true,
-    allowTaint: true,
-    logging: false,
-  });
+    const canvas = await html2canvas(container, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      allowTaint: true,
+      logging: false,
+    });
 
-  document.body.removeChild(container);
-  return canvas;
+    return canvas;
+  } finally {
+    container.remove();
+  }
 }
 
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
