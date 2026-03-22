@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Sparkles } from 'lucide-react';
 import { WordItem, SentenceCard, SentenceLink } from '@/lib/cardStore';
 
 interface SentenceBuilderProps {
@@ -8,19 +8,23 @@ interface SentenceBuilderProps {
   onAddCard: (card: Omit<SentenceCard, 'id'>) => void;
 }
 
+const labelColors = [
+  { bg: 'bg-primary/10', text: 'text-primary', border: 'border-primary/30' },
+  { bg: 'bg-accent/10', text: 'text-accent', border: 'border-accent/30' },
+  { bg: 'bg-secondary', text: 'text-secondary-foreground', border: 'border-secondary-foreground/20' },
+];
+
 export default function SentenceBuilder({ words, links, onAddCard }: SentenceBuilderProps) {
   const [subjectId, setSubjectId] = useState('');
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
 
-  // 현재 선택 상태에 맞는 링크만 필터
   const filteredLinks = links.filter(l =>
     (!subjectId || l.subjectId === subjectId) &&
     (!objectId || l.objectId === objectId) &&
     (!verbId || l.verbId === verbId)
   );
 
-  // 각 드롭다운: 다른 두 선택에 의해 필터된 링크에서 가능한 ID 추출
   const availableSubjectIds = new Set(filteredLinks.map(l => l.subjectId));
   const availableObjectIds = new Set(filteredLinks.map(l => l.objectId));
   const availableVerbIds = new Set(filteredLinks.map(l => l.verbId));
@@ -39,7 +43,6 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
 
   const canAdd = subject && object && verb && matchedLink;
 
-  // 선택 변경 시 다른 필드가 유효하지 않으면 자동 해제
   const handleChange = (field: 'subject' | 'object' | 'verb', id: string) => {
     const next = {
       subjectId: field === 'subject' ? id : subjectId,
@@ -47,7 +50,6 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
       verbId: field === 'verb' ? id : verbId,
     };
 
-    // 새 선택 조합으로 가능한 링크 확인
     const valid = links.filter(l =>
       (!next.subjectId || l.subjectId === next.subjectId) &&
       (!next.objectId || l.objectId === next.objectId) &&
@@ -58,7 +60,6 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
     const validObjects = new Set(valid.map(l => l.objectId));
     const validVerbs = new Set(valid.map(l => l.verbId));
 
-    // 다른 필드가 유효하지 않으면 초기화
     if (next.subjectId && !validSubjects.has(next.subjectId) && field !== 'subject') next.subjectId = '';
     if (next.objectId && !validObjects.has(next.objectId) && field !== 'object') next.objectId = '';
     if (next.verbId && !validVerbs.has(next.verbId) && field !== 'verb') next.verbId = '';
@@ -75,43 +76,50 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
     setVerbId('');
   };
 
-  const selectClass = "w-full rounded-lg border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring appearance-none cursor-pointer";
+  const selectClass = "w-full rounded-2xl border-2 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40";
+
+  const labels = [
+    { label: '누가 👤', emoji: '👤' },
+    { label: '무엇을 🍎', emoji: '🍎' },
+    { label: '어떻게 ✋', emoji: '✋' },
+  ];
 
   return (
-    <div className="rounded-xl border bg-card p-5 card-shadow">
-      <h2 className="font-bold text-lg mb-4">문장 만들기</h2>
+    <div className="rounded-2xl border-2 border-primary/15 bg-card p-6 card-shadow">
+      <h2 className="font-bold text-xl mb-5 flex items-center gap-2">
+        <Sparkles className="w-5 h-5 text-primary" />
+        문장 만들기
+      </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1 block">주어 (누가)</label>
-          <select value={subjectId} onChange={e => handleChange('subject', e.target.value)} className={selectClass}>
-            <option value="">선택하세요</option>
-            {subjects.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1 block">목적어 (무엇을)</label>
-          <select value={objectId} onChange={e => handleChange('object', e.target.value)} className={selectClass}>
-            <option value="">선택하세요</option>
-            {objects.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
-          </select>
-        </div>
-        <div>
-          <label className="text-xs font-semibold text-muted-foreground mb-1 block">동사 (어떻게)</label>
-          <select value={verbId} onChange={e => handleChange('verb', e.target.value)} className={selectClass}>
-            <option value="">선택하세요</option>
-            {verbs.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
-          </select>
-        </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+        {[
+          { label: '누가 👤', value: subjectId, options: subjects, field: 'subject' as const, color: labelColors[0] },
+          { label: '무엇을 🍎', value: objectId, options: objects, field: 'object' as const, color: labelColors[1] },
+          { label: '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
+        ].map(({ label, value, options, field, color }) => (
+          <div key={field}>
+            <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
+              {label}
+            </label>
+            <select
+              value={value}
+              onChange={e => handleChange(field, e.target.value)}
+              className={`${selectClass} ${color.border}`}
+            >
+              <option value="">선택하세요</option>
+              {options.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
+            </select>
+          </div>
+        ))}
       </div>
 
       <button
         onClick={handleAdd}
         disabled={!canAdd}
-        className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground py-3 font-semibold disabled:opacity-40 hover:opacity-90 transition-opacity active:scale-[0.98]"
+        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy"
       >
-        <Plus className="w-5 h-5" />
-        카드 추가
+        <Plus className="w-6 h-6" />
+        카드 추가하기!
       </button>
     </div>
   );

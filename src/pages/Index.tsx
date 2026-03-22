@@ -1,12 +1,14 @@
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight } from 'lucide-react';
 
 const cardTypes = [
   {
     path: '/three-word',
     title: '3어절: 누가 무엇을 해요',
     description: '주어 + 목적어 + 동사로 문장을 만들어요',
-    example: '토끼가 사과를 먹어요',
+    example: '🐰 토끼가 사과를 먹어요',
+    color: 'bg-primary',
+    emoji: '📝',
   },
 ];
 
@@ -15,31 +17,41 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b bg-card">
-        <div className="max-w-3xl mx-auto px-4 py-6 text-center">
-          <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-3">
-            <BookOpen className="w-7 h-7 text-primary-foreground" />
-          </div>
-          <h1 className="font-bold text-2xl leading-tight">문장 만들기 카드</h1>
-          <p className="text-sm text-muted-foreground mt-1">그림과 함께 문장을 만들고 카드로 출력해요</p>
+      {/* Decorative dots */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-20">
+        <div className="absolute top-12 left-8 w-8 h-8 rounded-full" style={{ background: 'hsl(var(--kiddy-blue))' }} />
+        <div className="absolute top-32 right-16 w-6 h-6 rounded-full" style={{ background: 'hsl(var(--kiddy-orange))' }} />
+        <div className="absolute top-64 left-24 w-5 h-5 rounded-full" style={{ background: 'hsl(var(--kiddy-green))' }} />
+        <div className="absolute bottom-32 right-32 w-10 h-10 rounded-full" style={{ background: 'hsl(var(--kiddy-yellow))' }} />
+        <div className="absolute bottom-48 left-16 w-7 h-7 rounded-full" style={{ background: 'hsl(var(--kiddy-purple))' }} />
+      </div>
+
+      <header className="relative border-b-4 border-primary/20 bg-card">
+        <div className="max-w-3xl mx-auto px-4 py-8 text-center">
+          <div className="text-5xl mb-3">📚</div>
+          <h1 className="font-bold text-3xl leading-tight text-foreground">문장 만들기 카드</h1>
+          <p className="text-base text-muted-foreground mt-2">그림과 함께 문장을 만들고 카드로 출력해요 ✨</p>
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-8">
-        <div className="grid gap-4">
+      <main className="relative max-w-3xl mx-auto px-4 py-8">
+        <div className="grid gap-5">
           {cardTypes.map(type => (
             <button
               key={type.path}
               onClick={() => navigate(type.path)}
-              className="w-full text-left rounded-xl border bg-card p-6 card-shadow hover:card-shadow-hover transition-all active:scale-[0.98] group"
+              className="w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="font-bold text-lg mb-1">{type.title}</h2>
+              <div className="flex items-center gap-4">
+                <div className="text-4xl">{type.emoji}</div>
+                <div className="flex-1">
+                  <h2 className="font-bold text-xl mb-1">{type.title}</h2>
                   <p className="text-sm text-muted-foreground">{type.description}</p>
-                  <p className="text-xs text-muted-foreground/70 mt-1">예: {type.example}</p>
+                  <p className="text-sm text-muted-foreground/70 mt-1">{type.example}</p>
                 </div>
-                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <ArrowRight className="w-5 h-5 text-primary" />
+                </div>
               </div>
             </button>
           ))}
