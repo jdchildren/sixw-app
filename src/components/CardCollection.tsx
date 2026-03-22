@@ -35,27 +35,39 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
   return chunks;
 }
 
+type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string };
+
+const LAYOUTS: GridLayout[] = [
+  { cols: 2, rows: 2, perPage: 4, fontSize: 26, label: '2×2 (4장)' },
+  { cols: 3, rows: 3, perPage: 9, fontSize: 22, label: '3×3 (9장)' },
+  { cols: 4, rows: 2, perPage: 8, fontSize: 16, label: '4×2 (8장)' },
+];
+
 /** 오프스크린 페이지를 렌더링하고 캡쳐 */
 async function renderPageToCanvas(
   pageCards: SentenceCard[],
-  columns: number,
-  fontSize: number,
+  layout: GridLayout,
 ): Promise<HTMLCanvasElement> {
-  const gap = columns === 2 ? 16 : columns === 3 ? 12 : 8;
-  const pad = columns === 2 ? 32 : columns === 3 ? 24 : 16;
+  const { cols, rows, fontSize } = layout;
+  const gap = cols === 2 ? 16 : cols === 3 ? 12 : 8;
+  const pad = cols === 2 ? 32 : cols === 3 ? 24 : 16;
   const containerWidth = 794;
+  const containerHeight = 1123; // A4 비율
   const contentWidth = containerWidth - pad * 2;
-  const totalGap = gap * (columns - 1);
-  const cellWidth = Math.floor((contentWidth - totalGap) / columns);
-  const cellHeight = Math.floor(cellWidth * 4 / 3); // 3:4 비율
+  const contentHeight = containerHeight - pad * 2;
+  const totalGapX = gap * (cols - 1);
+  const totalGapY = gap * (rows - 1);
+  const cellWidth = Math.floor((contentWidth - totalGapX) / cols);
+  const cellHeight = Math.floor((contentHeight - totalGapY) / rows);
 
   const container = document.createElement('div');
   container.style.cssText = `
     position: absolute; left: -100000px; top: 0;
-    width: ${containerWidth}px; padding: ${pad}px; background: #ffffff;
+    width: ${containerWidth}px; height: ${containerHeight}px;
+    padding: ${pad}px; background: #ffffff;
     display: grid;
-    grid-template-columns: repeat(${columns}, ${cellWidth}px);
-    grid-auto-rows: ${cellHeight}px;
+    grid-template-columns: repeat(${cols}, ${cellWidth}px);
+    grid-template-rows: repeat(${rows}, ${cellHeight}px);
     gap: ${gap}px;
   `;
 
@@ -133,12 +145,11 @@ async function renderPageToCanvas(
 }
 
 export default function CardCollection({ cards, onRemove }: CardCollectionProps) {
-  const [columns, setColumns] = useState(3);
+  const [layoutIdx, setLayoutIdx] = useState(1); // default 3×3
   const [downloading, setDownloading] = useState(false);
 
-  const perPage = columns * columns;
-  // 배열별 폰트 크기 (화면·다운로드 공통)
-  const fontSize = columns === 2 ? 26 : columns === 3 ? 22 : 16;
+  const layout = LAYOUTS[layoutIdx];
+  const { cols: columns, perPage, fontSize } = layout;
 
   const downloadAs = async (format: 'png' | 'pdf') => {
     if (cards.length === 0) return;
@@ -151,7 +162,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           alert(`카드가 ${cards.length}장이라 ${pages.length}개의 PNG 파일로 나눠서 다운로드됩니다.\n브라우저에서 여러 파일 다운로드를 허용해 주세요.`);
         }
         for (let i = 0; i < pages.length; i++) {
-          const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
+          const canvas = await renderPageToCanvas(pages[i], layout);
           const link = document.createElement('a');
           link.download = pages.length === 1
             ? '문장카드.png'
@@ -161,7 +172,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           if (i < pages.length - 1) await new Promise(r => setTimeout(r, 500));
         }
       } else {
-        const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
+        const firstCanvas = await renderPageToCanvas(pages[0], layout);
 
         const pdf = new jsPDF({
           orientation: 'portrait',
@@ -204,7 +215,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         addCanvasToPdf(firstCanvas, true);
 
         for (let i = 1; i < pages.length; i++) {
-          const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
+          const canvas = await renderPageToCanvas(pages[i], layout);
           addCanvasToPdf(canvas, false);
         }
 
@@ -225,14 +236,14 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         </h2>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-bold text-muted-foreground whitespace-nowrap">가로 배열</label>
+            <label className="text-sm font-bold text-muted-foreground whitespace-nowrap">배열</label>
             <select
-              value={columns}
-              onChange={e => setColumns(Number(e.target.value))}
+              value={layoutIdx}
+              onChange={e => setLayoutIdx(Number(e.target.value))}
               className="rounded-2xl border-2 bg-card px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
             >
-              {[2, 3, 4].map(n => (
-                <option key={n} value={n}>{n}개</option>
+              {LAYOUTS.map((l, i) => (
+                <option key={i} value={i}>{l.label}</option>
               ))}
             </select>
           </div>
