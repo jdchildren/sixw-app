@@ -15,13 +15,11 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
 
   const subjects = words.filter(w => w.category === 'subject').sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
-  // 주어 선택 시 → 해당 주어에 연결된 목적어만 (가나다순)
   const availableObjectIds = subjectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId).map(l => l.objectId))]
     : [];
   const objects = words.filter(w => w.category === 'object' && availableObjectIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
-  // 주어+목적어 선택 시 → 해당 조합에 연결된 동사만
   const availableVerbIds = subjectId && objectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId && l.objectId === objectId).map(l => l.verbId))]
     : [];
@@ -31,7 +29,12 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const object = objects.find(w => w.id === objectId);
   const verb = verbs.find(w => w.id === verbId);
 
-  const canAdd = subject && object && verb;
+  // 선택된 조합의 이미지 찾기
+  const matchedLink = subjectId && objectId && verbId
+    ? links.find(l => l.subjectId === subjectId && l.objectId === objectId && l.verbId === verbId)
+    : undefined;
+
+  const canAdd = subject && object && verb && matchedLink;
 
   const handleSubjectChange = (id: string) => {
     setSubjectId(id);
@@ -45,9 +48,9 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   };
 
   const handleAdd = () => {
-    if (!subject || !object || !verb) return;
+    if (!subject || !object || !verb || !matchedLink) return;
     const sentence = `${subject.text} ${object.text} ${verb.text}`;
-    onAddCard({ subject, object, verb, sentence });
+    onAddCard({ subject, object, verb, sentence, imageUrl: matchedLink.imageUrl });
   };
 
   const selectClass = "w-full rounded-lg border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring appearance-none cursor-pointer";
@@ -84,18 +87,11 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
         </div>
       </div>
 
-      {/* Preview */}
-      {canAdd && (
+      {/* Preview - 1장의 이미지만 표시 */}
+      {canAdd && matchedLink && (
         <div className="mb-4 p-4 rounded-xl bg-muted flex flex-col items-center gap-3">
-          <div className="flex gap-3 items-end">
-            {[subject, object, verb].map((w, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <img src={w.imageUrl} alt={w.text} className="w-20 h-20 object-cover rounded-lg card-shadow" />
-                <span className="text-sm font-semibold">{w.text}</span>
-              </div>
-            ))}
-          </div>
-          <p className="text-base font-bold mt-1">{subject.text} {object.text} {verb.text}</p>
+          <img src={matchedLink.imageUrl} alt={`${subject.text} ${object.text} ${verb.text}`} className="w-40 h-40 object-cover rounded-lg card-shadow" />
+          <p className="text-base font-bold">{subject.text} {object.text} {verb.text}</p>
         </div>
       )}
 
