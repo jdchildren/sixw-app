@@ -46,6 +46,9 @@ export default function ThreeWord() {
           </section>
         )}
       </main>
+      <footer className="max-w-5xl mx-auto px-4 py-4 text-center text-xs text-muted-foreground/60">
+        * 본 페이지에 사용된 이미지는 AI를 활용하여 제작되었습니다.
+      </footer>
     </div>
   );
 }
