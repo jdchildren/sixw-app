@@ -5,7 +5,12 @@ export interface WordItem {
   category: WordCategory;
   text: string;
   imageUrl: string; // base64 data URL
-  linkedObjectIds?: string[]; // 동사에만 사용: 연결된 목적어 ID 목록
+}
+
+export interface SentenceLink {
+  subjectId: string;
+  objectId: string;
+  verbId: string;
 }
 
 export interface SentenceCard {
@@ -16,11 +21,12 @@ export interface SentenceCard {
   sentence: string;
 }
 
-const STORAGE_KEY = 'sentence-card-words';
+const WORDS_KEY = 'sentence-card-words';
+const LINKS_KEY = 'sentence-card-links';
 
 export function loadWords(): WordItem[] {
   try {
-    const data = localStorage.getItem(STORAGE_KEY);
+    const data = localStorage.getItem(WORDS_KEY);
     return data ? JSON.parse(data) : [];
   } catch {
     return [];
@@ -28,7 +34,20 @@ export function loadWords(): WordItem[] {
 }
 
 export function saveWords(words: WordItem[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(words));
+  localStorage.setItem(WORDS_KEY, JSON.stringify(words));
+}
+
+export function loadLinks(): SentenceLink[] {
+  try {
+    const data = localStorage.getItem(LINKS_KEY);
+    return data ? JSON.parse(data) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveLinks(links: SentenceLink[]) {
+  localStorage.setItem(LINKS_KEY, JSON.stringify(links));
 }
 
 export function getCategoryLabel(cat: WordCategory): string {
