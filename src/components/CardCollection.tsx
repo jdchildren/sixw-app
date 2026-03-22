@@ -48,11 +48,12 @@ async function renderPageToCanvas(
   pageCards: SentenceCard[],
   layout: GridLayout,
 ): Promise<HTMLCanvasElement> {
-  const { cols, rows, fontSize } = layout;
+  const { cols, rows, fontSize, landscape } = layout;
   const gap = cols === 2 ? 16 : cols === 3 ? 12 : 8;
   const pad = cols === 2 ? 32 : cols === 3 ? 24 : 16;
-  const containerWidth = 794;
-  const containerHeight = 1123; // A4 비율
+  // A4 비율: 세로 794×1123, 가로 1123×794
+  const containerWidth = landscape ? 1123 : 794;
+  const containerHeight = landscape ? 794 : 1123;
   const contentWidth = containerWidth - pad * 2;
   const contentHeight = containerHeight - pad * 2;
   const totalGapX = gap * (cols - 1);
