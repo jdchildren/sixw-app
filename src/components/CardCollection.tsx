@@ -76,7 +76,7 @@ async function renderPageToCanvas(
     p.style.cssText = `
       text-align: center; font-weight: 700;
       font-size: ${fontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
-      line-height: 1.2; white-space: nowrap;
+      line-height: 1.2; white-space: nowrap; padding-bottom: 8px;
     `;
 
     cell.appendChild(img);
