@@ -41,8 +41,10 @@ async function renderPageToCanvas(
   columns: number,
   fontSize: number,
 ): Promise<HTMLCanvasElement> {
-  const gap = columns === 2 ? 20 : columns === 3 ? 16 : 12;
-  const contentWidth = 794 - 64; // 32px padding each side
+  const gap = columns === 2 ? 16 : columns === 3 ? 12 : 8;
+  const pad = columns === 2 ? 32 : columns === 3 ? 24 : 16;
+  const containerWidth = 794;
+  const contentWidth = containerWidth - pad * 2;
   const totalGap = gap * (columns - 1);
   const cellWidth = Math.floor((contentWidth - totalGap) / columns);
   const cellHeight = Math.floor(cellWidth * 4 / 3); // 3:4 비율
@@ -50,7 +52,7 @@ async function renderPageToCanvas(
   const container = document.createElement('div');
   container.style.cssText = `
     position: absolute; left: -100000px; top: 0;
-    width: 794px; padding: 32px; background: #ffffff;
+    width: ${containerWidth}px; padding: ${pad}px; background: #ffffff;
     display: grid;
     grid-template-columns: repeat(${columns}, ${cellWidth}px);
     grid-auto-rows: ${cellHeight}px;
