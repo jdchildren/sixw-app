@@ -172,7 +172,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           if (i < pages.length - 1) await new Promise(r => setTimeout(r, 500));
         }
       } else {
-        const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
+        const firstCanvas = await renderPageToCanvas(pages[0], layout);
 
         const pdf = new jsPDF({
           orientation: 'portrait',
