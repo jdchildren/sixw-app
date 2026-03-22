@@ -93,7 +93,8 @@ async function renderPageToCanvas(
       line-height: 1.2; white-space: nowrap; padding-bottom: 8px;
     `;
 
-    cell.appendChild(img);
+    imgWrapper.appendChild(img);
+    cell.appendChild(imgWrapper);
     cell.appendChild(p);
     container.appendChild(cell);
   });
