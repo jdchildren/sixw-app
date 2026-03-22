@@ -12,12 +12,17 @@ import bearAppleWash from '@/assets/bear-apple-wash.png';
 import bearAppleGrind from '@/assets/bear-apple-grind.png';
 import bearAppleSplit from '@/assets/bear-apple-split.png';
 import bearAppleCut from '@/assets/bear-apple-cut.png';
+import sheepHouseBuild from '@/assets/sheep-house-build.png';
+import foxHouseBuild from '@/assets/fox-house-build.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
   { id: 'subj-rabbit', category: 'subject', text: '토끼가' },
   { id: 'subj-bear', category: 'subject', text: '곰이' },
+  { id: 'subj-sheep', category: 'subject', text: '양이' },
+  { id: 'subj-fox', category: 'subject', text: '여우가' },
   { id: 'obj-apple', category: 'object', text: '사과를' },
+  { id: 'obj-house', category: 'object', text: '집을' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -25,6 +30,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-wash', category: 'verb', text: '씻어요' },
   { id: 'verb-split', category: 'verb', text: '쪼개요' },
   { id: 'verb-cut', category: 'verb', text: '잘라요' },
+  { id: 'verb-build', category: 'verb', text: '지어요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -42,4 +48,6 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: bearAppleGrind },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-split', imageUrl: bearAppleSplit },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-cut', imageUrl: bearAppleCut },
+  { subjectId: 'subj-sheep', objectId: 'obj-house', verbId: 'verb-build', imageUrl: sheepHouseBuild },
+  { subjectId: 'subj-fox', objectId: 'obj-house', verbId: 'verb-build', imageUrl: foxHouseBuild },
 ];
