@@ -48,4 +48,6 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: bearAppleGrind },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-split', imageUrl: bearAppleSplit },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-cut', imageUrl: bearAppleCut },
+  { subjectId: 'subj-sheep', objectId: 'obj-house', verbId: 'verb-build', imageUrl: sheepHouseBuild },
+  { subjectId: 'subj-fox', objectId: 'obj-house', verbId: 'verb-build', imageUrl: foxHouseBuild },
 ];
