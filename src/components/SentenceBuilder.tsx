@@ -25,7 +25,7 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
   const availableVerbIds = subjectId && objectId
     ? [...new Set(links.filter(l => l.subjectId === subjectId && l.objectId === objectId).map(l => l.verbId))]
     : [];
-  const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.includes(w.id));
+  const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.includes(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
   const subject = subjects.find(w => w.id === subjectId);
   const object = objects.find(w => w.id === objectId);
