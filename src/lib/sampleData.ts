@@ -17,6 +17,7 @@ import foxHouseBuild from '@/assets/fox-house-build.png';
 import foxAppleEat from '@/assets/fox-apple-eat.png';
 import foxApplePeel from '@/assets/fox-apple-peel.png';
 import foxAppleWash from '@/assets/fox-apple-wash.png';
+import foxAppleGrind from '@/assets/fox-apple-grind.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -56,4 +57,5 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-eat', imageUrl: foxAppleEat },
   { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-peel', imageUrl: foxApplePeel },
   { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: foxAppleWash },
+  { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: foxAppleGrind },
 ];
