@@ -130,14 +130,17 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
       } else {
         const firstCanvas = await renderPageToCanvas(pages[0], columns, fontSize);
+        // scale:2 로 캡쳐하므로 PDF 페이지 크기는 캔버스의 절반
+        const pdfW = firstCanvas.width / 2;
+        const pdfH = firstCanvas.height / 2;
         const pdf = new jsPDF({
           orientation: 'portrait',
           unit: 'px',
-          format: [firstCanvas.width, firstCanvas.height],
+          format: [pdfW, pdfH],
         });
         pdf.addImage(
           firstCanvas.toDataURL('image/jpeg', 0.95),
-          'JPEG', 0, 0, firstCanvas.width, firstCanvas.height,
+          'JPEG', 0, 0, pdfW, pdfH,
         );
 
         for (let i = 1; i < pages.length; i++) {
