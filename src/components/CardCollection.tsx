@@ -236,14 +236,14 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         </h2>
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-bold text-muted-foreground whitespace-nowrap">가로 배열</label>
+            <label className="text-sm font-bold text-muted-foreground whitespace-nowrap">배열</label>
             <select
-              value={columns}
-              onChange={e => setColumns(Number(e.target.value))}
+              value={layoutIdx}
+              onChange={e => setLayoutIdx(Number(e.target.value))}
               className="rounded-2xl border-2 bg-card px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
             >
-              {[2, 3, 4].map(n => (
-                <option key={n} value={n}>{n}개</option>
+              {LAYOUTS.map((l, i) => (
+                <option key={i} value={i}>{l.label}</option>
               ))}
             </select>
           </div>
