@@ -56,7 +56,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
               onChange={e => setColumns(Number(e.target.value))}
               className="rounded-2xl border-2 bg-card px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
             >
-              {[1, 2, 3, 4, 5].map(n => (
+              {[2, 3, 4].map(n => (
                 <option key={n} value={n}>{n}개</option>
               ))}
             </select>
