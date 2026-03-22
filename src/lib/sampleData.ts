@@ -8,6 +8,7 @@ import bearAppleEat from '@/assets/bear-apple-eat.png';
 import bearAppleSpit from '@/assets/bear-apple-spit.png';
 import bearApplePeel from '@/assets/bear-apple-peel.png';
 import bearAppleWash from '@/assets/bear-apple-wash.png';
+import bearAppleGrind from '@/assets/bear-apple-grind.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -33,4 +34,5 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-spit', imageUrl: bearAppleSpit },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-peel', imageUrl: bearApplePeel },
   { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: bearAppleWash },
+  { subjectId: 'subj-bear', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: bearAppleGrind },
 ];
