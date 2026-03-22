@@ -162,7 +162,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           alert(`카드가 ${cards.length}장이라 ${pages.length}개의 PNG 파일로 나눠서 다운로드됩니다.\n브라우저에서 여러 파일 다운로드를 허용해 주세요.`);
         }
         for (let i = 0; i < pages.length; i++) {
-          const canvas = await renderPageToCanvas(pages[i], columns, fontSize);
+          const canvas = await renderPageToCanvas(pages[i], layout);
           const link = document.createElement('a');
           link.download = pages.length === 1
             ? '문장카드.png'
