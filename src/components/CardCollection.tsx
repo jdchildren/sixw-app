@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { X, FileImage, FileText } from 'lucide-react';
+import { X, FileImage, FileText, Loader2 } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import { SentenceCard } from '@/lib/cardStore';
