@@ -1,31 +1,13 @@
 import { useState, useCallback } from 'react';
 import { BookOpen } from 'lucide-react';
-import { WordItem, SentenceCard, loadWords, saveWords } from '@/lib/cardStore';
-import WordManager from '@/components/WordManager';
+import { SentenceCard, loadWords, loadLinks, SentenceLink, WordItem } from '@/lib/cardStore';
 import SentenceBuilder from '@/components/SentenceBuilder';
 import CardCollection from '@/components/CardCollection';
 
 export default function Index() {
-  const [words, setWords] = useState<WordItem[]>(loadWords);
+  const [words] = useState<WordItem[]>(loadWords);
+  const [links] = useState<SentenceLink[]>(loadLinks);
   const [cards, setCards] = useState<SentenceCard[]>([]);
-
-  const updateWords = useCallback((newWords: WordItem[]) => {
-    setWords(newWords);
-    saveWords(newWords);
-  }, []);
-
-  const addWord = useCallback((word: Omit<WordItem, 'id'>) => {
-    const newWord: WordItem = { ...word, id: crypto.randomUUID() };
-    updateWords([...words, newWord]);
-  }, [words, updateWords]);
-
-  const removeWord = useCallback((id: string) => {
-    updateWords(words.filter(w => w.id !== id));
-  }, [words, updateWords]);
-
-  const updateWord = useCallback((id: string, updates: Partial<WordItem>) => {
-    updateWords(words.map(w => w.id === id ? { ...w, ...updates } : w));
-  }, [words, updateWords]);
 
   const addCard = useCallback((card: Omit<SentenceCard, 'id'>) => {
     setCards(prev => [...prev, { ...card, id: crypto.randomUUID() }]);
@@ -50,27 +32,17 @@ export default function Index() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
-        {/* Word management */}
-        <section>
-          <h2 className="font-bold text-base mb-3 text-muted-foreground">1. 단어 등록</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {(['subject', 'object', 'verb'] as const).map(cat => (
-              <WordManager key={cat} category={cat} words={words} onAdd={addWord} onRemove={removeWord} onUpdate={updateWord} />
-            ))}
-          </div>
-        </section>
-
         {/* Sentence builder */}
         <section>
-          <h2 className="font-bold text-base mb-3 text-muted-foreground">2. 문장 만들기</h2>
-          <SentenceBuilder words={words} onAddCard={addCard} />
+          <SentenceBuilder words={words} links={links} onAddCard={addCard} />
         </section>
 
         {/* Card collection */}
-        <section>
-          <h2 className="font-bold text-base mb-3 text-muted-foreground">3. 카드 모음 & 다운로드</h2>
-          <CardCollection cards={cards} onRemove={removeCard} />
-        </section>
+        {cards.length > 0 && (
+          <section>
+            <CardCollection cards={cards} onRemove={removeCard} />
+          </section>
+        )}
       </main>
     </div>
   );
