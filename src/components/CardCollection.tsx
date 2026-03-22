@@ -105,8 +105,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
   const [downloading, setDownloading] = useState(false);
 
   const perPage = columns * columns;
-  // 화면·다운로드 공통 폰트 크기
-  const fontSize = 22;
+  // 배열별 폰트 크기 (화면·다운로드 공통)
+  const fontSize = columns === 2 ? 26 : columns === 3 ? 22 : 16;
 
   const downloadAs = async (format: 'png' | 'pdf') => {
     if (cards.length === 0) return;
