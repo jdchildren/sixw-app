@@ -61,7 +61,7 @@ async function renderPageToCanvas(
       border: 2px solid hsl(340, 75%, 85%);
       border-radius: 16px; padding: 8px; background: #fff;
       display: flex; flex-direction: column; align-items: center;
-      justify-content: center; aspect-ratio: 3/4; overflow: hidden;
+      justify-content: center; aspect-ratio: 3/4;
     `;
 
     const img = document.createElement('img');
