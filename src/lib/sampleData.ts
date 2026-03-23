@@ -45,6 +45,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-cut', category: 'verb', text: '잘라요' },
   { id: 'verb-build', category: 'verb', text: '지어요' },
   { id: 'verb-like', category: 'verb', text: '좋아해요' },
+  { id: 'verb-push', category: 'verb', text: '밀어요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
