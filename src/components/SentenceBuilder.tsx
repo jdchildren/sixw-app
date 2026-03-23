@@ -100,9 +100,21 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
           { label: '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
         ].map(({ label, value, options, field, color }) => (
           <div key={field}>
-            <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
-              {label}
-            </label>
+            <div className="flex items-center gap-1.5 mb-2">
+              <label className={`text-sm font-bold px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
+                {label}
+              </label>
+              {value && (
+                <button
+                  type="button"
+                  onClick={() => handleChange(field, '')}
+                  className="w-6 h-6 rounded-full border border-muted-foreground/30 bg-muted/50 flex items-center justify-center hover:bg-destructive/10 hover:border-destructive/40 transition-colors"
+                  title="초기화"
+                >
+                  <RotateCcw className="w-3 h-3 text-muted-foreground" />
+                </button>
+              )}
+            </div>
             <select
               value={value}
               onChange={e => handleChange(field, e.target.value)}
