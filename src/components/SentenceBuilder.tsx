@@ -100,21 +100,9 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
           { label: '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
         ].map(({ label, value, options, field, color }) => (
           <div key={field}>
-            <div className="flex items-center gap-1.5 mb-2">
-              <label className={`text-sm font-bold px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
-                {label}
-              </label>
-              {value && (
-                <button
-                  type="button"
-                  onClick={() => handleChange(field, '')}
-                  className="w-6 h-6 rounded-full border border-muted-foreground/30 bg-muted/50 flex items-center justify-center hover:bg-destructive/10 hover:border-destructive/40 transition-colors"
-                  title="초기화"
-                >
-                  <RotateCcw className="w-3 h-3 text-muted-foreground" />
-                </button>
-              )}
-            </div>
+            <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
+              {label}
+            </label>
             <select
               value={value}
               onChange={e => handleChange(field, e.target.value)}
@@ -125,6 +113,19 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
             </select>
           </div>
         ))}
+
+        {(subjectId || objectId || verbId) && (
+          <div className="flex items-end sm:col-span-3 justify-end -mt-1">
+            <button
+              type="button"
+              onClick={() => { setSubjectId(''); setObjectId(''); setVerbId(''); }}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-destructive/10 text-destructive font-bold text-sm hover:bg-destructive/20 transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              전체 초기화
+            </button>
+          </div>
+        )}
       </div>
 
       <button
