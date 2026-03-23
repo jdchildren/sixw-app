@@ -18,6 +18,9 @@ import foxAppleEat from '@/assets/fox-apple-eat.png';
 import foxApplePeel from '@/assets/fox-apple-peel.png';
 import foxAppleWash from '@/assets/fox-apple-wash.png';
 import foxAppleGrind from '@/assets/fox-apple-grind.png';
+import rabbitFoxLike from '@/assets/rabbit-fox-like.png';
+import rabbitBearLike from '@/assets/rabbit-bear-like.png';
+import rabbitSheepLike from '@/assets/rabbit-sheep-like.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -27,6 +30,9 @@ export const sampleWords: WordItem[] = [
   { id: 'subj-fox', category: 'subject', text: '여우가' },
   { id: 'obj-apple', category: 'object', text: '사과를' },
   { id: 'obj-house', category: 'object', text: '집을' },
+  { id: 'obj-fox', category: 'object', text: '여우를' },
+  { id: 'obj-bear', category: 'object', text: '곰을' },
+  { id: 'obj-sheep', category: 'object', text: '양을' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -35,6 +41,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-split', category: 'verb', text: '쪼개요' },
   { id: 'verb-cut', category: 'verb', text: '잘라요' },
   { id: 'verb-build', category: 'verb', text: '지어요' },
+  { id: 'verb-like', category: 'verb', text: '좋아해요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -58,4 +65,7 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-peel', imageUrl: foxApplePeel },
   { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-wash', imageUrl: foxAppleWash },
   { subjectId: 'subj-fox', objectId: 'obj-apple', verbId: 'verb-grind', imageUrl: foxAppleGrind },
+  { subjectId: 'subj-rabbit', objectId: 'obj-fox', verbId: 'verb-like', imageUrl: rabbitFoxLike },
+  { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-like', imageUrl: rabbitBearLike },
+  { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-like', imageUrl: rabbitSheepLike },
 ];
