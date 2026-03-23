@@ -88,10 +88,22 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
 
   return (
     <div className="rounded-2xl border-2 border-primary/15 bg-card p-6 card-shadow">
-      <h2 className="font-bold text-xl mb-5 flex items-center gap-2">
-        <Sparkles className="w-5 h-5 text-primary" />
-        문장 만들기
-      </h2>
+      <div className="flex items-center justify-between mb-5">
+        <h2 className="font-bold text-xl flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-primary" />
+          문장 만들기
+        </h2>
+        {(subjectId || objectId || verbId) && (
+          <button
+            type="button"
+            onClick={() => { setSubjectId(''); setObjectId(''); setVerbId(''); }}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[hsl(var(--kiddy-blue))]/15 text-[hsl(var(--kiddy-blue))] font-bold text-sm hover:bg-[hsl(var(--kiddy-blue))]/25 transition-colors btn-puffy"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            전체 초기화
+          </button>
+        )}
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
         {[
