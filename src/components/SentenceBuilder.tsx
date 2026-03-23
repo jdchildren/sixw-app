@@ -119,7 +119,7 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
             <button
               type="button"
               onClick={() => { setSubjectId(''); setObjectId(''); setVerbId(''); }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-destructive/10 text-destructive font-bold text-sm hover:bg-destructive/20 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[hsl(var(--kiddy-blue))]/15 text-[hsl(var(--kiddy-blue))] font-bold text-sm hover:bg-[hsl(var(--kiddy-blue))]/25 transition-colors btn-puffy"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               전체 초기화
