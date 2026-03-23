@@ -125,19 +125,6 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
             </select>
           </div>
         ))}
-
-        {(subjectId || objectId || verbId) && (
-          <div className="flex items-end sm:col-span-3 justify-end -mt-1">
-            <button
-              type="button"
-              onClick={() => { setSubjectId(''); setObjectId(''); setVerbId(''); }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[hsl(var(--kiddy-blue))]/15 text-[hsl(var(--kiddy-blue))] font-bold text-sm hover:bg-[hsl(var(--kiddy-blue))]/25 transition-colors btn-puffy"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              전체 초기화
-            </button>
-          </div>
-        )}
       </div>
 
       <button
