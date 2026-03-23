@@ -18,6 +18,9 @@ import foxAppleEat from '@/assets/fox-apple-eat.png';
 import foxApplePeel from '@/assets/fox-apple-peel.png';
 import foxAppleWash from '@/assets/fox-apple-wash.png';
 import foxAppleGrind from '@/assets/fox-apple-grind.png';
+import rabbitFoxLike from '@/assets/rabbit-fox-like.png';
+import rabbitBearLike from '@/assets/rabbit-bear-like.png';
+import rabbitSheepLike from '@/assets/rabbit-sheep-like.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
