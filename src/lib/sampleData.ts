@@ -95,4 +95,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-call', imageUrl: rabbitBearCall },
   { subjectId: 'subj-rabbit', objectId: 'obj-fox', verbId: 'verb-call', imageUrl: rabbitFoxCall },
   { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-call', imageUrl: rabbitSheepCall },
+  { subjectId: 'subj-bear', objectId: 'obj-book', verbId: 'verb-read', imageUrl: bearBookRead },
+  { subjectId: 'subj-fox', objectId: 'obj-book', verbId: 'verb-read', imageUrl: foxBookRead },
+  { subjectId: 'subj-rabbit', objectId: 'obj-book', verbId: 'verb-read', imageUrl: rabbitBookRead },
+  { subjectId: 'subj-sheep', objectId: 'obj-book', verbId: 'verb-read', imageUrl: sheepBookRead },
 ];
