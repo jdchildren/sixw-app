@@ -7,7 +7,7 @@ interface SentenceBuilderProps {
   words: WordItem[];
   links: SentenceLink[];
   onAddCard: (card: Omit<SentenceCard, 'id'>) => void;
-  labels?: { subject?: string; object?: string; verb?: string };
+  categoryLabels?: { subject?: string; object?: string; verb?: string };
 }
 
 const labelColors = [
