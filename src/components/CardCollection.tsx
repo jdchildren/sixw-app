@@ -174,12 +174,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
         for (let i = 0; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], layout);
-          // PNG에 푸터 텍스트 추가
+          // PNG에 푸터 텍스트 추가 (scale 2 보정)
           const ctx = canvas.getContext('2d')!;
-          ctx.font = '16px sans-serif';
+          ctx.font = '20px sans-serif';
           ctx.fillStyle = '#aaaaaa';
           ctx.textAlign = 'center';
-          ctx.fillText(footerText, canvas.width / 2, canvas.height - 10);
+          ctx.fillText(footerText, canvas.width / 2, canvas.height - 14);
 
           const link = document.createElement('a');
           link.download = pages.length === 1
