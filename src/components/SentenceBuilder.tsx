@@ -132,7 +132,7 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
               <option value="">선택하세요</option>
               {options.map(w => {
                 const count = countForWord(w.id, field);
-                return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
+                return <option key={w.id} value={w.id}>{w.text}{field !== 'verb' ? ` (${count})` : ''}</option>;
               })}
             </select>
           </div>
