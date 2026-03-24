@@ -34,6 +34,10 @@ import bearBookRead from '@/assets/bear-book-read.png';
 import foxBookRead from '@/assets/fox-book-read.png';
 import rabbitBookRead from '@/assets/rabbit-book-read.png';
 import sheepBookRead from '@/assets/sheep-book-read.png';
+import bearPictureDraw from '@/assets/bear-picture-draw.png';
+import foxPictureDraw from '@/assets/fox-picture-draw.png';
+import rabbitPictureDraw from '@/assets/rabbit-picture-draw.png';
+import sheepPictureDraw from '@/assets/sheep-picture-draw.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -47,6 +51,7 @@ export const sampleWords: WordItem[] = [
   { id: 'obj-bear', category: 'object', text: '곰을' },
   { id: 'obj-sheep', category: 'object', text: '양을' },
   { id: 'obj-book', category: 'object', text: '책을' },
+  { id: 'obj-picture', category: 'object', text: '그림을' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -60,6 +65,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-dislike', category: 'verb', text: '싫어해요' },
   { id: 'verb-call', category: 'verb', text: '불러요' },
   { id: 'verb-read', category: 'verb', text: '읽어요' },
+  { id: 'verb-draw', category: 'verb', text: '그려요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -99,4 +105,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-book', verbId: 'verb-read', imageUrl: foxBookRead },
   { subjectId: 'subj-rabbit', objectId: 'obj-book', verbId: 'verb-read', imageUrl: rabbitBookRead },
   { subjectId: 'subj-sheep', objectId: 'obj-book', verbId: 'verb-read', imageUrl: sheepBookRead },
+  { subjectId: 'subj-bear', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: bearPictureDraw },
+  { subjectId: 'subj-fox', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: foxPictureDraw },
+  { subjectId: 'subj-rabbit', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: rabbitPictureDraw },
+  { subjectId: 'subj-sheep', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: sheepPictureDraw },
 ];
