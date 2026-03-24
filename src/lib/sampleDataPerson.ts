@@ -4,6 +4,9 @@ import rabbitFoxPlay from '@/assets/rabbit-fox-play.png';
 import bearFoxPlay from '@/assets/bear-fox-play.png';
 import sheepBearPlay from '@/assets/sheep-bear-play.png';
 import foxSheepPlay from '@/assets/fox-sheep-play.png';
+import rabbitBearTalk from '@/assets/rabbit-bear-talk.png';
+import rabbitSheepTalk from '@/assets/rabbit-sheep-talk.png';
+import rabbitFoxTalk from '@/assets/rabbit-fox-talk.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
