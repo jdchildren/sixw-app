@@ -82,4 +82,6 @@ export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'obj-sheep', verbId: 'verb-fight', imageUrl: bearSheepFight },
   { subjectId: 'subj-sheep', objectId: 'obj-fox', verbId: 'verb-fight', imageUrl: sheepFoxFight },
   { subjectId: 'subj-fox', objectId: 'obj-sheep', verbId: 'verb-fight', imageUrl: sheepFoxFight },
+  { subjectId: 'subj-bear', objectId: 'obj-fox', verbId: 'verb-fight', imageUrl: bearFoxFight },
+  { subjectId: 'subj-fox', objectId: 'obj-bear', verbId: 'verb-fight', imageUrl: bearFoxFight },
 ];
