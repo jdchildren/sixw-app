@@ -10,6 +10,14 @@ const cardTypes = [
     color: 'bg-primary',
     emoji: '📝',
   },
+  {
+    path: '/three-word-person',
+    title: '3어절: 누가 누구에게/랑 해요',
+    description: '주어 + 대상 + 동사로 문장을 만들어요',
+    example: '🐰 토끼가 여우를 좋아해요',
+    color: 'bg-primary',
+    emoji: '🤝',
+  },
 ];
 
 export default function Index() {
