@@ -51,6 +51,7 @@ export const personWords: WordItem[] = [
   { id: 'verb-play', category: 'verb', text: '놀아요' },
   { id: 'verb-talk', category: 'verb', text: '말해요' },
   { id: 'verb-fight', category: 'verb', text: '싸워요' },
+  { id: 'verb-lean', category: 'verb', text: '기대요' },
 ];
 
 export const personLinks: SentenceLink[] = [
