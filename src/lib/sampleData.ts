@@ -42,6 +42,10 @@ import bearPaperCut from '@/assets/bear-paper-cut.png';
 import foxPaperCut from '@/assets/fox-paper-cut.png';
 import rabbitPaperCut from '@/assets/rabbit-paper-cut.png';
 import sheepPaperCut from '@/assets/sheep-paper-cut.png';
+import bearWaterDrink from '@/assets/bear-water-drink.png';
+import foxWaterDrink from '@/assets/fox-water-drink.png';
+import rabbitWaterDrink from '@/assets/rabbit-water-drink.png';
+import sheepWaterDrink from '@/assets/sheep-water-drink.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -57,6 +61,7 @@ export const sampleWords: WordItem[] = [
   { id: 'obj-book', category: 'object', text: '책을' },
   { id: 'obj-picture', category: 'object', text: '그림을' },
   { id: 'obj-paper', category: 'object', text: '색종이를' },
+  { id: 'obj-water', category: 'object', text: '물을' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -71,6 +76,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-call', category: 'verb', text: '불러요' },
   { id: 'verb-read', category: 'verb', text: '읽어요' },
   { id: 'verb-draw', category: 'verb', text: '그려요' },
+  { id: 'verb-drink', category: 'verb', text: '마셔요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -118,4 +124,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: foxPaperCut },
   { subjectId: 'subj-rabbit', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: rabbitPaperCut },
   { subjectId: 'subj-sheep', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: sheepPaperCut },
+  { subjectId: 'subj-bear', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: bearWaterDrink },
+  { subjectId: 'subj-fox', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: foxWaterDrink },
+  { subjectId: 'subj-rabbit', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: rabbitWaterDrink },
+  { subjectId: 'subj-sheep', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: sheepWaterDrink },
 ];
