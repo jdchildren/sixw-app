@@ -117,9 +117,9 @@ export default function SentenceBuilder({ words, links, onAddCard, labels }: Sen
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
         {[
-          { label: '누가 👤', value: subjectId, options: subjects, field: 'subject' as const, color: labelColors[0] },
-          { label: '무엇을 🍎', value: objectId, options: objects, field: 'object' as const, color: labelColors[1] },
-          { label: '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
+          { label: labels?.subject || '누가 👤', value: subjectId, options: subjects, field: 'subject' as const, color: labelColors[0] },
+          { label: labels?.object || '무엇을 🍎', value: objectId, options: objects, field: 'object' as const, color: labelColors[1] },
+          { label: labels?.verb || '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
         ].map(({ label, value, options, field, color }) => (
           <div key={field}>
             <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
