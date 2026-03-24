@@ -22,6 +22,7 @@ import rabbitFoxFight from '@/assets/rabbit-fox-fight.png';
 import sheepBearFight from '@/assets/sheep-bear-fight.png';
 import sheepFoxFight from '@/assets/sheep-fox-fight.png';
 import bearSheepFight from '@/assets/bear-sheep-fight.png';
+import bearFoxFight from '@/assets/bear-fox-fight.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
