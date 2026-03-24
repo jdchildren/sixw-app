@@ -91,4 +91,10 @@ export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-sheep', verbId: 'verb-fight', imageUrl: sheepFoxFight },
   { subjectId: 'subj-bear', objectId: 'obj-fox', verbId: 'verb-fight', imageUrl: bearFoxFight },
   { subjectId: 'subj-fox', objectId: 'obj-bear', verbId: 'verb-fight', imageUrl: bearFoxFight },
+  { subjectId: 'subj-rabbit', objectId: 'obj-bear-ege', verbId: 'verb-lean', imageUrl: rabbitBearLean },
+  { subjectId: 'subj-rabbit', objectId: 'obj-sheep-ege', verbId: 'verb-lean', imageUrl: rabbitSheepLean },
+  { subjectId: 'subj-rabbit', objectId: 'obj-fox-ege', verbId: 'verb-lean', imageUrl: rabbitFoxLean },
+  { subjectId: 'subj-fox', objectId: 'obj-sheep-ege', verbId: 'verb-lean', imageUrl: foxSheepLean },
+  { subjectId: 'subj-fox', objectId: 'obj-bear-ege', verbId: 'verb-lean', imageUrl: foxBearLean },
+  { subjectId: 'subj-fox', objectId: 'obj-rabbit-ege', verbId: 'verb-lean', imageUrl: foxRabbitLean },
 ];
