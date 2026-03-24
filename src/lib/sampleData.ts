@@ -58,6 +58,10 @@ import bearCreamApply from '@/assets/bear-cream-apply.png';
 import foxCreamApply from '@/assets/fox-cream-apply.png';
 import rabbitCreamApply from '@/assets/rabbit-cream-apply.png';
 import sheepCreamApply from '@/assets/sheep-cream-apply.png';
+import rabbitBlockStack from '@/assets/rabbit-block-stack.png';
+import bearBlockStack from '@/assets/bear-block-stack.png';
+import foxBlockStack from '@/assets/fox-block-stack.png';
+import sheepBlockStack from '@/assets/sheep-block-stack.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -95,6 +99,8 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-write', category: 'verb', text: '써요' },
   { id: 'obj-cream', category: 'object', text: '크림을' },
   { id: 'verb-apply', category: 'verb', text: '발라요' },
+  { id: 'obj-block', category: 'object', text: '블록을' },
+  { id: 'verb-stack', category: 'verb', text: '쌓아요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -158,4 +164,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-cream', verbId: 'verb-apply', imageUrl: foxCreamApply },
   { subjectId: 'subj-rabbit', objectId: 'obj-cream', verbId: 'verb-apply', imageUrl: rabbitCreamApply },
   { subjectId: 'subj-sheep', objectId: 'obj-cream', verbId: 'verb-apply', imageUrl: sheepCreamApply },
+  { subjectId: 'subj-rabbit', objectId: 'obj-block', verbId: 'verb-stack', imageUrl: rabbitBlockStack },
+  { subjectId: 'subj-bear', objectId: 'obj-block', verbId: 'verb-stack', imageUrl: bearBlockStack },
+  { subjectId: 'subj-fox', objectId: 'obj-block', verbId: 'verb-stack', imageUrl: foxBlockStack },
+  { subjectId: 'subj-sheep', objectId: 'obj-block', verbId: 'verb-stack', imageUrl: sheepBlockStack },
 ];
