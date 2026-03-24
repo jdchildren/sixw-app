@@ -124,4 +124,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: foxPaperCut },
   { subjectId: 'subj-rabbit', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: rabbitPaperCut },
   { subjectId: 'subj-sheep', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: sheepPaperCut },
+  { subjectId: 'subj-bear', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: bearWaterDrink },
+  { subjectId: 'subj-fox', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: foxWaterDrink },
+  { subjectId: 'subj-rabbit', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: rabbitWaterDrink },
+  { subjectId: 'subj-sheep', objectId: 'obj-water', verbId: 'verb-drink', imageUrl: sheepWaterDrink },
 ];
