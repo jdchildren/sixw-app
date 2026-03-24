@@ -54,6 +54,10 @@ import bearLetterWrite from '@/assets/bear-letter-write.png';
 import foxLetterWrite from '@/assets/fox-letter-write.png';
 import rabbitLetterWrite from '@/assets/rabbit-letter-write.png';
 import sheepLetterWrite from '@/assets/sheep-letter-write.png';
+import bearCreamApply from '@/assets/bear-cream-apply.png';
+import foxCreamApply from '@/assets/fox-cream-apply.png';
+import rabbitCreamApply from '@/assets/rabbit-cream-apply.png';
+import sheepCreamApply from '@/assets/sheep-cream-apply.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
