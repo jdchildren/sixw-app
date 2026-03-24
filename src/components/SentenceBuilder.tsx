@@ -130,7 +130,10 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
               className={`${selectClass} ${color.border}`}
             >
               <option value="">선택하세요</option>
-              {options.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
+              {options.map(w => {
+                const count = countForWord(w.id, field);
+                return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
+              })}
             </select>
           </div>
         ))}
