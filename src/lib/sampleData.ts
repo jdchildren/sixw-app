@@ -50,6 +50,10 @@ import bearOrigamiFold from '@/assets/bear-origami-fold.png';
 import foxOrigamiFold from '@/assets/fox-origami-fold.png';
 import rabbitOrigamiFold from '@/assets/rabbit-origami-fold.png';
 import sheepOrigamiFold from '@/assets/sheep-origami-fold.png';
+import bearLetterWrite from '@/assets/bear-letter-write.png';
+import foxLetterWrite from '@/assets/fox-letter-write.png';
+import rabbitLetterWrite from '@/assets/rabbit-letter-write.png';
+import sheepLetterWrite from '@/assets/sheep-letter-write.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -67,6 +71,7 @@ export const sampleWords: WordItem[] = [
   { id: 'obj-paper', category: 'object', text: '색종이를' },
   { id: 'obj-water', category: 'object', text: '물을' },
   { id: 'obj-origami', category: 'object', text: '종이를' },
+  { id: 'obj-letter', category: 'object', text: '글씨를' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -83,6 +88,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-draw', category: 'verb', text: '그려요' },
   { id: 'verb-drink', category: 'verb', text: '마셔요' },
   { id: 'verb-fold', category: 'verb', text: '접어요' },
+  { id: 'verb-write', category: 'verb', text: '써요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -138,4 +144,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-origami', verbId: 'verb-fold', imageUrl: foxOrigamiFold },
   { subjectId: 'subj-rabbit', objectId: 'obj-origami', verbId: 'verb-fold', imageUrl: rabbitOrigamiFold },
   { subjectId: 'subj-sheep', objectId: 'obj-origami', verbId: 'verb-fold', imageUrl: sheepOrigamiFold },
+  { subjectId: 'subj-bear', objectId: 'obj-letter', verbId: 'verb-write', imageUrl: bearLetterWrite },
+  { subjectId: 'subj-fox', objectId: 'obj-letter', verbId: 'verb-write', imageUrl: foxLetterWrite },
+  { subjectId: 'subj-rabbit', objectId: 'obj-letter', verbId: 'verb-write', imageUrl: rabbitLetterWrite },
+  { subjectId: 'subj-sheep', objectId: 'obj-letter', verbId: 'verb-write', imageUrl: sheepLetterWrite },
 ];
