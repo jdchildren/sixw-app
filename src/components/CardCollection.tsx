@@ -156,6 +156,16 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
     if (cards.length === 0) return;
     setDownloading(true);
     try {
+      // 다운로드 시간 & IP 가져오기
+      const now = new Date();
+      const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      let ip = '';
+      try {
+        const res = await fetch('https://api.ipify.org?format=text');
+        ip = await res.text();
+      } catch { ip = 'unknown'; }
+      const footerText = `${timestamp}  |  ${ip}`;
+
       const pages = chunkArray(cards, perPage);
 
       if (format === 'png') {
