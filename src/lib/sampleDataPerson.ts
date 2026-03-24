@@ -12,6 +12,8 @@ import bearRabbitTalk from '@/assets/bear-rabbit-talk.png';
 import bearFoxTalk from '@/assets/bear-fox-talk.png';
 import sheepRabbitTalk from '@/assets/sheep-rabbit-talk.png';
 import bearSheepTalk from '@/assets/bear-sheep-talk.png';
+import foxBearTalk from '@/assets/fox-bear-talk.png';
+import foxSheepTalk from '@/assets/fox-sheep-talk.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
