@@ -46,6 +46,10 @@ import bearWaterDrink from '@/assets/bear-water-drink.png';
 import foxWaterDrink from '@/assets/fox-water-drink.png';
 import rabbitWaterDrink from '@/assets/rabbit-water-drink.png';
 import sheepWaterDrink from '@/assets/sheep-water-drink.png';
+import bearOrigamiFold from '@/assets/bear-origami-fold.png';
+import foxOrigamiFold from '@/assets/fox-origami-fold.png';
+import rabbitOrigamiFold from '@/assets/rabbit-origami-fold.png';
+import sheepOrigamiFold from '@/assets/sheep-origami-fold.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
