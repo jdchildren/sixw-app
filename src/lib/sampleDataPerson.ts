@@ -23,6 +23,12 @@ import sheepBearFight from '@/assets/sheep-bear-fight.png';
 import sheepFoxFight from '@/assets/sheep-fox-fight.png';
 import bearSheepFight from '@/assets/bear-sheep-fight.png';
 import bearFoxFight from '@/assets/bear-fox-fight.png';
+import rabbitBearLean from '@/assets/rabbit-bear-lean.png';
+import rabbitSheepLean from '@/assets/rabbit-sheep-lean.png';
+import rabbitFoxLean from '@/assets/rabbit-fox-lean.png';
+import foxSheepLean from '@/assets/fox-sheep-lean.png';
+import foxBearLean from '@/assets/fox-bear-lean.png';
+import foxRabbitLean from '@/assets/fox-rabbit-lean.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
