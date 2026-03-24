@@ -42,6 +42,10 @@ import bearPaperCut from '@/assets/bear-paper-cut.png';
 import foxPaperCut from '@/assets/fox-paper-cut.png';
 import rabbitPaperCut from '@/assets/rabbit-paper-cut.png';
 import sheepPaperCut from '@/assets/sheep-paper-cut.png';
+import bearWaterDrink from '@/assets/bear-water-drink.png';
+import foxWaterDrink from '@/assets/fox-water-drink.png';
+import rabbitWaterDrink from '@/assets/rabbit-water-drink.png';
+import sheepWaterDrink from '@/assets/sheep-water-drink.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
