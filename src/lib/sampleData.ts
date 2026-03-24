@@ -56,6 +56,7 @@ export const sampleWords: WordItem[] = [
   { id: 'obj-sheep', category: 'object', text: '양을' },
   { id: 'obj-book', category: 'object', text: '책을' },
   { id: 'obj-picture', category: 'object', text: '그림을' },
+  { id: 'obj-paper', category: 'object', text: '색종이를' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
