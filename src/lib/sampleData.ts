@@ -27,6 +27,9 @@ import rabbitFoxPush from '@/assets/rabbit-fox-push.png';
 import rabbitFoxDislike from '@/assets/rabbit-fox-dislike.png';
 import rabbitSheepDislike from '@/assets/rabbit-sheep-dislike.png';
 import rabbitBearDislike from '@/assets/rabbit-bear-dislike.png';
+import rabbitBearCall from '@/assets/rabbit-bear-call.png';
+import rabbitFoxCall from '@/assets/rabbit-fox-call.png';
+import rabbitSheepCall from '@/assets/rabbit-sheep-call.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -50,6 +53,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-like', category: 'verb', text: '좋아해요' },
   { id: 'verb-push', category: 'verb', text: '밀어요' },
   { id: 'verb-dislike', category: 'verb', text: '싫어해요' },
+  { id: 'verb-call', category: 'verb', text: '불러요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -82,4 +86,7 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-fox', verbId: 'verb-dislike', imageUrl: rabbitFoxDislike },
   { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-dislike', imageUrl: rabbitSheepDislike },
   { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-dislike', imageUrl: rabbitBearDislike },
+  { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-call', imageUrl: rabbitBearCall },
+  { subjectId: 'subj-rabbit', objectId: 'obj-fox', verbId: 'verb-call', imageUrl: rabbitFoxCall },
+  { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-call', imageUrl: rabbitSheepCall },
 ];
