@@ -14,6 +14,12 @@ import sheepRabbitTalk from '@/assets/sheep-rabbit-talk.png';
 import bearSheepTalk from '@/assets/bear-sheep-talk.png';
 import foxBearTalk from '@/assets/fox-bear-talk.png';
 import foxSheepTalk from '@/assets/fox-sheep-talk.png';
+import rabbitBearFight from '@/assets/rabbit-bear-fight.png';
+import rabbitSheepFight from '@/assets/rabbit-sheep-fight.png';
+import rabbitFoxFight from '@/assets/rabbit-fox-fight.png';
+import sheepBearFight from '@/assets/sheep-bear-fight.png';
+import sheepFoxFight from '@/assets/sheep-fox-fight.png';
+import bearSheepFight from '@/assets/bear-sheep-fight.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
