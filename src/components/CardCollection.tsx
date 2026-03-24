@@ -174,12 +174,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
         for (let i = 0; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], layout);
-          // PNG에 푸터 텍스트 추가
+          // PNG에 푸터 텍스트 추가 (scale 2 보정)
           const ctx = canvas.getContext('2d')!;
-          ctx.font = '16px sans-serif';
+          ctx.font = '20px sans-serif';
           ctx.fillStyle = '#aaaaaa';
           ctx.textAlign = 'center';
-          ctx.fillText(footerText, canvas.width / 2, canvas.height - 10);
+          ctx.fillText(footerText, canvas.width / 2, canvas.height - 14);
 
           const link = document.createElement('a');
           link.download = pages.length === 1
@@ -205,22 +205,24 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         const addCanvasToPdf = (canvas: HTMLCanvasElement, isFirstPage: boolean) => {
           const pageW = isLandscape ? 297 : 210;
           const pageH = isLandscape ? 210 : 297;
+          const footerMargin = 8; // 하단 푸터용 여백(mm)
 
           if (!isFirstPage) {
             pdf.addPage('a4', orientation);
           }
 
+          const usableH = pageH - footerMargin;
           const imageRatio = canvas.width / canvas.height;
           let renderW = pageW;
           let renderH = renderW / imageRatio;
 
-          if (renderH > pageH) {
-            renderH = pageH;
+          if (renderH > usableH) {
+            renderH = usableH;
             renderW = renderH * imageRatio;
           }
 
           const offsetX = (pageW - renderW) / 2;
-          const offsetY = (pageH - renderH) / 2;
+          const offsetY = (usableH - renderH) / 2;
 
           pdf.addImage(
             canvas.toDataURL('image/jpeg', 0.95),
@@ -232,9 +234,9 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           );
 
           // PDF 하단에 푸터 텍스트 추가
-          pdf.setFontSize(8);
+          pdf.setFontSize(7);
           pdf.setTextColor(170, 170, 170);
-          pdf.text(footerText, pageW / 2, pageH - 5, { align: 'center' });
+          pdf.text(footerText, pageW / 2, pageH - 3, { align: 'center' });
         };
 
         addCanvasToPdf(firstCanvas, true);
