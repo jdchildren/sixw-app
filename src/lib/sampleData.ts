@@ -38,6 +38,10 @@ import bearPictureDraw from '@/assets/bear-picture-draw.png';
 import foxPictureDraw from '@/assets/fox-picture-draw.png';
 import rabbitPictureDraw from '@/assets/rabbit-picture-draw.png';
 import sheepPictureDraw from '@/assets/sheep-picture-draw.png';
+import bearPaperCut from '@/assets/bear-paper-cut.png';
+import foxPaperCut from '@/assets/fox-paper-cut.png';
+import rabbitPaperCut from '@/assets/rabbit-paper-cut.png';
+import sheepPaperCut from '@/assets/sheep-paper-cut.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
