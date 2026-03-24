@@ -38,6 +38,10 @@ import bearPictureDraw from '@/assets/bear-picture-draw.png';
 import foxPictureDraw from '@/assets/fox-picture-draw.png';
 import rabbitPictureDraw from '@/assets/rabbit-picture-draw.png';
 import sheepPictureDraw from '@/assets/sheep-picture-draw.png';
+import bearPaperCut from '@/assets/bear-paper-cut.png';
+import foxPaperCut from '@/assets/fox-paper-cut.png';
+import rabbitPaperCut from '@/assets/rabbit-paper-cut.png';
+import sheepPaperCut from '@/assets/sheep-paper-cut.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -52,6 +56,7 @@ export const sampleWords: WordItem[] = [
   { id: 'obj-sheep', category: 'object', text: '양을' },
   { id: 'obj-book', category: 'object', text: '책을' },
   { id: 'obj-picture', category: 'object', text: '그림을' },
+  { id: 'obj-paper', category: 'object', text: '색종이를' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -109,4 +114,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: foxPictureDraw },
   { subjectId: 'subj-rabbit', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: rabbitPictureDraw },
   { subjectId: 'subj-sheep', objectId: 'obj-picture', verbId: 'verb-draw', imageUrl: sheepPictureDraw },
+  { subjectId: 'subj-bear', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: bearPaperCut },
+  { subjectId: 'subj-fox', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: foxPaperCut },
+  { subjectId: 'subj-rabbit', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: rabbitPaperCut },
+  { subjectId: 'subj-sheep', objectId: 'obj-paper', verbId: 'verb-cut', imageUrl: sheepPaperCut },
 ];
