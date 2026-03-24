@@ -230,6 +230,11 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             renderW,
             renderH,
           );
+
+          // PDF 하단에 푸터 텍스트 추가
+          pdf.setFontSize(8);
+          pdf.setTextColor(170, 170, 170);
+          pdf.text(footerText, pageW / 2, pageH - 5, { align: 'center' });
         };
 
         addCanvasToPdf(firstCanvas, true);
