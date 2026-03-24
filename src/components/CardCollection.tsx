@@ -156,6 +156,16 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
     if (cards.length === 0) return;
     setDownloading(true);
     try {
+      // 다운로드 시간 & IP 가져오기
+      const now = new Date();
+      const timestamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      let ip = '';
+      try {
+        const res = await fetch('https://api.ipify.org?format=text');
+        ip = await res.text();
+      } catch { ip = 'unknown'; }
+      const footerText = `${timestamp}  |  ${ip}`;
+
       const pages = chunkArray(cards, perPage);
 
       if (format === 'png') {
@@ -164,6 +174,13 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         }
         for (let i = 0; i < pages.length; i++) {
           const canvas = await renderPageToCanvas(pages[i], layout);
+          // PNG에 푸터 텍스트 추가
+          const ctx = canvas.getContext('2d')!;
+          ctx.font = '16px sans-serif';
+          ctx.fillStyle = '#aaaaaa';
+          ctx.textAlign = 'center';
+          ctx.fillText(footerText, canvas.width / 2, canvas.height - 10);
+
           const link = document.createElement('a');
           link.download = pages.length === 1
             ? '문장카드.png'
@@ -213,6 +230,11 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             renderW,
             renderH,
           );
+
+          // PDF 하단에 푸터 텍스트 추가
+          pdf.setFontSize(8);
+          pdf.setTextColor(170, 170, 170);
+          pdf.text(footerText, pageW / 2, pageH - 5, { align: 'center' });
         };
 
         addCanvasToPdf(firstCanvas, true);
