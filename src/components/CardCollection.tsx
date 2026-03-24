@@ -173,13 +173,21 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           alert(`카드가 ${cards.length}장이라 ${pages.length}개의 PNG 파일로 나눠서 다운로드됩니다.\n브라우저에서 여러 파일 다운로드를 허용해 주세요.`);
         }
         for (let i = 0; i < pages.length; i++) {
-          const canvas = await renderPageToCanvas(pages[i], layout);
-          // PNG에 푸터 텍스트 추가 (scale 2 보정)
+          const srcCanvas = await renderPageToCanvas(pages[i], layout);
+          // 푸터 공간을 추가한 새 캔버스 생성
+          const footerH = 32;
+          const canvas = document.createElement('canvas');
+          canvas.width = srcCanvas.width;
+          canvas.height = srcCanvas.height + footerH;
           const ctx = canvas.getContext('2d')!;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(srcCanvas, 0, 0);
+          // 푸터 텍스트
           ctx.font = '20px sans-serif';
           ctx.fillStyle = '#aaaaaa';
           ctx.textAlign = 'center';
-          ctx.fillText(footerText, canvas.width / 2, canvas.height - 14);
+          ctx.fillText(footerText, canvas.width / 2, srcCanvas.height + footerH - 8);
 
           const link = document.createElement('a');
           link.download = pages.length === 1
