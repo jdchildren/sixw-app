@@ -16,7 +16,7 @@ const labelColors = [
   { bg: 'bg-secondary', text: 'text-secondary-foreground', border: 'border-secondary-foreground/20' },
 ];
 
-export default function SentenceBuilder({ words, links, onAddCard }: SentenceBuilderProps) {
+export default function SentenceBuilder({ words, links, onAddCard, labels }: SentenceBuilderProps) {
   const [subjectId, setSubjectId] = useState('');
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
