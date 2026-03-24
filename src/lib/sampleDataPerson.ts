@@ -103,4 +103,10 @@ export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'obj-sheep-ege', verbId: 'verb-lean', imageUrl: foxSheepLean },
   { subjectId: 'subj-fox', objectId: 'obj-bear-ege', verbId: 'verb-lean', imageUrl: foxBearLean },
   { subjectId: 'subj-fox', objectId: 'obj-rabbit-ege', verbId: 'verb-lean', imageUrl: foxRabbitLean },
+  { subjectId: 'subj-sheep', objectId: 'obj-bear-ege', verbId: 'verb-lean', imageUrl: sheepBearLean },
+  { subjectId: 'subj-sheep', objectId: 'obj-rabbit-ege', verbId: 'verb-lean', imageUrl: sheepRabbitLean },
+  { subjectId: 'subj-sheep', objectId: 'obj-fox-ege', verbId: 'verb-lean', imageUrl: sheepFoxLean },
+  { subjectId: 'subj-bear', objectId: 'obj-sheep-ege', verbId: 'verb-lean', imageUrl: bearSheepLean },
+  { subjectId: 'subj-bear', objectId: 'obj-fox-ege', verbId: 'verb-lean', imageUrl: bearFoxLean },
+  { subjectId: 'subj-bear', objectId: 'obj-rabbit-ege', verbId: 'verb-lean', imageUrl: bearRabbitLean },
 ];
