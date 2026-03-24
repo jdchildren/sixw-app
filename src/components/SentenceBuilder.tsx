@@ -31,6 +31,15 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
     links.filter(l => (!subjectId || l.subjectId === subjectId) && (!objectId || l.objectId === objectId)).map(l => l.verbId)
   );
 
+  // Count available combinations for each word
+  const countForWord = (wordId: string, category: 'subject' | 'object' | 'verb') => {
+    return links.filter(l => {
+      if (category === 'subject') return l.subjectId === wordId && (!objectId || l.objectId === objectId) && (!verbId || l.verbId === verbId);
+      if (category === 'object') return l.objectId === wordId && (!subjectId || l.subjectId === subjectId) && (!verbId || l.verbId === verbId);
+      return l.verbId === wordId && (!subjectId || l.subjectId === subjectId) && (!objectId || l.objectId === objectId);
+    }).length;
+  };
+
   const subjects = words.filter(w => w.category === 'subject' && availableSubjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
   const objects = words.filter(w => w.category === 'object' && availableObjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
   const verbs = words.filter(w => w.category === 'verb' && availableVerbIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
@@ -121,7 +130,10 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
               className={`${selectClass} ${color.border}`}
             >
               <option value="">선택하세요</option>
-              {options.map(w => <option key={w.id} value={w.id}>{w.text}</option>)}
+              {options.map(w => {
+                const count = countForWord(w.id, field);
+                return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
+              })}
             </select>
           </div>
         ))}
