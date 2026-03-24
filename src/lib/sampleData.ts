@@ -30,6 +30,10 @@ import rabbitBearDislike from '@/assets/rabbit-bear-dislike.png';
 import rabbitBearCall from '@/assets/rabbit-bear-call.png';
 import rabbitFoxCall from '@/assets/rabbit-fox-call.png';
 import rabbitSheepCall from '@/assets/rabbit-sheep-call.png';
+import bearBookRead from '@/assets/bear-book-read.png';
+import foxBookRead from '@/assets/fox-book-read.png';
+import rabbitBookRead from '@/assets/rabbit-book-read.png';
+import sheepBookRead from '@/assets/sheep-book-read.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
