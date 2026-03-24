@@ -30,6 +30,10 @@ import rabbitBearDislike from '@/assets/rabbit-bear-dislike.png';
 import rabbitBearCall from '@/assets/rabbit-bear-call.png';
 import rabbitFoxCall from '@/assets/rabbit-fox-call.png';
 import rabbitSheepCall from '@/assets/rabbit-sheep-call.png';
+import bearBookRead from '@/assets/bear-book-read.png';
+import foxBookRead from '@/assets/fox-book-read.png';
+import rabbitBookRead from '@/assets/rabbit-book-read.png';
+import sheepBookRead from '@/assets/sheep-book-read.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
@@ -42,6 +46,7 @@ export const sampleWords: WordItem[] = [
   { id: 'obj-fox', category: 'object', text: '여우를' },
   { id: 'obj-bear', category: 'object', text: '곰을' },
   { id: 'obj-sheep', category: 'object', text: '양을' },
+  { id: 'obj-book', category: 'object', text: '책을' },
   { id: 'verb-eat', category: 'verb', text: '먹어요' },
   { id: 'verb-peel', category: 'verb', text: '깎아요' },
   { id: 'verb-spit', category: 'verb', text: '뱉어요' },
@@ -54,6 +59,7 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-push', category: 'verb', text: '밀어요' },
   { id: 'verb-dislike', category: 'verb', text: '싫어해요' },
   { id: 'verb-call', category: 'verb', text: '불러요' },
+  { id: 'verb-read', category: 'verb', text: '읽어요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
@@ -89,4 +95,8 @@ export const sampleLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-call', imageUrl: rabbitBearCall },
   { subjectId: 'subj-rabbit', objectId: 'obj-fox', verbId: 'verb-call', imageUrl: rabbitFoxCall },
   { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-call', imageUrl: rabbitSheepCall },
+  { subjectId: 'subj-bear', objectId: 'obj-book', verbId: 'verb-read', imageUrl: bearBookRead },
+  { subjectId: 'subj-fox', objectId: 'obj-book', verbId: 'verb-read', imageUrl: foxBookRead },
+  { subjectId: 'subj-rabbit', objectId: 'obj-book', verbId: 'verb-read', imageUrl: rabbitBookRead },
+  { subjectId: 'subj-sheep', objectId: 'obj-book', verbId: 'verb-read', imageUrl: sheepBookRead },
 ];
