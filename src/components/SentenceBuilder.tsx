@@ -7,6 +7,7 @@ interface SentenceBuilderProps {
   words: WordItem[];
   links: SentenceLink[];
   onAddCard: (card: Omit<SentenceCard, 'id'>) => void;
+  categoryLabels?: { subject?: string; object?: string; verb?: string };
 }
 
 const labelColors = [
@@ -15,7 +16,7 @@ const labelColors = [
   { bg: 'bg-secondary', text: 'text-secondary-foreground', border: 'border-secondary-foreground/20' },
 ];
 
-export default function SentenceBuilder({ words, links, onAddCard }: SentenceBuilderProps) {
+export default function SentenceBuilder({ words, links, onAddCard, categoryLabels }: SentenceBuilderProps) {
   const [subjectId, setSubjectId] = useState('');
   const [objectId, setObjectId] = useState('');
   const [verbId, setVerbId] = useState('');
@@ -116,9 +117,9 @@ export default function SentenceBuilder({ words, links, onAddCard }: SentenceBui
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
         {[
-          { label: '누가 👤', value: subjectId, options: subjects, field: 'subject' as const, color: labelColors[0] },
-          { label: '무엇을 🍎', value: objectId, options: objects, field: 'object' as const, color: labelColors[1] },
-          { label: '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
+          { label: categoryLabels?.subject || '누가 👤', value: subjectId, options: subjects, field: 'subject' as const, color: labelColors[0] },
+          { label: categoryLabels?.object || '무엇을 🍎', value: objectId, options: objects, field: 'object' as const, color: labelColors[1] },
+          { label: categoryLabels?.verb || '어떻게 ✋', value: verbId, options: verbs, field: 'verb' as const, color: labelColors[2] },
         ].map(({ label, value, options, field, color }) => (
           <div key={field}>
             <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>

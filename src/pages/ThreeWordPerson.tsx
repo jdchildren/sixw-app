@@ -37,7 +37,7 @@ export default function ThreeWordPerson() {
 
       <main className="max-w-5xl mx-auto px-4 py-6 space-y-6">
         <section>
-          <SentenceBuilder words={personWords} links={personLinks} onAddCard={addCard} />
+          <SentenceBuilder words={personWords} links={personLinks} onAddCard={addCard} categoryLabels={{ object: '누구랑/에게 🤝', verb: '어떻게 ✋' }} />
         </section>
 
         {cards.length > 0 && (
