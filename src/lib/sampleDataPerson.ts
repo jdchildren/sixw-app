@@ -7,6 +7,11 @@ import foxSheepPlay from '@/assets/fox-sheep-play.png';
 import rabbitBearTalk from '@/assets/rabbit-bear-talk.png';
 import rabbitSheepTalk from '@/assets/rabbit-sheep-talk.png';
 import rabbitFoxTalk from '@/assets/rabbit-fox-talk.png';
+import foxRabbitTalk from '@/assets/fox-rabbit-talk.png';
+import bearRabbitTalk from '@/assets/bear-rabbit-talk.png';
+import bearFoxTalk from '@/assets/bear-fox-talk.png';
+import sheepRabbitTalk from '@/assets/sheep-rabbit-talk.png';
+import bearSheepTalk from '@/assets/bear-sheep-talk.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
