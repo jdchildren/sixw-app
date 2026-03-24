@@ -14,6 +14,12 @@ import sheepRabbitTalk from '@/assets/sheep-rabbit-talk.png';
 import bearSheepTalk from '@/assets/bear-sheep-talk.png';
 import foxBearTalk from '@/assets/fox-bear-talk.png';
 import foxSheepTalk from '@/assets/fox-sheep-talk.png';
+import rabbitBearFight from '@/assets/rabbit-bear-fight.png';
+import rabbitSheepFight from '@/assets/rabbit-sheep-fight.png';
+import rabbitFoxFight from '@/assets/rabbit-fox-fight.png';
+import sheepBearFight from '@/assets/sheep-bear-fight.png';
+import sheepFoxFight from '@/assets/sheep-fox-fight.png';
+import bearSheepFight from '@/assets/bear-sheep-fight.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
@@ -31,6 +37,7 @@ export const personWords: WordItem[] = [
   { id: 'verb-call', category: 'verb', text: '불러요' },
   { id: 'verb-play', category: 'verb', text: '놀아요' },
   { id: 'verb-talk', category: 'verb', text: '말해요' },
+  { id: 'verb-fight', category: 'verb', text: '싸워요' },
 ];
 
 export const personLinks: SentenceLink[] = [
@@ -56,4 +63,14 @@ export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'obj-sheep', verbId: 'verb-talk', imageUrl: bearSheepTalk },
   { subjectId: 'subj-fox', objectId: 'obj-bear', verbId: 'verb-talk', imageUrl: foxBearTalk },
   { subjectId: 'subj-fox', objectId: 'obj-sheep', verbId: 'verb-talk', imageUrl: foxSheepTalk },
+  { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-fight', imageUrl: rabbitBearFight },
+  { subjectId: 'subj-bear', objectId: 'obj-rabbit', verbId: 'verb-fight', imageUrl: rabbitBearFight },
+  { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-fight', imageUrl: rabbitSheepFight },
+  { subjectId: 'subj-sheep', objectId: 'obj-rabbit', verbId: 'verb-fight', imageUrl: rabbitSheepFight },
+  { subjectId: 'subj-rabbit', objectId: 'obj-fox', verbId: 'verb-fight', imageUrl: rabbitFoxFight },
+  { subjectId: 'subj-fox', objectId: 'obj-rabbit', verbId: 'verb-fight', imageUrl: rabbitFoxFight },
+  { subjectId: 'subj-sheep', objectId: 'obj-bear', verbId: 'verb-fight', imageUrl: sheepBearFight },
+  { subjectId: 'subj-bear', objectId: 'obj-sheep', verbId: 'verb-fight', imageUrl: bearSheepFight },
+  { subjectId: 'subj-sheep', objectId: 'obj-fox', verbId: 'verb-fight', imageUrl: sheepFoxFight },
+  { subjectId: 'subj-fox', objectId: 'obj-sheep', verbId: 'verb-fight', imageUrl: sheepFoxFight },
 ];
