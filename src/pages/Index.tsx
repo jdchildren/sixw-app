@@ -12,7 +12,7 @@ const cardTypes = [
   },
   {
     path: '/three-word-person',
-    title: '3어절: 누가 누구에게/랑 해요',
+    title: '3어절: 누가 누구에게/랑 ~ 해요',
     description: '주어 + 대상 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 여우랑 놀아요',
     color: 'bg-primary',
