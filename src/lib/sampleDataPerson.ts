@@ -1,4 +1,5 @@
 import rabbitSheepPlay from '@/assets/rabbit-sheep-play.png';
+import rabbitBearPlay from '@/assets/rabbit-bear-play.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
@@ -20,4 +21,6 @@ export const personWords: WordItem[] = [
 export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-sheep', verbId: 'verb-play', imageUrl: rabbitSheepPlay },
   { subjectId: 'subj-sheep', objectId: 'obj-rabbit', verbId: 'verb-play', imageUrl: rabbitSheepPlay },
+  { subjectId: 'subj-bear', objectId: 'obj-rabbit', verbId: 'verb-play', imageUrl: rabbitBearPlay },
+  { subjectId: 'subj-rabbit', objectId: 'obj-bear', verbId: 'verb-play', imageUrl: rabbitBearPlay },
 ];
