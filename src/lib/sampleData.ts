@@ -93,6 +93,8 @@ export const sampleWords: WordItem[] = [
   { id: 'verb-drink', category: 'verb', text: '마셔요' },
   { id: 'verb-fold', category: 'verb', text: '접어요' },
   { id: 'verb-write', category: 'verb', text: '써요' },
+  { id: 'obj-cream', category: 'object', text: '크림을' },
+  { id: 'verb-apply', category: 'verb', text: '발라요' },
 ];
 
 export const sampleLinks: SentenceLink[] = [
