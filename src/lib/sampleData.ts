@@ -50,6 +50,10 @@ import bearOrigamiFold from '@/assets/bear-origami-fold.png';
 import foxOrigamiFold from '@/assets/fox-origami-fold.png';
 import rabbitOrigamiFold from '@/assets/rabbit-origami-fold.png';
 import sheepOrigamiFold from '@/assets/sheep-origami-fold.png';
+import bearLetterWrite from '@/assets/bear-letter-write.png';
+import foxLetterWrite from '@/assets/fox-letter-write.png';
+import rabbitLetterWrite from '@/assets/rabbit-letter-write.png';
+import sheepLetterWrite from '@/assets/sheep-letter-write.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
