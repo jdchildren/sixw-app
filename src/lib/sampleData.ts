@@ -27,6 +27,9 @@ import rabbitFoxPush from '@/assets/rabbit-fox-push.png';
 import rabbitFoxDislike from '@/assets/rabbit-fox-dislike.png';
 import rabbitSheepDislike from '@/assets/rabbit-sheep-dislike.png';
 import rabbitBearDislike from '@/assets/rabbit-bear-dislike.png';
+import rabbitBearCall from '@/assets/rabbit-bear-call.png';
+import rabbitFoxCall from '@/assets/rabbit-fox-call.png';
+import rabbitSheepCall from '@/assets/rabbit-sheep-call.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const sampleWords: WordItem[] = [
