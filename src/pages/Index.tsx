@@ -18,6 +18,14 @@ const cardTypes = [
     color: 'bg-primary',
     emoji: '🤝',
   },
+  {
+    path: '/cause-effect',
+    title: '누가 ~해서 ~해요',
+    description: '주어 + 원인 + 결과로 문장을 만들어요',
+    example: '🐰 토끼가 넘어져서 울어요',
+    color: 'bg-primary',
+    emoji: '🔗',
+  },
 ];
 
 export default function Index() {

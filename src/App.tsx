@@ -21,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/three-word" element={<ThreeWord />} />
           <Route path="/three-word-person" element={<ThreeWordPerson />} />
+          <Route path="/cause-effect" element={<CauseEffect />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
