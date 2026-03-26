@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import ThreeWord from "./pages/ThreeWord.tsx";
 import ThreeWordPerson from "./pages/ThreeWordPerson.tsx";
+import CauseEffect from "./pages/CauseEffect.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
