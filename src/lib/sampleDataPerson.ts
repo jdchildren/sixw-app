@@ -38,6 +38,9 @@ import bearRabbitLean from '@/assets/bear-rabbit-lean.png';
 import rabbitBearGive from '@/assets/rabbit-bear-give.png';
 import rabbitFoxGive from '@/assets/rabbit-fox-give.png';
 import rabbitSheepGive from '@/assets/rabbit-sheep-give.png';
+import bearRabbitGive from '@/assets/bear-rabbit-give.png';
+import bearSheepGive from '@/assets/bear-sheep-give.png';
+import bearFoxGive from '@/assets/bear-fox-give.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
@@ -116,4 +119,7 @@ export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'obj-bear-ege', verbId: 'verb-give', imageUrl: rabbitBearGive },
   { subjectId: 'subj-rabbit', objectId: 'obj-fox-ege', verbId: 'verb-give', imageUrl: rabbitFoxGive },
   { subjectId: 'subj-rabbit', objectId: 'obj-sheep-ege', verbId: 'verb-give', imageUrl: rabbitSheepGive },
+  { subjectId: 'subj-bear', objectId: 'obj-rabbit-ege', verbId: 'verb-give', imageUrl: bearRabbitGive },
+  { subjectId: 'subj-bear', objectId: 'obj-sheep-ege', verbId: 'verb-give', imageUrl: bearSheepGive },
+  { subjectId: 'subj-bear', objectId: 'obj-fox-ege', verbId: 'verb-give', imageUrl: bearFoxGive },
 ];
