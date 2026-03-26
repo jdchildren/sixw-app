@@ -38,6 +38,9 @@ import bearRabbitLean from '@/assets/bear-rabbit-lean.png';
 import rabbitBearGive from '@/assets/rabbit-bear-give.png';
 import rabbitFoxGive from '@/assets/rabbit-fox-give.png';
 import rabbitSheepGive from '@/assets/rabbit-sheep-give.png';
+import bearRabbitGive from '@/assets/bear-rabbit-give.png';
+import bearSheepGive from '@/assets/bear-sheep-give.png';
+import bearFoxGive from '@/assets/bear-fox-give.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
