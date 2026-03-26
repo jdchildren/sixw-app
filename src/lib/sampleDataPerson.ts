@@ -44,6 +44,9 @@ import bearFoxGive from '@/assets/bear-fox-give.png';
 import foxSheepGive from '@/assets/fox-sheep-give.png';
 import foxBearGive from '@/assets/fox-bear-give.png';
 import foxRabbitGive from '@/assets/fox-rabbit-give.png';
+import sheepBearGive from '@/assets/sheep-bear-give.png';
+import sheepFoxGive from '@/assets/sheep-fox-give.png';
+import sheepRabbitGive from '@/assets/sheep-rabbit-give.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
