@@ -29,8 +29,7 @@ export default function ThreeWordPerson() {
             <Home className="w-5 h-5 text-primary" />
           </button>
           <div>
-            <h1 className="font-bold text-xl leading-tight">3어절 문장 카드 🤝</h1>
-            <p className="text-sm text-muted-foreground">누가 + 누구에게/랑 + 해요</p>
+            <h1 className="font-bold text-xl leading-tight">누가 + 누구에게/랑 + ~해요 🤝</h1>
           </div>
         </div>
       </header>
