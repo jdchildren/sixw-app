@@ -35,6 +35,9 @@ import sheepFoxLean from '@/assets/sheep-fox-lean.png';
 import bearSheepLean from '@/assets/bear-sheep-lean.png';
 import bearFoxLean from '@/assets/bear-fox-lean.png';
 import bearRabbitLean from '@/assets/bear-rabbit-lean.png';
+import rabbitBearGive from '@/assets/rabbit-bear-give.png';
+import rabbitFoxGive from '@/assets/rabbit-fox-give.png';
+import rabbitSheepGive from '@/assets/rabbit-sheep-give.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const personWords: WordItem[] = [
@@ -58,6 +61,7 @@ export const personWords: WordItem[] = [
   { id: 'verb-talk', category: 'verb', text: '말해요' },
   { id: 'verb-fight', category: 'verb', text: '싸워요' },
   { id: 'verb-lean', category: 'verb', text: '기대요' },
+  { id: 'verb-give', category: 'verb', text: '줘요' },
 ];
 
 export const personLinks: SentenceLink[] = [
@@ -109,4 +113,7 @@ export const personLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'obj-sheep-ege', verbId: 'verb-lean', imageUrl: bearSheepLean },
   { subjectId: 'subj-bear', objectId: 'obj-fox-ege', verbId: 'verb-lean', imageUrl: bearFoxLean },
   { subjectId: 'subj-bear', objectId: 'obj-rabbit-ege', verbId: 'verb-lean', imageUrl: bearRabbitLean },
+  { subjectId: 'subj-rabbit', objectId: 'obj-bear-ege', verbId: 'verb-give', imageUrl: rabbitBearGive },
+  { subjectId: 'subj-rabbit', objectId: 'obj-fox-ege', verbId: 'verb-give', imageUrl: rabbitFoxGive },
+  { subjectId: 'subj-rabbit', objectId: 'obj-sheep-ege', verbId: 'verb-give', imageUrl: rabbitSheepGive },
 ];
