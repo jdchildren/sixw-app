@@ -20,6 +20,10 @@ import causeBearSleepyPunish from '@/assets/cause-bear-sleepy-punish.png';
 import causeSheepSleepyPunish from '@/assets/cause-sheep-sleepy-punish.png';
 import causeFoxSleepyPunish from '@/assets/cause-fox-sleepy-punish.png';
 import causeRabbitSleepyPunish from '@/assets/cause-rabbit-sleepy-punish.png';
+import causeBearTiredSleepy from '@/assets/cause-bear-tired-sleepy.png';
+import causeSheepTiredSleepy from '@/assets/cause-sheep-tired-sleepy.png';
+import causeFoxTiredSleepy from '@/assets/cause-fox-tired-sleepy.png';
+import causeRabbitTiredSleepy from '@/assets/cause-rabbit-tired-sleepy.png';
 
 export const causeWords: WordItem[] = [
   // 주어
