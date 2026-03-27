@@ -31,5 +31,5 @@ export const causeLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'cause-fall', verbId: 'result-cry', imageUrl: causeBearFallCry },
   { subjectId: 'subj-rabbit', objectId: 'cause-fall', verbId: 'result-cry', imageUrl: causeRabbitFallCry },
   { subjectId: 'subj-rabbit', objectId: 'cause-hungry', verbId: 'result-eat-a-lot', imageUrl: causeRabbitHungryEat },
-  { subjectId: 'subj-rabbit', objectId: 'cause-eat-много', verbId: 'result-full', imageUrl: causeRabbitEatFull },
+  { subjectId: 'subj-rabbit', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeRabbitEatFull },
 ];
