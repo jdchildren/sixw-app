@@ -51,4 +51,8 @@ export const causeLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeBearEatFull },
   { subjectId: 'subj-fox', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeFoxEatFull },
   { subjectId: 'subj-sheep', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeSheepEatFull },
+  { subjectId: 'subj-rabbit', objectId: 'cause-sick', verbId: 'result-hospital', imageUrl: causeRabbitSickHospital },
+  { subjectId: 'subj-fox', objectId: 'cause-sick', verbId: 'result-hospital', imageUrl: causeFoxSickHospital },
+  { subjectId: 'subj-bear', objectId: 'cause-sick', verbId: 'result-medicine', imageUrl: causeBearSickMedicine },
+  { subjectId: 'subj-sheep', objectId: 'cause-sick', verbId: 'result-medicine', imageUrl: causeSheepSickMedicine },
 ];
