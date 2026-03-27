@@ -16,6 +16,10 @@ import causeRabbitSickHospital from '@/assets/cause-rabbit-sick-hospital.png';
 import causeFoxSickHospital from '@/assets/cause-fox-sick-hospital.png';
 import causeBearSickMedicine from '@/assets/cause-bear-sick-medicine.png';
 import causeSheepSickMedicine from '@/assets/cause-sheep-sick-medicine.png';
+import causeBearSleepyPunish from '@/assets/cause-bear-sleepy-punish.png';
+import causeSheepSleepyPunish from '@/assets/cause-sheep-sleepy-punish.png';
+import causeFoxSleepyPunish from '@/assets/cause-fox-sleepy-punish.png';
+import causeRabbitSleepyPunish from '@/assets/cause-rabbit-sleepy-punish.png';
 
 export const causeWords: WordItem[] = [
   // 주어
@@ -29,6 +33,7 @@ export const causeWords: WordItem[] = [
   { id: 'cause-hungry', category: 'object', text: '배고파서' },
   { id: 'cause-eat-much', category: 'object', text: '많이 먹어서' },
   { id: 'cause-sick', category: 'object', text: '아파서' },
+  { id: 'cause-sleepy', category: 'object', text: '졸아서' },
 
   // 결과 (~해요) - verb 카테고리로 매핑
   { id: 'result-cry', category: 'verb', text: '울어요' },
@@ -36,6 +41,7 @@ export const causeWords: WordItem[] = [
   { id: 'result-full', category: 'verb', text: '배불러요' },
   { id: 'result-hospital', category: 'verb', text: '병원에 가요' },
   { id: 'result-medicine', category: 'verb', text: '약을 먹어요' },
+  { id: 'result-punish', category: 'verb', text: '벌을 서요' },
 ];
 
 export const causeLinks: SentenceLink[] = [
@@ -55,4 +61,8 @@ export const causeLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'cause-sick', verbId: 'result-hospital', imageUrl: causeFoxSickHospital },
   { subjectId: 'subj-bear', objectId: 'cause-sick', verbId: 'result-medicine', imageUrl: causeBearSickMedicine },
   { subjectId: 'subj-sheep', objectId: 'cause-sick', verbId: 'result-medicine', imageUrl: causeSheepSickMedicine },
+  { subjectId: 'subj-bear', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeBearSleepyPunish },
+  { subjectId: 'subj-sheep', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeSheepSleepyPunish },
+  { subjectId: 'subj-fox', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeFoxSleepyPunish },
+  { subjectId: 'subj-rabbit', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeRabbitSleepyPunish },
 ];
