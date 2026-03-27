@@ -12,6 +12,10 @@ import causeSheepHungryEat from '@/assets/cause-sheep-hungry-eat.png';
 import causeBearEatFull from '@/assets/cause-bear-eat-full.png';
 import causeFoxEatFull from '@/assets/cause-fox-eat-full.png';
 import causeSheepEatFull from '@/assets/cause-sheep-eat-full.png';
+import causeRabbitSickHospital from '@/assets/cause-rabbit-sick-hospital.png';
+import causeFoxSickHospital from '@/assets/cause-fox-sick-hospital.png';
+import causeBearSickMedicine from '@/assets/cause-bear-sick-medicine.png';
+import causeSheepSickMedicine from '@/assets/cause-sheep-sick-medicine.png';
 
 export const causeWords: WordItem[] = [
   // 주어
