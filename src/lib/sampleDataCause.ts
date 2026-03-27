@@ -4,6 +4,8 @@ import causeSheepFallCry from '@/assets/cause-sheep-fall-cry.png';
 import causeFoxFallCry from '@/assets/cause-fox-fall-cry.png';
 import causeBearFallCry from '@/assets/cause-bear-fall-cry.png';
 import causeRabbitFallCry from '@/assets/cause-rabbit-fall-cry.png';
+import causeRabbitHungryEat from '@/assets/cause-rabbit-hungry-eat.png';
+import causeRabbitEatFull from '@/assets/cause-rabbit-eat-full.png';
 
 export const causeWords: WordItem[] = [
   // 주어
