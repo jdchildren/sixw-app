@@ -71,4 +71,8 @@ export const causeLinks: SentenceLink[] = [
   { subjectId: 'subj-sheep', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeSheepSleepyPunish },
   { subjectId: 'subj-fox', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeFoxSleepyPunish },
   { subjectId: 'subj-rabbit', objectId: 'cause-sleepy', verbId: 'result-punish', imageUrl: causeRabbitSleepyPunish },
+  { subjectId: 'subj-bear', objectId: 'cause-tired', verbId: 'result-sleepy', imageUrl: causeBearTiredSleepy },
+  { subjectId: 'subj-sheep', objectId: 'cause-tired', verbId: 'result-sleepy', imageUrl: causeSheepTiredSleepy },
+  { subjectId: 'subj-fox', objectId: 'cause-tired', verbId: 'result-sleepy', imageUrl: causeFoxTiredSleepy },
+  { subjectId: 'subj-rabbit', objectId: 'cause-tired', verbId: 'result-sleepy', imageUrl: causeRabbitTiredSleepy },
 ];
