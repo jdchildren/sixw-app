@@ -38,6 +38,7 @@ export const causeWords: WordItem[] = [
   { id: 'cause-eat-much', category: 'object', text: '많이 먹어서' },
   { id: 'cause-sick', category: 'object', text: '아파서' },
   { id: 'cause-sleepy', category: 'object', text: '졸아서' },
+  { id: 'cause-tired', category: 'object', text: '피곤해서' },
 
   // 결과 (~해요) - verb 카테고리로 매핑
   { id: 'result-cry', category: 'verb', text: '울어요' },
