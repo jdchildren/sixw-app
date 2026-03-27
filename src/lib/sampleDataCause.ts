@@ -6,6 +6,12 @@ import causeBearFallCry from '@/assets/cause-bear-fall-cry.png';
 import causeRabbitFallCry from '@/assets/cause-rabbit-fall-cry.png';
 import causeRabbitHungryEat from '@/assets/cause-rabbit-hungry-eat.png';
 import causeRabbitEatFull from '@/assets/cause-rabbit-eat-full.png';
+import causeBearHungryEat from '@/assets/cause-bear-hungry-eat.png';
+import causeFoxHungryEat from '@/assets/cause-fox-hungry-eat.png';
+import causeSheepHungryEat from '@/assets/cause-sheep-hungry-eat.png';
+import causeBearEatFull from '@/assets/cause-bear-eat-full.png';
+import causeFoxEatFull from '@/assets/cause-fox-eat-full.png';
+import causeSheepEatFull from '@/assets/cause-sheep-eat-full.png';
 
 export const causeWords: WordItem[] = [
   // 주어
@@ -32,4 +38,10 @@ export const causeLinks: SentenceLink[] = [
   { subjectId: 'subj-rabbit', objectId: 'cause-fall', verbId: 'result-cry', imageUrl: causeRabbitFallCry },
   { subjectId: 'subj-rabbit', objectId: 'cause-hungry', verbId: 'result-eat-a-lot', imageUrl: causeRabbitHungryEat },
   { subjectId: 'subj-rabbit', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeRabbitEatFull },
+  { subjectId: 'subj-bear', objectId: 'cause-hungry', verbId: 'result-eat-a-lot', imageUrl: causeBearHungryEat },
+  { subjectId: 'subj-fox', objectId: 'cause-hungry', verbId: 'result-eat-a-lot', imageUrl: causeFoxHungryEat },
+  { subjectId: 'subj-sheep', objectId: 'cause-hungry', verbId: 'result-eat-a-lot', imageUrl: causeSheepHungryEat },
+  { subjectId: 'subj-bear', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeBearEatFull },
+  { subjectId: 'subj-fox', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeFoxEatFull },
+  { subjectId: 'subj-sheep', objectId: 'cause-eat-much', verbId: 'result-full', imageUrl: causeSheepEatFull },
 ];
