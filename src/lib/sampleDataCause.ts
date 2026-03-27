@@ -17,7 +17,7 @@ export const causeWords: WordItem[] = [
   // 원인 (~해서) - object 카테고리로 매핑
   { id: 'cause-fall', category: 'object', text: '넘어져서' },
   { id: 'cause-hungry', category: 'object', text: '배고파서' },
-  { id: 'cause-eat-много', category: 'object', text: '많이 먹어서' },
+  { id: 'cause-eat-much', category: 'object', text: '많이 먹어서' },
 
   // 결과 (~해요) - verb 카테고리로 매핑
   { id: 'result-cry', category: 'verb', text: '울어요' },
