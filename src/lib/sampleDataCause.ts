@@ -47,6 +47,7 @@ export const causeWords: WordItem[] = [
   { id: 'result-hospital', category: 'verb', text: '병원에 가요' },
   { id: 'result-medicine', category: 'verb', text: '약을 먹어요' },
   { id: 'result-punish', category: 'verb', text: '벌을 서요' },
+  { id: 'result-sleepy', category: 'verb', text: '졸아요' },
 ];
 
 export const causeLinks: SentenceLink[] = [
