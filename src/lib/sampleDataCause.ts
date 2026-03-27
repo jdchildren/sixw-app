@@ -33,6 +33,7 @@ export const causeWords: WordItem[] = [
   { id: 'cause-hungry', category: 'object', text: '배고파서' },
   { id: 'cause-eat-much', category: 'object', text: '많이 먹어서' },
   { id: 'cause-sick', category: 'object', text: '아파서' },
+  { id: 'cause-sleepy', category: 'object', text: '졸아서' },
 
   // 결과 (~해요) - verb 카테고리로 매핑
   { id: 'result-cry', category: 'verb', text: '울어요' },
@@ -40,6 +41,7 @@ export const causeWords: WordItem[] = [
   { id: 'result-full', category: 'verb', text: '배불러요' },
   { id: 'result-hospital', category: 'verb', text: '병원에 가요' },
   { id: 'result-medicine', category: 'verb', text: '약을 먹어요' },
+  { id: 'result-punish', category: 'verb', text: '벌을 서요' },
 ];
 
 export const causeLinks: SentenceLink[] = [
