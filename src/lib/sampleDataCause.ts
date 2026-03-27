@@ -16,6 +16,10 @@ import causeRabbitSickHospital from '@/assets/cause-rabbit-sick-hospital.png';
 import causeFoxSickHospital from '@/assets/cause-fox-sick-hospital.png';
 import causeBearSickMedicine from '@/assets/cause-bear-sick-medicine.png';
 import causeSheepSickMedicine from '@/assets/cause-sheep-sick-medicine.png';
+import causeBearSleepyPunish from '@/assets/cause-bear-sleepy-punish.png';
+import causeSheepSleepyPunish from '@/assets/cause-sheep-sleepy-punish.png';
+import causeFoxSleepyPunish from '@/assets/cause-fox-sleepy-punish.png';
+import causeRabbitSleepyPunish from '@/assets/cause-rabbit-sleepy-punish.png';
 
 export const causeWords: WordItem[] = [
   // 주어
