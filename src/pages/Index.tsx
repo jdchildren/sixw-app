@@ -26,6 +26,14 @@ const cardTypes = [
     color: 'bg-primary',
     emoji: '🔗',
   },
+  {
+    path: '/conditional',
+    title: '~면 ~해요',
+    description: '조건 + 행동으로 문장을 만들어요',
+    example: '🌧️ 비가 오면 우산을 써요',
+    color: 'bg-primary',
+    emoji: '🔮',
+  },
 ];
 
 export default function Index() {
