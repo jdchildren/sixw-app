@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import ThreeWord from "./pages/ThreeWord.tsx";
 import ThreeWordPerson from "./pages/ThreeWordPerson.tsx";
 import CauseEffect from "./pages/CauseEffect.tsx";
+import Conditional from "./pages/Conditional.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
