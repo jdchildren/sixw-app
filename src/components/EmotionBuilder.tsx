@@ -53,7 +53,7 @@ export default function EmotionBuilder({ words, onAddCard }: EmotionBuilderProps
 
       <div className="mb-5">
         <label className="text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex bg-primary/10 text-primary">
-          감정 �heart
+          감정 💛
         </label>
         <select
           value={emotionId}
