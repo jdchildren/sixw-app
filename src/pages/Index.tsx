@@ -34,6 +34,14 @@ const cardTypes = [
     color: 'bg-primary',
     emoji: '🔮',
   },
+  {
+    path: '/emotion',
+    title: '감정을 나타내는 말',
+    description: '감정 단어를 선택하고 카드를 만들어요',
+    example: '😊 기뻐요',
+    color: 'bg-primary',
+    emoji: '😊',
+  },
 ];
 
 export default function Index() {
