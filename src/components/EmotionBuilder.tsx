@@ -67,17 +67,6 @@ export default function EmotionBuilder({ words, onAddCard }: EmotionBuilderProps
         </select>
       </div>
 
-      {/* 미리보기 */}
-      {emotion && (
-        <div className="mb-5 flex flex-col items-center gap-2 p-4 rounded-2xl bg-primary/5 border-2 border-primary/10">
-          <img
-            src={emotion.imageUrl}
-            alt={emotion.text}
-            className="w-40 h-40 object-contain rounded-xl"
-          />
-          <p className="text-xl font-bold text-foreground">{emotion.text}</p>
-        </div>
-      )}
 
       <button
         onClick={handleAdd}
