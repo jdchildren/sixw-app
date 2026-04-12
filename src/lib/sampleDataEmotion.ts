@@ -12,6 +12,11 @@ import emotionDisappointed from '@/assets/emotion-disappointed.png';
 import emotionGladToSeeYou from '@/assets/emotion-glad-to-see-you.png';
 import emotionSulky from '@/assets/emotion-sulky.png';
 import emotionHateful from '@/assets/emotion-hateful.png';
+import emotionSurprised from '@/assets/emotion-surprised.png';
+import emotionAnxious from '@/assets/emotion-anxious.png';
+import emotionNervous from '@/assets/emotion-nervous.png';
+import emotionAnnoyed from '@/assets/emotion-annoyed.png';
+import emotionBored from '@/assets/emotion-bored.png';
 
 export interface EmotionWord {
   id: string;
@@ -34,4 +39,9 @@ export const emotionWords: EmotionWord[] = [
   { id: 'glad-to-see-you', text: '반가워요', imageUrl: emotionGladToSeeYou },
   { id: 'sulky', text: '삐져요', imageUrl: emotionSulky },
   { id: 'hateful', text: '미워요', imageUrl: emotionHateful },
+  { id: 'surprised', text: '놀라요', imageUrl: emotionSurprised },
+  { id: 'anxious', text: '불안해요', imageUrl: emotionAnxious },
+  { id: 'nervous', text: '조마조마해요', imageUrl: emotionNervous },
+  { id: 'annoyed', text: '짜증나요', imageUrl: emotionAnnoyed },
+  { id: 'bored', text: '지루해요', imageUrl: emotionBored },
 ];
