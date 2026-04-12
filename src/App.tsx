@@ -8,6 +8,7 @@ import ThreeWord from "./pages/ThreeWord.tsx";
 import ThreeWordPerson from "./pages/ThreeWordPerson.tsx";
 import CauseEffect from "./pages/CauseEffect.tsx";
 import Conditional from "./pages/Conditional.tsx";
+import Emotion from "./pages/Emotion.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/three-word-person" element={<ThreeWordPerson />} />
           <Route path="/cause-effect" element={<CauseEffect />} />
           <Route path="/conditional" element={<Conditional />} />
+          <Route path="/emotion" element={<Emotion />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
