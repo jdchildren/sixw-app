@@ -79,4 +79,8 @@ export const simultaneousLinks: SimultaneousLink[] = [
   { word1Id: 'clean', word2Id: 'video', imageUrl: simulCleanVideo },
   { word1Id: 'call', word2Id: 'clean', imageUrl: simulCallClean },
   { word1Id: 'sing2', word2Id: 'piano', imageUrl: simulSingPiano },
+  { word1Id: 'shout', word2Id: 'cry', imageUrl: simulShoutCry },
+  { word1Id: 'cry', word2Id: 'run', imageUrl: simulCryRun },
+  { word1Id: 'laugh', word2Id: 'clap', imageUrl: simulLaughClap },
+  { word1Id: 'laugh', word2Id: 'dance', imageUrl: simulLaughDance },
 ];
