@@ -98,10 +98,13 @@ export default function Index() {
         </div>
       </main>
 
-      <footer className="relative max-w-3xl mx-auto px-4 pb-8 pt-2 text-center">
+      <footer className="relative max-w-3xl mx-auto px-4 pb-8 pt-2 text-center space-y-1">
         <p className="text-xs text-muted-foreground/60 leading-relaxed">
           ⚠️ 다운로드된 자료 하단에는 다운로드 정보(IP 주소 및 다운로드 일시)가 표시됩니다.<br />
           무단 배포·공유·도용에 유의해 주세요.
+        </p>
+        <p className="text-xs text-muted-foreground/60">
+          계속해서 업데이트 됩니다.
         </p>
       </footer>
     </div>
