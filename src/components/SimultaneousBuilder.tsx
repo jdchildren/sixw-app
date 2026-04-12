@@ -21,56 +21,74 @@ const labelColors = [
   { bg: 'bg-accent/10', text: 'text-accent', border: 'border-accent/30' },
 ];
 
+function findLink(links: SimultaneousLink[], id1: string, id2: string) {
+  return links.find(l =>
+    (l.word1Id === id1 && l.word2Id === id2) ||
+    (l.word1Id === id2 && l.word2Id === id1)
+  );
+}
+
+function getPartners(links: SimultaneousLink[], wordId: string): Set<string> {
+  const set = new Set<string>();
+  for (const l of links) {
+    if (l.word1Id === wordId) set.add(l.word2Id);
+    if (l.word2Id === wordId) set.add(l.word1Id);
+  }
+  return set;
+}
+
 export default function SimultaneousBuilder({ words, links, onAddCard }: SimultaneousBuilderProps) {
   const [whileId, setWhileId] = useState('');
   const [actionId, setActionId] = useState('');
 
-  const availableWhileIds = new Set(
-    links.filter(l => !actionId || l.actionId === actionId).map(l => l.whileId)
-  );
-  const availableActionIds = new Set(
-    links.filter(l => !whileId || l.whileId === whileId).map(l => l.actionId)
-  );
+  // All word IDs that appear in any link
+  const allLinkedIds = new Set<string>();
+  for (const l of links) {
+    allLinkedIds.add(l.word1Id);
+    allLinkedIds.add(l.word2Id);
+  }
 
-  const countForWord = (wordId: string, category: 'while' | 'action') => {
-    return links.filter(l => {
-      if (category === 'while') return l.whileId === wordId && (!actionId || l.actionId === actionId);
-      return l.actionId === wordId && (!whileId || l.whileId === whileId);
-    }).length;
+  // Available options: if one is selected, filter the other to valid partners
+  const availableWhileIds = actionId ? getPartners(links, actionId) : allLinkedIds;
+  const availableActionIds = whileId ? getPartners(links, whileId) : allLinkedIds;
+
+  const countForWord = (wordId: string, otherSelected: string) => {
+    if (otherSelected) return findLink(links, wordId, otherSelected) ? 1 : 0;
+    return getPartners(links, wordId).size;
   };
 
-  const whiles = words.filter(w => w.category === 'while' && availableWhileIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
-  const actions = words.filter(w => w.category === 'action' && availableActionIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  // Exclude the other selected word from each list
+  const whiles = words
+    .filter(w => availableWhileIds.has(w.id) && w.id !== actionId)
+    .sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  const actions = words
+    .filter(w => availableActionIds.has(w.id) && w.id !== whileId)
+    .sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
   const whileWord = words.find(w => w.id === whileId);
-  const action = words.find(w => w.id === actionId);
+  const actionWord = words.find(w => w.id === actionId);
 
-  const matchedLink = whileId && actionId
-    ? links.find(l => l.whileId === whileId && l.actionId === actionId)
-    : undefined;
-
-  const canAdd = whileWord && action && matchedLink;
+  const matchedLink = whileId && actionId ? findLink(links, whileId, actionId) : undefined;
+  const canAdd = whileWord && actionWord && matchedLink;
 
   const handleChange = (field: 'while' | 'action', id: string) => {
     if (field === 'while') {
       setWhileId(id);
-      if (actionId) {
-        const valid = links.some(l => l.whileId === id && l.actionId === actionId);
-        if (!valid) setActionId('');
+      if (actionId && id) {
+        if (!findLink(links, id, actionId)) setActionId('');
       }
     } else {
       setActionId(id);
-      if (whileId) {
-        const valid = links.some(l => l.whileId === whileId && l.actionId === id);
-        if (!valid) setWhileId('');
+      if (whileId && id) {
+        if (!findLink(links, whileId, id)) setWhileId('');
       }
     }
   };
 
   const handleAdd = () => {
-    if (!whileWord || !action || !matchedLink) return;
-    const sentence = `${whileWord.text} ${action.text}`;
-    onAddCard({ whileWord, action, sentence, imageUrl: matchedLink.imageUrl });
+    if (!whileWord || !actionWord || !matchedLink) return;
+    const sentence = `${whileWord.text} ${actionWord.text}`;
+    onAddCard({ whileWord, action: actionWord, sentence, imageUrl: matchedLink.imageUrl });
     setActionId('');
   };
 
@@ -97,9 +115,9 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
         {[
-          { label: '~면서 🎵', value: whileId, options: whiles, field: 'while' as const, color: labelColors[0] },
-          { label: '~해요 ✨', value: actionId, options: actions, field: 'action' as const, color: labelColors[1] },
-        ].map(({ label, value, options, field, color }) => (
+          { label: '~하면서 🎵', value: whileId, options: whiles, field: 'while' as const, color: labelColors[0], otherId: actionId },
+          { label: '~해요 ✨', value: actionId, options: actions, field: 'action' as const, color: labelColors[1], otherId: whileId },
+        ].map(({ label, value, options, field, color, otherId }) => (
           <div key={field}>
             <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
               {label}
@@ -111,7 +129,7 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
             >
               <option value="">선택하세요</option>
               {options.map(w => {
-                const count = countForWord(w.id, field);
+                const count = countForWord(w.id, otherId);
                 return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
               })}
             </select>

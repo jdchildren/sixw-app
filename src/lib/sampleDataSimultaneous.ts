@@ -1,23 +1,21 @@
 export interface SimultaneousWord {
   id: string;
-  category: 'while' | 'action';
   text: string;
 }
 
 export interface SimultaneousLink {
-  whileId: string;
-  actionId: string;
+  word1Id: string;
+  word2Id: string;
   imageUrl: string;
 }
 
 export const simultaneousWords: SimultaneousWord[] = [
-  // ~면서
-  // { id: 'while-example', category: 'while', text: '노래하면서' },
-
-  // ~해요
-  // { id: 'act-example', category: 'action', text: '춤춰요' },
+  // { id: 'sing', text: '노래하면서' },
+  // { id: 'dance', text: '춤추면서' },
 ];
 
 export const simultaneousLinks: SimultaneousLink[] = [
-  // { whileId: 'while-example', actionId: 'act-example', imageUrl: '' },
+  // { word1Id: 'sing', word2Id: 'dance', imageUrl: '' },
+  // This single link covers both:
+  //   "노래하면서 춤춰요" AND "춤추면서 노래해요"
 ];
