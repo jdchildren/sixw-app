@@ -21,6 +21,9 @@ import emotionShy from '@/assets/emotion-shy.png';
 import emotionEmbarrassed from '@/assets/emotion-embarrassed.png';
 import emotionWronged from '@/assets/emotion-wronged.png';
 import emotionMiss from '@/assets/emotion-miss.png';
+import emotionSuffering from '@/assets/emotion-suffering.png';
+import emotionFrustrated from '@/assets/emotion-frustrated.png';
+import emotionRegret from '@/assets/emotion-regret.png';
 
 export interface EmotionWord {
   id: string;
