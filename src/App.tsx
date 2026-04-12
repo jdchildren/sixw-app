@@ -8,6 +8,7 @@ import ThreeWord from "./pages/ThreeWord.tsx";
 import ThreeWordPerson from "./pages/ThreeWordPerson.tsx";
 import CauseEffect from "./pages/CauseEffect.tsx";
 import Conditional from "./pages/Conditional.tsx";
+import Simultaneous from "./pages/Simultaneous.tsx";
 import Emotion from "./pages/Emotion.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/three-word-person" element={<ThreeWordPerson />} />
           <Route path="/cause-effect" element={<CauseEffect />} />
           <Route path="/conditional" element={<Conditional />} />
+          <Route path="/simultaneous" element={<Simultaneous />} />
           <Route path="/emotion" element={<Emotion />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

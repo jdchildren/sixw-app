@@ -35,6 +35,14 @@ const cardTypes = [
     emoji: '🔮',
   },
   {
+    path: '/simultaneous',
+    title: '~면서 ~해요',
+    description: '동시에 하는 행동을 문장으로 만들어요',
+    example: '🎵 노래하면서 춤춰요',
+    color: 'bg-primary',
+    emoji: '🎵',
+  },
+  {
     path: '/emotion',
     title: '감정을 나타내는 말',
     description: '감정 단어를 선택하고 카드를 만들어요',
