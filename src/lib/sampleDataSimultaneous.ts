@@ -16,6 +16,10 @@ import simulSingDance from '@/assets/simul-sing-dance.png';
 import simulCleanVideo from '@/assets/simul-clean-video.png';
 import simulCallClean from '@/assets/simul-call-clean.png';
 import simulSingPiano from '@/assets/simul-sing-piano.png';
+import simulShoutCry from '@/assets/simul-shout-cry.png';
+import simulCryRun from '@/assets/simul-cry-run.png';
+import simulLaughClap from '@/assets/simul-laugh-clap.png';
+import simulLaughDance from '@/assets/simul-laugh-dance.png';
 
 export interface SimultaneousWord {
   id: string;
@@ -49,6 +53,11 @@ export const simultaneousWords: SimultaneousWord[] = [
   { id: 'clean', whileText: '청소하면서', doText: '청소해요' },
   { id: 'sing2', whileText: '노래 부르면서', doText: '노래 불러요' },
   { id: 'piano', whileText: '피아노 치면서', doText: '피아노 쳐요' },
+  { id: 'shout', whileText: '소리 지르면서', doText: '소리 질러요' },
+  { id: 'cry', whileText: '울면서', doText: '울어요' },
+  { id: 'run', whileText: '달려가면서', doText: '달려가요' },
+  { id: 'laugh', whileText: '웃으면서', doText: '웃어요' },
+  { id: 'clap', whileText: '박수 치면서', doText: '박수 쳐요' },
 ];
 
 export const simultaneousLinks: SimultaneousLink[] = [
@@ -70,4 +79,8 @@ export const simultaneousLinks: SimultaneousLink[] = [
   { word1Id: 'clean', word2Id: 'video', imageUrl: simulCleanVideo },
   { word1Id: 'call', word2Id: 'clean', imageUrl: simulCallClean },
   { word1Id: 'sing2', word2Id: 'piano', imageUrl: simulSingPiano },
+  { word1Id: 'shout', word2Id: 'cry', imageUrl: simulShoutCry },
+  { word1Id: 'cry', word2Id: 'run', imageUrl: simulCryRun },
+  { word1Id: 'laugh', word2Id: 'clap', imageUrl: simulLaughClap },
+  { word1Id: 'laugh', word2Id: 'dance', imageUrl: simulLaughDance },
 ];
