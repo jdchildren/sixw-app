@@ -45,6 +45,10 @@ export const simultaneousWords: SimultaneousWord[] = [
   { id: 'walk', whileText: '걸으면서', doText: '걸어요' },
   { id: 'cook', whileText: '요리하면서', doText: '요리해요' },
   { id: 'listen_music', whileText: '음악 들으면서', doText: '음악 들어요' },
+  { id: 'dance', whileText: '춤추면서', doText: '춤춰요' },
+  { id: 'clean', whileText: '청소하면서', doText: '청소해요' },
+  { id: 'sing2', whileText: '노래 부르면서', doText: '노래 불러요' },
+  { id: 'piano', whileText: '피아노 치면서', doText: '피아노 쳐요' },
 ];
 
 export const simultaneousLinks: SimultaneousLink[] = [
@@ -62,4 +66,8 @@ export const simultaneousLinks: SimultaneousLink[] = [
   { word1Id: 'sing', word2Id: 'walk', imageUrl: simulSingWalk },
   { word1Id: 'read', word2Id: 'listen_music', imageUrl: simulReadMusic },
   { word1Id: 'cook', word2Id: 'video', imageUrl: simulCookVideo },
+  { word1Id: 'sing', word2Id: 'dance', imageUrl: simulSingDance },
+  { word1Id: 'clean', word2Id: 'video', imageUrl: simulCleanVideo },
+  { word1Id: 'call', word2Id: 'clean', imageUrl: simulCallClean },
+  { word1Id: 'sing2', word2Id: 'piano', imageUrl: simulSingPiano },
 ];
