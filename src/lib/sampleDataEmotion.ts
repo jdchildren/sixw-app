@@ -1,11 +1,23 @@
+import emotionLonely from '@/assets/emotion-lonely.png';
+import emotionExcited from '@/assets/emotion-excited.png';
+import emotionHappy from '@/assets/emotion-happy.png';
+import emotionRelaxed from '@/assets/emotion-relaxed.png';
+import emotionScared from '@/assets/emotion-scared.png';
+import emotionJealous from '@/assets/emotion-jealous.png';
+import emotionAngry from '@/assets/emotion-angry.png';
+
 export interface EmotionWord {
   id: string;
   text: string;
   imageUrl: string;
 }
 
-// 감정 단어 목록 (이미지와 함께)
 export const emotionWords: EmotionWord[] = [
-  // 여기에 감정 단어를 추가합니다
-  // 예: { id: 'happy', text: '기뻐요', imageUrl: importedImage },
+  { id: 'lonely', text: '외로워요', imageUrl: emotionLonely },
+  { id: 'excited', text: '설레요', imageUrl: emotionExcited },
+  { id: 'happy', text: '기뻐요', imageUrl: emotionHappy },
+  { id: 'relaxed', text: '편안해요', imageUrl: emotionRelaxed },
+  { id: 'scared', text: '무서워요', imageUrl: emotionScared },
+  { id: 'jealous', text: '질투해요', imageUrl: emotionJealous },
+  { id: 'angry', text: '화나요', imageUrl: emotionAngry },
 ];
