@@ -53,6 +53,11 @@ export const simultaneousWords: SimultaneousWord[] = [
   { id: 'clean', whileText: '청소하면서', doText: '청소해요' },
   { id: 'sing2', whileText: '노래 부르면서', doText: '노래 불러요' },
   { id: 'piano', whileText: '피아노 치면서', doText: '피아노 쳐요' },
+  { id: 'shout', whileText: '소리 지르면서', doText: '소리 질러요' },
+  { id: 'cry', whileText: '울면서', doText: '울어요' },
+  { id: 'run', whileText: '달려가면서', doText: '달려가요' },
+  { id: 'laugh', whileText: '웃으면서', doText: '웃어요' },
+  { id: 'clap', whileText: '박수 치면서', doText: '박수 쳐요' },
 ];
 
 export const simultaneousLinks: SimultaneousLink[] = [
