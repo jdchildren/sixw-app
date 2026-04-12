@@ -16,6 +16,10 @@ import simulSingDance from '@/assets/simul-sing-dance.png';
 import simulCleanVideo from '@/assets/simul-clean-video.png';
 import simulCallClean from '@/assets/simul-call-clean.png';
 import simulSingPiano from '@/assets/simul-sing-piano.png';
+import simulShoutCry from '@/assets/simul-shout-cry.png';
+import simulCryRun from '@/assets/simul-cry-run.png';
+import simulLaughClap from '@/assets/simul-laugh-clap.png';
+import simulLaughDance from '@/assets/simul-laugh-dance.png';
 
 export interface SimultaneousWord {
   id: string;
