@@ -12,6 +12,10 @@ import simulCookCall from '@/assets/simul-cook-call.png';
 import simulSingWalk from '@/assets/simul-sing-walk.png';
 import simulReadMusic from '@/assets/simul-read-music.png';
 import simulCookVideo from '@/assets/simul-cook-video.png';
+import simulSingDance from '@/assets/simul-sing-dance.png';
+import simulCleanVideo from '@/assets/simul-clean-video.png';
+import simulCallClean from '@/assets/simul-call-clean.png';
+import simulSingPiano from '@/assets/simul-sing-piano.png';
 
 export interface SimultaneousWord {
   id: string;
