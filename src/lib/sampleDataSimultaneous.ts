@@ -8,6 +8,10 @@ import simulReadEat from '@/assets/simul-read-eat.png';
 import simulVideoPoop from '@/assets/simul-video-poop.png';
 import simulNewspaperPoop from '@/assets/simul-newspaper-poop.png';
 import simulEatWalk from '@/assets/simul-eat-walk.png';
+import simulCookCall from '@/assets/simul-cook-call.png';
+import simulSingWalk from '@/assets/simul-sing-walk.png';
+import simulReadMusic from '@/assets/simul-read-music.png';
+import simulCookVideo from '@/assets/simul-cook-video.png';
 
 export interface SimultaneousWord {
   id: string;
@@ -35,6 +39,8 @@ export const simultaneousWords: SimultaneousWord[] = [
   { id: 'poop', whileText: '똥 싸면서', doText: '똥 싸요' },
   { id: 'newspaper', whileText: '신문 읽으면서', doText: '신문 읽어요' },
   { id: 'walk', whileText: '걸으면서', doText: '걸어요' },
+  { id: 'cook', whileText: '요리하면서', doText: '요리해요' },
+  { id: 'listen_music', whileText: '음악 들으면서', doText: '음악 들어요' },
 ];
 
 export const simultaneousLinks: SimultaneousLink[] = [
@@ -48,4 +54,8 @@ export const simultaneousLinks: SimultaneousLink[] = [
   { word1Id: 'video', word2Id: 'poop', imageUrl: simulVideoPoop },
   { word1Id: 'newspaper', word2Id: 'poop', imageUrl: simulNewspaperPoop },
   { word1Id: 'eat', word2Id: 'walk', imageUrl: simulEatWalk },
+  { word1Id: 'cook', word2Id: 'call', imageUrl: simulCookCall },
+  { word1Id: 'sing', word2Id: 'walk', imageUrl: simulSingWalk },
+  { word1Id: 'read', word2Id: 'listen_music', imageUrl: simulReadMusic },
+  { word1Id: 'cook', word2Id: 'video', imageUrl: simulCookVideo },
 ];
