@@ -48,4 +48,9 @@ export const emotionWords: EmotionWord[] = [
   { id: 'nervous', text: '조마조마해요', imageUrl: emotionNervous },
   { id: 'annoyed', text: '짜증나요', imageUrl: emotionAnnoyed },
   { id: 'bored', text: '지루해요', imageUrl: emotionBored },
+  { id: 'shy', text: '쑥스러워요', imageUrl: emotionShy },
+  { id: 'happy2', text: '행복해요', imageUrl: emotionHappy },
+  { id: 'embarrassed', text: '창피해요', imageUrl: emotionEmbarrassed },
+  { id: 'wronged', text: '억울해요', imageUrl: emotionWronged },
+  { id: 'miss', text: '그리워요', imageUrl: emotionMiss },
 ];
