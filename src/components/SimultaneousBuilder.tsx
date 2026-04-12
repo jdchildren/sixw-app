@@ -41,14 +41,12 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
   const [whileId, setWhileId] = useState('');
   const [actionId, setActionId] = useState('');
 
-  // All word IDs that appear in any link
   const allLinkedIds = new Set<string>();
   for (const l of links) {
     allLinkedIds.add(l.word1Id);
     allLinkedIds.add(l.word2Id);
   }
 
-  // Available options: if one is selected, filter the other to valid partners
   const availableWhileIds = actionId ? getPartners(links, actionId) : allLinkedIds;
   const availableActionIds = whileId ? getPartners(links, whileId) : allLinkedIds;
 
@@ -57,13 +55,12 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
     return getPartners(links, wordId).size;
   };
 
-  // Exclude the other selected word from each list
   const whiles = words
     .filter(w => availableWhileIds.has(w.id) && w.id !== actionId)
-    .sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+    .sort((a, b) => a.whileText.localeCompare(b.whileText, 'ko'));
   const actions = words
     .filter(w => availableActionIds.has(w.id) && w.id !== whileId)
-    .sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+    .sort((a, b) => a.doText.localeCompare(b.doText, 'ko'));
 
   const whileWord = words.find(w => w.id === whileId);
   const actionWord = words.find(w => w.id === actionId);
@@ -87,7 +84,7 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
 
   const handleAdd = () => {
     if (!whileWord || !actionWord || !matchedLink) return;
-    const sentence = `${whileWord.text} ${actionWord.text}`;
+    const sentence = `${whileWord.whileText} ${actionWord.doText}`;
     onAddCard({ whileWord, action: actionWord, sentence, imageUrl: matchedLink.imageUrl });
     setActionId('');
   };
@@ -115,9 +112,9 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
         {[
-          { label: '~하면서 🎵', value: whileId, options: whiles, field: 'while' as const, color: labelColors[0], otherId: actionId },
-          { label: '~해요 ✨', value: actionId, options: actions, field: 'action' as const, color: labelColors[1], otherId: whileId },
-        ].map(({ label, value, options, field, color, otherId }) => (
+          { label: '~하면서 🎵', value: whileId, options: whiles, field: 'while' as const, color: labelColors[0], otherId: actionId, getText: (w: SimultaneousWord) => w.whileText },
+          { label: '~해요 ✨', value: actionId, options: actions, field: 'action' as const, color: labelColors[1], otherId: whileId, getText: (w: SimultaneousWord) => w.doText },
+        ].map(({ label, value, options, field, color, otherId, getText }) => (
           <div key={field}>
             <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
               {label}
@@ -130,7 +127,7 @@ export default function SimultaneousBuilder({ words, links, onAddCard }: Simulta
               <option value="">선택하세요</option>
               {options.map(w => {
                 const count = countForWord(w.id, otherId);
-                return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
+                return <option key={w.id} value={w.id}>{getText(w)} ({count})</option>;
               })}
             </select>
           </div>
