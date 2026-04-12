@@ -22,4 +22,6 @@ export const emotionWords: EmotionWord[] = [
   { id: 'scared', text: '무서워요', imageUrl: emotionScared },
   { id: 'jealous', text: '질투해요', imageUrl: emotionJealous },
   { id: 'angry', text: '화나요', imageUrl: emotionAngry },
+  { id: 'proud', text: '자랑스러워요', imageUrl: emotionProud },
+  { id: 'satisfied', text: '뿌듯해요', imageUrl: emotionSatisfied },
 ];
