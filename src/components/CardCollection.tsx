@@ -313,8 +313,8 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
         </div>
       ) : (
         <div
-          className="grid gap-4"
-          style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
+          className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3"
+          style={{ gridTemplateColumns: undefined }}
         >
           {cards.map(card => (
             <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
@@ -325,7 +325,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
                 <X className="w-4 h-4" />
               </button>
               <img src={card.imageUrl} alt={card.sentence} className="w-full flex-1 object-contain rounded-xl mb-1 min-h-0" />
-              <p className="text-center font-bold leading-tight pb-1" style={{ fontSize: `${fontSize}px` }}>{card.sentence}</p>
+              <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg" style={{ fontSize: undefined }}>{card.sentence}</p>
             </div>
           ))}
         </div>
