@@ -1,7 +1,15 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
-const cardTypes = [
+const cardTypes: Array<{
+  path: string;
+  title: string;
+  description: string;
+  example: string;
+  color: string;
+  emoji: string;
+  premium?: boolean;
+}> = [
   {
     path: '/three-word',
     title: '누가 무엇을 ~ 해요',
@@ -49,6 +57,7 @@ const cardTypes = [
     example: '🌱 토끼가 풀밭에서 뛰어요',
     color: 'bg-primary',
     emoji: '📍',
+    premium: true,
   },
   {
     path: '/emotion',
@@ -65,6 +74,7 @@ const cardTypes = [
     example: '🌟 친절해요',
     color: 'bg-primary',
     emoji: '🌟',
+    premium: true,
   },
 ];
 
@@ -96,8 +106,31 @@ export default function Index() {
             <button
               key={type.path}
               onClick={() => navigate(type.path)}
-              className="w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
+              className={
+                type.premium
+                  ? "relative w-full text-left rounded-2xl border-2 p-6 btn-puffy group overflow-hidden"
+                  : "w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
+              }
+              style={
+                type.premium
+                  ? {
+                      borderColor: 'hsl(38 85% 55% / 0.5)',
+                      background:
+                        'linear-gradient(135deg, hsl(45 100% 96%) 0%, hsl(38 100% 92%) 50%, hsl(30 100% 94%) 100%)',
+                      boxShadow: '0 4px 0 hsl(38 85% 55% / 0.35), 0 8px 20px hsl(38 85% 55% / 0.18)',
+                    }
+                  : undefined
+              }
             >
+              {type.premium && (
+                <span
+                  className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide text-white shadow-md"
+                  style={{ background: 'linear-gradient(135deg, hsl(38 90% 50%), hsl(28 95% 55%))' }}
+                >
+                  <Sparkles className="w-3 h-3" />
+                  PREMIUM
+                </span>
+              )}
               <div className="flex items-center gap-4">
                 <div className="text-4xl">{type.emoji}</div>
                 <div className="flex-1">
@@ -105,8 +138,18 @@ export default function Index() {
                   <p className="text-sm text-muted-foreground">{type.description}</p>
                   <p className="text-sm text-muted-foreground/70 mt-1">{type.example}</p>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <ArrowRight className="w-5 h-5 text-primary" />
+                <div
+                  className={
+                    type.premium
+                      ? "w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+                      : "w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors"
+                  }
+                  style={type.premium ? { background: 'hsl(38 90% 50% / 0.2)' } : undefined}
+                >
+                  <ArrowRight
+                    className="w-5 h-5"
+                    style={type.premium ? { color: 'hsl(28 90% 45%)' } : undefined}
+                  />
                 </div>
               </div>
             </button>
