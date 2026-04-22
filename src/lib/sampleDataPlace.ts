@@ -23,6 +23,12 @@ import bearRiverFish from '@/assets/bear-river-fish.png';
 import bearCaveOut from '@/assets/bear-cave-out.png';
 import bookShelfTake from '@/assets/book-shelf-take.png';
 import bookShelfPut from '@/assets/book-shelf-put.png';
+import toyBoxPut from '@/assets/toy-box-put.png';
+import toyBoxTake from '@/assets/toy-box-take.png';
+import candyJarPut from '@/assets/candy-jar-put.png';
+import candyJarTake from '@/assets/candy-jar-take.png';
+import coinBankPut from '@/assets/coin-bank-put.png';
+import coinBankTake from '@/assets/coin-bank-take.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const placeWords: WordItem[] = [
