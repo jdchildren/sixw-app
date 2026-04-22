@@ -1,14 +1,24 @@
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, FileText, Users, Link2, Wand2, Music, Smile, BookOpen } from 'lucide-react';
+import { LucideIcon } from 'lucide-react';
 
-const cardTypes = [
+interface CardType {
+  path: string;
+  title: string;
+  description: string;
+  example: string;
+  color: string;
+  icon: LucideIcon;
+}
+
+const cardTypes: CardType[] = [
   {
     path: '/three-word',
     title: '누가 무엇을 ~ 해요',
     description: '주어 + 목적어 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 사과를 먹어요',
     color: 'bg-primary',
-    emoji: '📝',
+    icon: FileText,
   },
   {
     path: '/three-word-person',
@@ -16,7 +26,7 @@ const cardTypes = [
     description: '주어 + 대상 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 여우랑 놀아요',
     color: 'bg-primary',
-    emoji: '🤝',
+    icon: Users,
   },
   {
     path: '/cause-effect',
@@ -24,7 +34,7 @@ const cardTypes = [
     description: '주어 + 원인 + 결과로 문장을 만들어요',
     example: '🐰 토끼가 넘어져서 울어요',
     color: 'bg-primary',
-    emoji: '🔗',
+    icon: Link2,
   },
   {
     path: '/conditional',
@@ -32,7 +42,7 @@ const cardTypes = [
     description: '조건 + 행동으로 문장을 만들어요',
     example: '🌧️ 비가 오면 우산을 써요',
     color: 'bg-primary',
-    emoji: '🔮',
+    icon: Wand2,
   },
   {
     path: '/simultaneous',
@@ -40,7 +50,7 @@ const cardTypes = [
     description: '동시에 하는 행동을 문장으로 만들어요',
     example: '🎵 노래하면서 춤춰요',
     color: 'bg-primary',
-    emoji: '🎵',
+    icon: Music,
   },
   {
     path: '/emotion',
@@ -48,7 +58,7 @@ const cardTypes = [
     description: '감정 단어를 선택하고 카드를 만들어요',
     example: '😊 기뻐요',
     color: 'bg-primary',
-    emoji: '😊',
+    icon: Smile,
   },
 ];
 
