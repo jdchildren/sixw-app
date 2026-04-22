@@ -265,18 +265,18 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
   const totalPages = Math.ceil(cards.length / perPage);
 
   return (
-    <div className="rounded-2xl border-2 border-accent/20 bg-card p-6 card-shadow">
+    <div className="rounded-2xl border-2 border-accent/20 bg-card p-4 sm:p-6 card-shadow">
       <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
-        <h2 className="font-bold text-xl">
-          선택한 카드 🃏 <span className="text-muted-foreground font-normal text-base">({cards.length}장{totalPages > 1 ? ` · ${totalPages}페이지` : ''})</span>
+        <h2 className="font-bold text-lg sm:text-xl">
+          선택한 카드 🃏 <span className="text-muted-foreground font-normal text-sm sm:text-base">({cards.length}장{totalPages > 1 ? ` · ${totalPages}페이지` : ''})</span>
         </h2>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap w-full sm:w-auto justify-end">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-bold text-muted-foreground whitespace-nowrap">배열</label>
+            <label className="text-xs sm:text-sm font-bold text-muted-foreground whitespace-nowrap">배열</label>
             <select
               value={layoutIdx}
               onChange={e => setLayoutIdx(Number(e.target.value))}
-              className="rounded-2xl border-2 bg-card px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="rounded-2xl border-2 bg-card px-2 sm:px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
             >
               {LAYOUTS.map((l, i) => (
                 <option key={i} value={i}>{l.label}</option>
@@ -284,7 +284,7 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
             </select>
           </div>
           {downloading ? (
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-muted text-muted-foreground text-sm font-bold animate-pulse">
+            <div className="flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-2xl bg-muted text-muted-foreground text-xs sm:text-sm font-bold animate-pulse">
               <Loader2 className="w-4 h-4 animate-spin" /> 다운로드 중...
             </div>
           ) : (
@@ -292,14 +292,14 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
               <button
                 onClick={() => downloadAs('png')}
                 disabled={cards.length === 0}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-blue))] text-white text-sm font-bold disabled:opacity-40 btn-puffy"
+                className="flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-blue))] text-white text-xs sm:text-sm font-bold disabled:opacity-40 btn-puffy"
               >
                 <FileImage className="w-4 h-4" /> PNG
               </button>
               <button
                 onClick={() => downloadAs('pdf')}
                 disabled={cards.length === 0}
-                className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-orange))] text-white text-sm font-bold disabled:opacity-40 btn-puffy"
+                className="flex items-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-2xl bg-[hsl(var(--kiddy-orange))] text-white text-xs sm:text-sm font-bold disabled:opacity-40 btn-puffy"
               >
                 <FileText className="w-4 h-4" /> PDF
               </button>
