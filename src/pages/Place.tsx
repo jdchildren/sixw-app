@@ -29,7 +29,7 @@ export default function Place() {
             <Home className="w-5 h-5 text-primary" />
           </button>
           <div>
-            <h1 className="font-bold text-xl leading-tight">누가 + ~에/에서 + ~해요 📍</h1>
+            <h1 className="font-bold text-xl leading-tight">누가/무엇을 + ~에/에서 + ~해요 📍</h1>
           </div>
         </div>
       </header>
@@ -40,7 +40,7 @@ export default function Place() {
             words={placeWords}
             links={placeLinks}
             onAddCard={addCard}
-            categoryLabels={{ subject: '누가', object: '어디에/에서', verb: '~해요' }}
+            categoryLabels={{ subject: '누가/무엇을', object: '어디에/에서', verb: '~해요' }}
           />
         </section>
 
