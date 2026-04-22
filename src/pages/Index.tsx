@@ -44,7 +44,7 @@ const cardTypes = [
   },
   {
     path: '/place',
-    title: '누가/무엇이 ~에/에서 ~해요',
+    title: '누가/무엇을 ~에/에서 ~해요',
     description: '주어 + 장소 + 동사로 문장을 만들어요',
     example: '🌱 토끼가 풀밭에서 뛰어요',
     color: 'bg-primary',
