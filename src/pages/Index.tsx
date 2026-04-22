@@ -58,6 +58,14 @@ const cardTypes = [
     color: 'bg-primary',
     emoji: '😊',
   },
+  {
+    path: '/personality',
+    title: '성격을 나타내는 말',
+    description: '성격 단어를 선택하고 카드를 만들어요',
+    example: '🌟 친절해요',
+    color: 'bg-primary',
+    emoji: '🌟',
+  },
 ];
 
 export default function Index() {
