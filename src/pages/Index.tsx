@@ -109,8 +109,11 @@ export default function Index() {
               className="w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
             >
 <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <type.icon className="w-6 h-6 text-primary" />
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
+                  style={{ background: type.iconBg }}
+                >
+                  <type.icon weight="duotone" size={32} color={type.iconColor} />
                 </div>
                 <div className="flex-1">
                   <h2 className="font-bold text-xl mb-1">{type.title}</h2>
