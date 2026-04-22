@@ -17,6 +17,10 @@ import bearSchoolStudy from '@/assets/bear-school-study.png';
 import foxRoomBe from '@/assets/fox-room-be.png';
 import rabbitFridgePut from '@/assets/rabbit-fridge-put.png';
 import foxFridgeTake from '@/assets/fox-fridge-take.png';
+import bearCaveEat from '@/assets/bear-cave-eat.png';
+import bearCaveDance from '@/assets/bear-cave-dance.png';
+import bearRiverFish from '@/assets/bear-river-fish.png';
+import bearCaveOut from '@/assets/bear-cave-out.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const placeWords: WordItem[] = [
@@ -59,6 +63,10 @@ export const placeWords: WordItem[] = [
   { id: 'verb-doodle', category: 'verb', text: '낙서해요' },
   { id: 'verb-swim', category: 'verb', text: '수영해요' },
   { id: 'verb-study', category: 'verb', text: '공부해요' },
+  { id: 'verb-eat', category: 'verb', text: '먹어요' },
+  { id: 'verb-dance', category: 'verb', text: '춤춰요' },
+  { id: 'verb-fish', category: 'verb', text: '낚시해요' },
+  { id: 'verb-come-out', category: 'verb', text: '나와요' },
 ];
 
 export const placeLinks: SentenceLink[] = [
@@ -83,4 +91,9 @@ export const placeLinks: SentenceLink[] = [
   { subjectId: 'subj-fox', objectId: 'place-room', verbId: 'verb-be-in', imageUrl: foxRoomBe },
   { subjectId: 'subj-milk', objectId: 'place-fridge-in', verbId: 'verb-put', imageUrl: rabbitFridgePut },
   { subjectId: 'subj-milk', objectId: 'place-fridge-from', verbId: 'verb-take', imageUrl: foxFridgeTake },
+  // 3차
+  { subjectId: 'subj-bear', objectId: 'place-cave', verbId: 'verb-eat', imageUrl: bearCaveEat },
+  { subjectId: 'subj-bear', objectId: 'place-cave', verbId: 'verb-dance', imageUrl: bearCaveDance },
+  { subjectId: 'subj-bear', objectId: 'place-river', verbId: 'verb-fish', imageUrl: bearRiverFish },
+  { subjectId: 'subj-bear', objectId: 'place-cave', verbId: 'verb-come-out', imageUrl: bearCaveOut },
 ];
