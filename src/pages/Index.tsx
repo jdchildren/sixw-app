@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 const cardTypes = [
   {
     path: '/three-word',
-    title: '누가/무엇을',
+    title: '누가 무엇을 ~ 해요',
     description: '주어 + 목적어 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 사과를 먹어요',
     color: 'bg-primary',
