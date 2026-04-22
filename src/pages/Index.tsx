@@ -57,6 +57,7 @@ const cardTypes: Array<{
     example: '🌱 토끼가 풀밭에서 뛰어요',
     color: 'bg-primary',
     emoji: '📍',
+    premium: true,
   },
   {
     path: '/emotion',
@@ -73,6 +74,7 @@ const cardTypes: Array<{
     example: '🌟 친절해요',
     color: 'bg-primary',
     emoji: '🌟',
+    premium: true,
   },
 ];
 
