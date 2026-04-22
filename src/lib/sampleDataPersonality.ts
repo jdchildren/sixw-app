@@ -15,6 +15,7 @@ import braveImg from '@/assets/personality-brave.png';
 import quietImg from '@/assets/personality-quiet.png';
 import kindImg from '@/assets/personality-kind.png';
 import curiousImg from '@/assets/personality-curious.png';
+import patientImg from '@/assets/personality-patient.png';
 
 export interface PersonalityWord {
   id: string;
@@ -36,7 +37,7 @@ export const personalityWords: PersonalityWord[] = [
   { id: 'honest', text: '정직해요', imageUrl: placeholder },
   { id: 'careful', text: '꼼꼼해요', imageUrl: carefulImg },
   { id: 'careless', text: '덜렁대요', imageUrl: carelessImg },
-  { id: 'patient', text: '참을성이 많아요', imageUrl: placeholder },
+  { id: 'patient', text: '참을성이 많아요', imageUrl: patientImg },
   { id: 'curious', text: '호기심이 많아요', imageUrl: curiousImg },
   { id: 'generous', text: '너그러워요', imageUrl: generousImg },
   { id: 'stubborn', text: '고집이 세요', imageUrl: stubbornImg },
