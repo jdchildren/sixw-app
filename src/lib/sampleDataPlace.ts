@@ -7,14 +7,26 @@ import bearRiverWait from '@/assets/bear-river-wait.png';
 import sheepPenLive from '@/assets/sheep-pen-live.png';
 import bearForestWalk from '@/assets/bear-forest-walk.png';
 import foxFieldSleep from '@/assets/fox-field-sleep.png';
+import rabbitBoxPut from '@/assets/rabbit-box-put.png';
+import foxBoxTake from '@/assets/fox-box-take.png';
+import bearBoxDoodle from '@/assets/bear-box-doodle.png';
+import sheepBoxSleep from '@/assets/sheep-box-sleep.png';
+import rabbitPoolSwim from '@/assets/rabbit-pool-swim.png';
+import sheepLibraryStudy from '@/assets/sheep-library-study.png';
+import bearSchoolStudy from '@/assets/bear-school-study.png';
+import foxRoomBe from '@/assets/fox-room-be.png';
+import rabbitFridgePut from '@/assets/rabbit-fridge-put.png';
+import foxFridgeTake from '@/assets/fox-fridge-take.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const placeWords: WordItem[] = [
-  // 주어
+  // 주어 (누가/무엇을)
   { id: 'subj-rabbit', category: 'subject', text: '토끼가' },
   { id: 'subj-fox', category: 'subject', text: '여우가' },
   { id: 'subj-bear', category: 'subject', text: '곰이' },
   { id: 'subj-sheep', category: 'subject', text: '양이' },
+  { id: 'subj-book', category: 'subject', text: '책을' },
+  { id: 'subj-milk', category: 'subject', text: '우유를' },
   // 장소 (object 카테고리에 매핑)
   { id: 'place-grass', category: 'object', text: '풀밭에서' },
   { id: 'place-burrow', category: 'object', text: '굴속에' },
@@ -25,6 +37,14 @@ export const placeWords: WordItem[] = [
   { id: 'place-pen', category: 'object', text: '우리에서' },
   { id: 'place-forest', category: 'object', text: '숲속에서' },
   { id: 'place-field', category: 'object', text: '들판에서' },
+  { id: 'place-box-in', category: 'object', text: '상자에' },
+  { id: 'place-box-from', category: 'object', text: '상자에서' },
+  { id: 'place-pool', category: 'object', text: '수영장에서' },
+  { id: 'place-library', category: 'object', text: '도서관에서' },
+  { id: 'place-school', category: 'object', text: '학교에서' },
+  { id: 'place-room', category: 'object', text: '방 안에' },
+  { id: 'place-fridge-in', category: 'object', text: '냉장고에' },
+  { id: 'place-fridge-from', category: 'object', text: '냉장고에서' },
   // 동사
   { id: 'verb-run', category: 'verb', text: '뛰어요' },
   { id: 'verb-be-in', category: 'verb', text: '있어요' },
@@ -34,9 +54,15 @@ export const placeWords: WordItem[] = [
   { id: 'verb-wait', category: 'verb', text: '기다려요' },
   { id: 'verb-live', category: 'verb', text: '살아요' },
   { id: 'verb-walk', category: 'verb', text: '걸어요' },
+  { id: 'verb-put', category: 'verb', text: '넣어요' },
+  { id: 'verb-take', category: 'verb', text: '꺼내요' },
+  { id: 'verb-doodle', category: 'verb', text: '낙서해요' },
+  { id: 'verb-swim', category: 'verb', text: '수영해요' },
+  { id: 'verb-study', category: 'verb', text: '공부해요' },
 ];
 
 export const placeLinks: SentenceLink[] = [
+  // 1차
   { subjectId: 'subj-rabbit', objectId: 'place-grass', verbId: 'verb-run', imageUrl: rabbitGrassRun },
   { subjectId: 'subj-rabbit', objectId: 'place-burrow', verbId: 'verb-be-in', imageUrl: rabbitBurrowIn },
   { subjectId: 'subj-fox', objectId: 'place-mountain', verbId: 'verb-climb', imageUrl: foxMountainClimb },
@@ -46,4 +72,15 @@ export const placeLinks: SentenceLink[] = [
   { subjectId: 'subj-sheep', objectId: 'place-pen', verbId: 'verb-live', imageUrl: sheepPenLive },
   { subjectId: 'subj-bear', objectId: 'place-forest', verbId: 'verb-walk', imageUrl: bearForestWalk },
   { subjectId: 'subj-fox', objectId: 'place-field', verbId: 'verb-sleep', imageUrl: foxFieldSleep },
+  // 2차
+  { subjectId: 'subj-book', objectId: 'place-box-in', verbId: 'verb-put', imageUrl: rabbitBoxPut },
+  { subjectId: 'subj-book', objectId: 'place-box-from', verbId: 'verb-take', imageUrl: foxBoxTake },
+  { subjectId: 'subj-bear', objectId: 'place-box-in', verbId: 'verb-doodle', imageUrl: bearBoxDoodle },
+  { subjectId: 'subj-sheep', objectId: 'place-box-from', verbId: 'verb-sleep', imageUrl: sheepBoxSleep },
+  { subjectId: 'subj-rabbit', objectId: 'place-pool', verbId: 'verb-swim', imageUrl: rabbitPoolSwim },
+  { subjectId: 'subj-sheep', objectId: 'place-library', verbId: 'verb-study', imageUrl: sheepLibraryStudy },
+  { subjectId: 'subj-bear', objectId: 'place-school', verbId: 'verb-study', imageUrl: bearSchoolStudy },
+  { subjectId: 'subj-fox', objectId: 'place-room', verbId: 'verb-be-in', imageUrl: foxRoomBe },
+  { subjectId: 'subj-milk', objectId: 'place-fridge-in', verbId: 'verb-put', imageUrl: rabbitFridgePut },
+  { subjectId: 'subj-milk', objectId: 'place-fridge-from', verbId: 'verb-take', imageUrl: foxFridgeTake },
 ];
