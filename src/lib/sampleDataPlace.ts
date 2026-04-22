@@ -23,6 +23,12 @@ import bearRiverFish from '@/assets/bear-river-fish.png';
 import bearCaveOut from '@/assets/bear-cave-out.png';
 import bookShelfTake from '@/assets/book-shelf-take.png';
 import bookShelfPut from '@/assets/book-shelf-put.png';
+import toyBoxPut from '@/assets/toy-box-put.png';
+import toyBoxTake from '@/assets/toy-box-take.png';
+import candyJarPut from '@/assets/candy-jar-put.png';
+import candyJarTake from '@/assets/candy-jar-take.png';
+import coinBankPut from '@/assets/coin-bank-put.png';
+import coinBankTake from '@/assets/coin-bank-take.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const placeWords: WordItem[] = [
@@ -33,6 +39,9 @@ export const placeWords: WordItem[] = [
   { id: 'subj-sheep', category: 'subject', text: '양이' },
   { id: 'subj-book', category: 'subject', text: '책을' },
   { id: 'subj-milk', category: 'subject', text: '우유를' },
+  { id: 'subj-toy', category: 'subject', text: '장난감을' },
+  { id: 'subj-candy', category: 'subject', text: '사탕을' },
+  { id: 'subj-coin', category: 'subject', text: '동전을' },
   // 장소 (object 카테고리에 매핑)
   { id: 'place-grass', category: 'object', text: '풀밭에서' },
   { id: 'place-burrow', category: 'object', text: '굴속에' },
@@ -53,6 +62,10 @@ export const placeWords: WordItem[] = [
   { id: 'place-fridge-from', category: 'object', text: '냉장고에서' },
   { id: 'place-shelf-in', category: 'object', text: '책장에' },
   { id: 'place-shelf-from', category: 'object', text: '책장에서' },
+  { id: 'place-jar-in', category: 'object', text: '병에' },
+  { id: 'place-jar-from', category: 'object', text: '병에서' },
+  { id: 'place-bank-in', category: 'object', text: '저금통에' },
+  { id: 'place-bank-from', category: 'object', text: '저금통에서' },
   // 동사
   { id: 'verb-run', category: 'verb', text: '뛰어요' },
   { id: 'verb-be-in', category: 'verb', text: '있어요' },
@@ -103,4 +116,11 @@ export const placeLinks: SentenceLink[] = [
   // 4차
   { subjectId: 'subj-book', objectId: 'place-shelf-from', verbId: 'verb-take', imageUrl: bookShelfTake },
   { subjectId: 'subj-book', objectId: 'place-shelf-in', verbId: 'verb-put', imageUrl: bookShelfPut },
+  // 5차
+  { subjectId: 'subj-toy', objectId: 'place-box-in', verbId: 'verb-put', imageUrl: toyBoxPut },
+  { subjectId: 'subj-toy', objectId: 'place-box-from', verbId: 'verb-take', imageUrl: toyBoxTake },
+  { subjectId: 'subj-candy', objectId: 'place-jar-in', verbId: 'verb-put', imageUrl: candyJarPut },
+  { subjectId: 'subj-candy', objectId: 'place-jar-from', verbId: 'verb-take', imageUrl: candyJarTake },
+  { subjectId: 'subj-coin', objectId: 'place-bank-in', verbId: 'verb-put', imageUrl: coinBankPut },
+  { subjectId: 'subj-coin', objectId: 'place-bank-from', verbId: 'verb-take', imageUrl: coinBankTake },
 ];
