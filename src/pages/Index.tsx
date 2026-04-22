@@ -1,7 +1,15 @@
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
-const cardTypes = [
+const cardTypes: Array<{
+  path: string;
+  title: string;
+  description: string;
+  example: string;
+  color: string;
+  emoji: string;
+  premium?: boolean;
+}> = [
   {
     path: '/three-word',
     title: '누가 무엇을 ~ 해요',
