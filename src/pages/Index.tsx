@@ -1,14 +1,24 @@
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ArrowRight, FileText, Users, Link2, Wand2, Music, Smile, BookOpen } from 'lucide-react';
-import { LucideIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import {
+  NotePencil,
+  UsersThree,
+  LinkSimple,
+  MagicWand,
+  MusicNotes,
+  Smiley,
+  BookOpenText,
+} from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 
 interface CardType {
   path: string;
   title: string;
   description: string;
   example: string;
-  color: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
+  iconColor: string;
+  iconBg: string;
 }
 
 const cardTypes: CardType[] = [
@@ -17,48 +27,54 @@ const cardTypes: CardType[] = [
     title: '누가 무엇을 ~ 해요',
     description: '주어 + 목적어 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 사과를 먹어요',
-    color: 'bg-primary',
-    icon: FileText,
+    icon: NotePencil,
+    iconColor: 'hsl(var(--kiddy-blue))',
+    iconBg: 'hsl(var(--kiddy-blue) / 0.15)',
   },
   {
     path: '/three-word-person',
     title: '누가 누구에게/랑 ~ 해요',
     description: '주어 + 대상 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 여우랑 놀아요',
-    color: 'bg-primary',
-    icon: Users,
+    icon: UsersThree,
+    iconColor: 'hsl(var(--kiddy-orange))',
+    iconBg: 'hsl(var(--kiddy-orange) / 0.15)',
   },
   {
     path: '/cause-effect',
     title: '누가 ~해서 ~해요',
     description: '주어 + 원인 + 결과로 문장을 만들어요',
     example: '🐰 토끼가 넘어져서 울어요',
-    color: 'bg-primary',
-    icon: Link2,
+    icon: LinkSimple,
+    iconColor: 'hsl(var(--kiddy-green))',
+    iconBg: 'hsl(var(--kiddy-green) / 0.15)',
   },
   {
     path: '/conditional',
     title: '~면 ~해요',
     description: '조건 + 행동으로 문장을 만들어요',
     example: '🌧️ 비가 오면 우산을 써요',
-    color: 'bg-primary',
-    icon: Wand2,
+    icon: MagicWand,
+    iconColor: 'hsl(var(--kiddy-purple))',
+    iconBg: 'hsl(var(--kiddy-purple) / 0.15)',
   },
   {
     path: '/simultaneous',
     title: '~면서 ~해요',
     description: '동시에 하는 행동을 문장으로 만들어요',
     example: '🎵 노래하면서 춤춰요',
-    color: 'bg-primary',
-    icon: Music,
+    icon: MusicNotes,
+    iconColor: 'hsl(var(--kiddy-pink, 340 80% 65%))',
+    iconBg: 'hsl(var(--kiddy-pink, 340 80% 65%) / 0.15)',
   },
   {
     path: '/emotion',
     title: '감정을 나타내는 말',
     description: '감정 단어를 선택하고 카드를 만들어요',
     example: '😊 기뻐요',
-    color: 'bg-primary',
-    icon: Smile,
+    icon: Smiley,
+    iconColor: 'hsl(var(--kiddy-yellow))',
+    iconBg: 'hsl(var(--kiddy-yellow) / 0.25)',
   },
 ];
 
@@ -78,7 +94,7 @@ export default function Index() {
 
       <header className="relative border-b-4 border-primary/20 bg-card">
         <div className="max-w-3xl mx-auto px-4 py-8 text-center">
-          <div className="text-5xl mb-3"><BookOpen className="w-12 h-12 mx-auto text-primary" /></div>
+          <div className="text-5xl mb-3"><BookOpenText weight="duotone" className="w-12 h-12 mx-auto text-primary" /></div>
           <h1 className="font-bold text-3xl leading-tight text-foreground">문장 만들기 카드_프리미엄</h1>
           <p className="text-base text-muted-foreground mt-2">그림과 함께 문장을 만들고 카드로 출력해요 ✨</p>
         </div>
@@ -93,8 +109,11 @@ export default function Index() {
               className="w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
             >
 <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                  <type.icon className="w-6 h-6 text-primary" />
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
+                  style={{ background: type.iconBg }}
+                >
+                  <type.icon weight="duotone" size={32} color={type.iconColor} />
                 </div>
                 <div className="flex-1">
                   <h2 className="font-bold text-xl mb-1">{type.title}</h2>
