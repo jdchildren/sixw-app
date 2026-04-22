@@ -51,6 +51,8 @@ export const placeWords: WordItem[] = [
   { id: 'place-room', category: 'object', text: '방 안에' },
   { id: 'place-fridge-in', category: 'object', text: '냉장고에' },
   { id: 'place-fridge-from', category: 'object', text: '냉장고에서' },
+  { id: 'place-shelf-in', category: 'object', text: '책장에' },
+  { id: 'place-shelf-from', category: 'object', text: '책장에서' },
   // 동사
   { id: 'verb-run', category: 'verb', text: '뛰어요' },
   { id: 'verb-be-in', category: 'verb', text: '있어요' },
@@ -98,4 +100,7 @@ export const placeLinks: SentenceLink[] = [
   { subjectId: 'subj-bear', objectId: 'place-cave', verbId: 'verb-dance', imageUrl: bearCaveDance },
   { subjectId: 'subj-bear', objectId: 'place-river', verbId: 'verb-fish', imageUrl: bearRiverFish },
   { subjectId: 'subj-bear', objectId: 'place-cave', verbId: 'verb-come-out', imageUrl: bearCaveOut },
+  // 4차
+  { subjectId: 'subj-book', objectId: 'place-shelf-from', verbId: 'verb-take', imageUrl: bookShelfTake },
+  { subjectId: 'subj-book', objectId: 'place-shelf-in', verbId: 'verb-put', imageUrl: bookShelfPut },
 ];
