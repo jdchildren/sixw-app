@@ -1,14 +1,24 @@
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ArrowRight, FileText, Users, Link2, Wand2, Music, Smile, BookOpen } from 'lucide-react';
-import { LucideIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import {
+  NotePencil,
+  UsersThree,
+  LinkSimple,
+  MagicWand,
+  MusicNotes,
+  Smiley,
+  BookOpenText,
+} from '@phosphor-icons/react';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react';
 
 interface CardType {
   path: string;
   title: string;
   description: string;
   example: string;
-  color: string;
-  icon: LucideIcon;
+  icon: PhosphorIcon;
+  iconColor: string;
+  iconBg: string;
 }
 
 const cardTypes: CardType[] = [
@@ -17,48 +27,54 @@ const cardTypes: CardType[] = [
     title: '누가 무엇을 ~ 해요',
     description: '주어 + 목적어 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 사과를 먹어요',
-    color: 'bg-primary',
-    icon: FileText,
+    icon: NotePencil,
+    iconColor: 'hsl(var(--kiddy-blue))',
+    iconBg: 'hsl(var(--kiddy-blue) / 0.15)',
   },
   {
     path: '/three-word-person',
     title: '누가 누구에게/랑 ~ 해요',
     description: '주어 + 대상 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 여우랑 놀아요',
-    color: 'bg-primary',
-    icon: Users,
+    icon: UsersThree,
+    iconColor: 'hsl(var(--kiddy-orange))',
+    iconBg: 'hsl(var(--kiddy-orange) / 0.15)',
   },
   {
     path: '/cause-effect',
     title: '누가 ~해서 ~해요',
     description: '주어 + 원인 + 결과로 문장을 만들어요',
     example: '🐰 토끼가 넘어져서 울어요',
-    color: 'bg-primary',
-    icon: Link2,
+    icon: LinkSimple,
+    iconColor: 'hsl(var(--kiddy-green))',
+    iconBg: 'hsl(var(--kiddy-green) / 0.15)',
   },
   {
     path: '/conditional',
     title: '~면 ~해요',
     description: '조건 + 행동으로 문장을 만들어요',
     example: '🌧️ 비가 오면 우산을 써요',
-    color: 'bg-primary',
-    icon: Wand2,
+    icon: MagicWand,
+    iconColor: 'hsl(var(--kiddy-purple))',
+    iconBg: 'hsl(var(--kiddy-purple) / 0.15)',
   },
   {
     path: '/simultaneous',
     title: '~면서 ~해요',
     description: '동시에 하는 행동을 문장으로 만들어요',
     example: '🎵 노래하면서 춤춰요',
-    color: 'bg-primary',
-    icon: Music,
+    icon: MusicNotes,
+    iconColor: 'hsl(var(--kiddy-pink, 340 80% 65%))',
+    iconBg: 'hsl(var(--kiddy-pink, 340 80% 65%) / 0.15)',
   },
   {
     path: '/emotion',
     title: '감정을 나타내는 말',
     description: '감정 단어를 선택하고 카드를 만들어요',
     example: '😊 기뻐요',
-    color: 'bg-primary',
-    icon: Smile,
+    icon: Smiley,
+    iconColor: 'hsl(var(--kiddy-yellow))',
+    iconBg: 'hsl(var(--kiddy-yellow) / 0.25)',
   },
 ];
 
