@@ -29,6 +29,10 @@ import candyJarPut from '@/assets/candy-jar-put.png';
 import candyJarTake from '@/assets/candy-jar-take.png';
 import coinBankPut from '@/assets/coin-bank-put.png';
 import coinBankTake from '@/assets/coin-bank-take.png';
+import coinWalletPut from '@/assets/coin-wallet-put.png';
+import coinWalletTake from '@/assets/coin-wallet-take.png';
+import coinBankDeposit from '@/assets/coin-bank-deposit.png';
+import coinBankWithdraw from '@/assets/coin-bank-withdraw.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const placeWords: WordItem[] = [
@@ -66,6 +70,10 @@ export const placeWords: WordItem[] = [
   { id: 'place-jar-from', category: 'object', text: '병에서' },
   { id: 'place-bank-in', category: 'object', text: '저금통에' },
   { id: 'place-bank-from', category: 'object', text: '저금통에서' },
+  { id: 'place-wallet-in', category: 'object', text: '지갑에' },
+  { id: 'place-wallet-from', category: 'object', text: '지갑에서' },
+  { id: 'place-bank-to', category: 'object', text: '은행에' },
+  { id: 'place-bank-at', category: 'object', text: '은행에서' },
   // 동사
   { id: 'verb-run', category: 'verb', text: '뛰어요' },
   { id: 'verb-be-in', category: 'verb', text: '있어요' },
@@ -84,6 +92,8 @@ export const placeWords: WordItem[] = [
   { id: 'verb-dance', category: 'verb', text: '춤춰요' },
   { id: 'verb-fish', category: 'verb', text: '낚시해요' },
   { id: 'verb-come-out', category: 'verb', text: '나와요' },
+  { id: 'verb-deposit', category: 'verb', text: '맡겨요' },
+  { id: 'verb-withdraw', category: 'verb', text: '찾아요' },
 ];
 
 export const placeLinks: SentenceLink[] = [
@@ -123,4 +133,9 @@ export const placeLinks: SentenceLink[] = [
   { subjectId: 'subj-candy', objectId: 'place-jar-from', verbId: 'verb-take', imageUrl: candyJarTake },
   { subjectId: 'subj-coin', objectId: 'place-bank-in', verbId: 'verb-put', imageUrl: coinBankPut },
   { subjectId: 'subj-coin', objectId: 'place-bank-from', verbId: 'verb-take', imageUrl: coinBankTake },
+  // 6차 - 지갑/은행
+  { subjectId: 'subj-coin', objectId: 'place-wallet-in', verbId: 'verb-put', imageUrl: coinWalletPut },
+  { subjectId: 'subj-coin', objectId: 'place-wallet-from', verbId: 'verb-take', imageUrl: coinWalletTake },
+  { subjectId: 'subj-coin', objectId: 'place-bank-to', verbId: 'verb-deposit', imageUrl: coinBankDeposit },
+  { subjectId: 'subj-coin', objectId: 'place-bank-at', verbId: 'verb-withdraw', imageUrl: coinBankWithdraw },
 ];
