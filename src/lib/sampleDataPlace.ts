@@ -116,4 +116,11 @@ export const placeLinks: SentenceLink[] = [
   // 4차
   { subjectId: 'subj-book', objectId: 'place-shelf-from', verbId: 'verb-take', imageUrl: bookShelfTake },
   { subjectId: 'subj-book', objectId: 'place-shelf-in', verbId: 'verb-put', imageUrl: bookShelfPut },
+  // 5차
+  { subjectId: 'subj-toy', objectId: 'place-box-in', verbId: 'verb-put', imageUrl: toyBoxPut },
+  { subjectId: 'subj-toy', objectId: 'place-box-from', verbId: 'verb-take', imageUrl: toyBoxTake },
+  { subjectId: 'subj-candy', objectId: 'place-jar-in', verbId: 'verb-put', imageUrl: candyJarPut },
+  { subjectId: 'subj-candy', objectId: 'place-jar-from', verbId: 'verb-take', imageUrl: candyJarTake },
+  { subjectId: 'subj-coin', objectId: 'place-bank-in', verbId: 'verb-put', imageUrl: coinBankPut },
+  { subjectId: 'subj-coin', objectId: 'place-bank-from', verbId: 'verb-take', imageUrl: coinBankTake },
 ];
