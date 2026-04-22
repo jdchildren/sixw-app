@@ -1,14 +1,24 @@
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, FileText, Users, Link2, Wand2, Music, Smile, BookOpen } from 'lucide-react';
+import { LucideIcon } from 'lucide-react';
 
-const cardTypes = [
+interface CardType {
+  path: string;
+  title: string;
+  description: string;
+  example: string;
+  color: string;
+  icon: LucideIcon;
+}
+
+const cardTypes: CardType[] = [
   {
     path: '/three-word',
     title: '누가 무엇을 ~ 해요',
     description: '주어 + 목적어 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 사과를 먹어요',
     color: 'bg-primary',
-    emoji: '📝',
+    icon: FileText,
   },
   {
     path: '/three-word-person',
@@ -16,7 +26,7 @@ const cardTypes = [
     description: '주어 + 대상 + 동사로 문장을 만들어요',
     example: '🐰 토끼가 여우랑 놀아요',
     color: 'bg-primary',
-    emoji: '🤝',
+    icon: Users,
   },
   {
     path: '/cause-effect',
@@ -24,7 +34,7 @@ const cardTypes = [
     description: '주어 + 원인 + 결과로 문장을 만들어요',
     example: '🐰 토끼가 넘어져서 울어요',
     color: 'bg-primary',
-    emoji: '🔗',
+    icon: Link2,
   },
   {
     path: '/conditional',
@@ -32,7 +42,7 @@ const cardTypes = [
     description: '조건 + 행동으로 문장을 만들어요',
     example: '🌧️ 비가 오면 우산을 써요',
     color: 'bg-primary',
-    emoji: '🔮',
+    icon: Wand2,
   },
   {
     path: '/simultaneous',
@@ -40,7 +50,7 @@ const cardTypes = [
     description: '동시에 하는 행동을 문장으로 만들어요',
     example: '🎵 노래하면서 춤춰요',
     color: 'bg-primary',
-    emoji: '🎵',
+    icon: Music,
   },
   {
     path: '/emotion',
@@ -48,7 +58,7 @@ const cardTypes = [
     description: '감정 단어를 선택하고 카드를 만들어요',
     example: '😊 기뻐요',
     color: 'bg-primary',
-    emoji: '😊',
+    icon: Smile,
   },
 ];
 
@@ -68,7 +78,7 @@ export default function Index() {
 
       <header className="relative border-b-4 border-primary/20 bg-card">
         <div className="max-w-3xl mx-auto px-4 py-8 text-center">
-          <div className="text-5xl mb-3">📚</div>
+          <div className="text-5xl mb-3"><BookOpen className="w-12 h-12 mx-auto text-primary" /></div>
           <h1 className="font-bold text-3xl leading-tight text-foreground">문장 만들기 카드_프리미엄</h1>
           <p className="text-base text-muted-foreground mt-2">그림과 함께 문장을 만들고 카드로 출력해요 ✨</p>
         </div>
@@ -82,8 +92,10 @@ export default function Index() {
               onClick={() => navigate(type.path)}
               className="w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
             >
-              <div className="flex items-center gap-4">
-                <div className="text-4xl">{type.emoji}</div>
+<div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <type.icon className="w-6 h-6 text-primary" />
+                </div>
                 <div className="flex-1">
                   <h2 className="font-bold text-xl mb-1">{type.title}</h2>
                   <p className="text-sm text-muted-foreground">{type.description}</p>
