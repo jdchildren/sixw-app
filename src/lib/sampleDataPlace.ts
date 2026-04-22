@@ -39,6 +39,9 @@ export const placeWords: WordItem[] = [
   { id: 'subj-sheep', category: 'subject', text: '양이' },
   { id: 'subj-book', category: 'subject', text: '책을' },
   { id: 'subj-milk', category: 'subject', text: '우유를' },
+  { id: 'subj-toy', category: 'subject', text: '장난감을' },
+  { id: 'subj-candy', category: 'subject', text: '사탕을' },
+  { id: 'subj-coin', category: 'subject', text: '동전을' },
   // 장소 (object 카테고리에 매핑)
   { id: 'place-grass', category: 'object', text: '풀밭에서' },
   { id: 'place-burrow', category: 'object', text: '굴속에' },
@@ -59,6 +62,10 @@ export const placeWords: WordItem[] = [
   { id: 'place-fridge-from', category: 'object', text: '냉장고에서' },
   { id: 'place-shelf-in', category: 'object', text: '책장에' },
   { id: 'place-shelf-from', category: 'object', text: '책장에서' },
+  { id: 'place-jar-in', category: 'object', text: '병에' },
+  { id: 'place-jar-from', category: 'object', text: '병에서' },
+  { id: 'place-bank-in', category: 'object', text: '저금통에' },
+  { id: 'place-bank-from', category: 'object', text: '저금통에서' },
   // 동사
   { id: 'verb-run', category: 'verb', text: '뛰어요' },
   { id: 'verb-be-in', category: 'verb', text: '있어요' },
