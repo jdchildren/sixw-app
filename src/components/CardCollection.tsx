@@ -336,6 +336,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
           ))}
         </div>
       )}
+
+      {cards.length > 0 && (
+        <p className="sm:hidden mt-3 text-xs text-muted-foreground text-center leading-relaxed">
+          ※ 모바일 화면에서는 2열로 표시되지만,<br />다운로드 시에는 위에서 선택한 배열이 그대로 적용됩니다.
+        </p>
+      )}
     </div>
   );
 }
