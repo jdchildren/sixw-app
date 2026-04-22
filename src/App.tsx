@@ -10,6 +10,7 @@ import CauseEffect from "./pages/CauseEffect.tsx";
 import Conditional from "./pages/Conditional.tsx";
 import Simultaneous from "./pages/Simultaneous.tsx";
 import Emotion from "./pages/Emotion.tsx";
+import Place from "./pages/Place.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/cause-effect" element={<CauseEffect />} />
           <Route path="/conditional" element={<Conditional />} />
           <Route path="/simultaneous" element={<Simultaneous />} />
+          <Route path="/place" element={<Place />} />
           <Route path="/emotion" element={<Emotion />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

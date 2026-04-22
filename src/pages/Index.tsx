@@ -43,6 +43,14 @@ const cardTypes = [
     emoji: '🎵',
   },
   {
+    path: '/place',
+    title: '누가 ~에/에서 ~해요',
+    description: '주어 + 장소 + 동사로 문장을 만들어요',
+    example: '🌱 토끼가 풀밭에서 뛰어요',
+    color: 'bg-primary',
+    emoji: '📍',
+  },
+  {
     path: '/emotion',
     title: '감정을 나타내는 말',
     description: '감정 단어를 선택하고 카드를 만들어요',
