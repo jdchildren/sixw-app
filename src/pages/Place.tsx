@@ -40,7 +40,7 @@ export default function Place() {
             words={placeWords}
             links={placeLinks}
             onAddCard={addCard}
-            categoryLabels={{ subject: '누가', object: '어디에/에서', verb: '~해요' }}
+            categoryLabels={{ subject: '누가/무엇을', object: '어디에/에서', verb: '~해요' }}
           />
         </section>
 
