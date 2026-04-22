@@ -69,7 +69,7 @@ export default function Index() {
       <header className="relative border-b-4 border-primary/20 bg-card">
         <div className="max-w-3xl mx-auto px-4 py-8 text-center">
           <div className="text-5xl mb-3">📚</div>
-          <h1 className="font-bold text-3xl leading-tight text-foreground">문장 만들기 카드</h1>
+          <h1 className="font-bold text-3xl leading-tight text-foreground">문장 만들기 카드_프리미엄</h1>
           <p className="text-base text-muted-foreground mt-2">그림과 함께 문장을 만들고 카드로 출력해요 ✨</p>
         </div>
       </header>
