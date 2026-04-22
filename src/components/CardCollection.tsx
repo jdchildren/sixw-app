@@ -3,6 +3,7 @@ import { X, FileImage, FileText, Loader2 } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import { SentenceCard } from '@/lib/cardStore';
+import LoadingImage from '@/components/LoadingImage';
 
 interface CardCollectionProps {
   cards: SentenceCard[];
