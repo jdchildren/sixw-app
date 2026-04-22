@@ -6,6 +6,7 @@ import thriftyImg from '@/assets/personality-thrifty.png';
 import positiveImg from '@/assets/personality-positive.png';
 import generousImg from '@/assets/personality-generous.png';
 import shyImg from '@/assets/personality-shy.png';
+import stubbornImg from '@/assets/personality-stubborn.png';
 
 export interface PersonalityWord {
   id: string;
@@ -30,7 +31,7 @@ export const personalityWords: PersonalityWord[] = [
   { id: 'patient', text: '참을성이 많아요', imageUrl: placeholder },
   { id: 'curious', text: '호기심이 많아요', imageUrl: placeholder },
   { id: 'generous', text: '너그러워요', imageUrl: generousImg },
-  { id: 'stubborn', text: '고집이 세요', imageUrl: placeholder },
+  { id: 'stubborn', text: '고집이 세요', imageUrl: stubbornImg },
   { id: 'gentle', text: '온순해요', imageUrl: placeholder },
   { id: 'humorous', text: '유머가 많아요', imageUrl: placeholder },
   { id: 'positive', text: '긍정적이에요', imageUrl: positiveImg },
