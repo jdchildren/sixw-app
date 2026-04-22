@@ -324,7 +324,12 @@ export default function CardCollection({ cards, onRemove }: CardCollectionProps)
               >
                 <X className="w-4 h-4" />
               </button>
-              <img src={card.imageUrl} alt={card.sentence} loading="lazy" decoding="async" className="w-full flex-1 object-contain rounded-xl mb-1 min-h-0" />
+              <LoadingImage
+                src={card.imageUrl}
+                alt={card.sentence}
+                containerClassName="w-full flex-1 min-h-0"
+                className="w-full h-full object-contain rounded-xl mb-1"
+              />
               <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg" style={{ fontSize: undefined }}>{card.sentence}</p>
             </div>
           ))}
