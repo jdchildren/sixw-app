@@ -21,6 +21,8 @@ import bearCaveEat from '@/assets/bear-cave-eat.png';
 import bearCaveDance from '@/assets/bear-cave-dance.png';
 import bearRiverFish from '@/assets/bear-river-fish.png';
 import bearCaveOut from '@/assets/bear-cave-out.png';
+import bookShelfTake from '@/assets/book-shelf-take.png';
+import bookShelfPut from '@/assets/book-shelf-put.png';
 import { WordItem, SentenceLink } from '@/lib/cardStore';
 
 export const placeWords: WordItem[] = [
