@@ -48,4 +48,5 @@ export const reasonLinks: ReasonLink[] = [
   { subjectId: 'subj-rabbit', reasonId: 'reason-puzzle', resultId: 'result-fox-came', imageUrl: reasonRabbitPuzzleFox },
   { subjectId: 'subj-fox', reasonId: 'reason-tv', resultId: 'result-late', imageUrl: reasonFoxTvLate },
   { subjectId: 'subj-sheep', reasonId: 'reason-tv', resultId: 'result-no-hear', imageUrl: reasonSheepTvNoHear },
+  { subjectId: 'subj-sheep', reasonId: 'reason-tv', resultId: 'result-no-homework', imageUrl: reasonSheepTvNoHomework },
 ];
