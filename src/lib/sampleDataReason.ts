@@ -4,6 +4,7 @@ import reasonBearRunOutOfBreath from '@/assets/reason-bear-run-out-of-breath.png
 import reasonRabbitPuzzleFox from '@/assets/reason-rabbit-puzzle-fox.png';
 import reasonFoxTvLate from '@/assets/reason-fox-tv-late.png';
 import reasonSheepTvNoHear from '@/assets/reason-sheep-tv-no-hear.png';
+import reasonSheepTvNoHomework from '@/assets/reason-sheep-tv-no-homework.png';
 
 export interface ReasonWord {
   id: string;
@@ -47,4 +48,5 @@ export const reasonLinks: ReasonLink[] = [
   { subjectId: 'subj-rabbit', reasonId: 'reason-puzzle', resultId: 'result-fox-came', imageUrl: reasonRabbitPuzzleFox },
   { subjectId: 'subj-fox', reasonId: 'reason-tv', resultId: 'result-late', imageUrl: reasonFoxTvLate },
   { subjectId: 'subj-sheep', reasonId: 'reason-tv', resultId: 'result-no-hear', imageUrl: reasonSheepTvNoHear },
+  { subjectId: 'subj-sheep', reasonId: 'reason-tv', resultId: 'result-no-homework', imageUrl: reasonSheepTvNoHomework },
 ];
