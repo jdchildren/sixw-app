@@ -37,7 +37,7 @@ const cardTypes: Array<{
   {
     path: '/reason',
     title: '누가 ~느라 ~해요',
-    description: '주어 + ~느라 + 결과로 문장을 만들어요 (텍스트 카드)',
+    description: '주어 + ~느라 + 결과로 문장을 만들어요',
     example: '🐰 토끼가 노느라 숙제를 못 했어요',
     color: 'bg-primary',
     emoji: '💭',
