@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { RotateCcw, Plus, Sparkles } from 'lucide-react';
 import { ReasonWord, ReasonLink } from '@/lib/sampleDataReason';
 
 export interface ReasonTextCard {
@@ -15,164 +16,134 @@ interface ReasonBuilderProps {
   onAddCard: (card: Omit<ReasonTextCard, 'id'>) => void;
 }
 
-const labelColors = {
-  subject: 'bg-[hsl(var(--kiddy-blue))]',
-  reason: 'bg-[hsl(var(--kiddy-orange))]',
-  result: 'bg-[hsl(var(--kiddy-green))]',
-};
+const labelColors = [
+  { bg: 'bg-primary/10', text: 'text-primary', border: 'border-primary/30' },
+  { bg: 'bg-accent/10', text: 'text-accent', border: 'border-accent/30' },
+  { bg: 'bg-secondary', text: 'text-secondary-foreground', border: 'border-secondary-foreground/20' },
+];
 
 export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilderProps) {
   const [subjectId, setSubjectId] = useState('');
   const [reasonId, setReasonId] = useState('');
   const [resultId, setResultId] = useState('');
 
-  const subjects = useMemo(() => words.filter(w => w.category === 'subject'), [words]);
-  const reasons = useMemo(() => words.filter(w => w.category === 'reason'), [words]);
-  const results = useMemo(() => words.filter(w => w.category === 'result'), [words]);
-
-  const availableSubjectIds = useMemo(() => {
-    return new Set(
-      links
-        .filter(l => (!reasonId || l.reasonId === reasonId) && (!resultId || l.resultId === resultId))
-        .map(l => l.subjectId),
-    );
-  }, [links, reasonId, resultId]);
-
-  const availableReasonIds = useMemo(() => {
-    return new Set(
-      links
-        .filter(l => (!subjectId || l.subjectId === subjectId) && (!resultId || l.resultId === resultId))
-        .map(l => l.reasonId),
-    );
-  }, [links, subjectId, resultId]);
-
-  const availableResultIds = useMemo(() => {
-    return new Set(
-      links
-        .filter(l => (!subjectId || l.subjectId === subjectId) && (!reasonId || l.reasonId === reasonId))
-        .map(l => l.resultId),
-    );
-  }, [links, subjectId, reasonId]);
+  const availableSubjectIds = useMemo(() => new Set(
+    links.filter(l => (!reasonId || l.reasonId === reasonId) && (!resultId || l.resultId === resultId)).map(l => l.subjectId)
+  ), [links, reasonId, resultId]);
+  const availableReasonIds = useMemo(() => new Set(
+    links.filter(l => (!subjectId || l.subjectId === subjectId) && (!resultId || l.resultId === resultId)).map(l => l.reasonId)
+  ), [links, subjectId, resultId]);
+  const availableResultIds = useMemo(() => new Set(
+    links.filter(l => (!subjectId || l.subjectId === subjectId) && (!reasonId || l.reasonId === reasonId)).map(l => l.resultId)
+  ), [links, subjectId, reasonId]);
 
   const countForWord = (wordId: string, category: 'subject' | 'reason' | 'result') => {
     return links.filter(l => {
-      if (category === 'subject') return l.subjectId === wordId;
-      if (category === 'reason') return l.reasonId === wordId;
-      return l.resultId === wordId;
+      if (category === 'subject') return l.subjectId === wordId && (!reasonId || l.reasonId === reasonId) && (!resultId || l.resultId === resultId);
+      if (category === 'reason') return l.reasonId === wordId && (!subjectId || l.subjectId === subjectId) && (!resultId || l.resultId === resultId);
+      return l.resultId === wordId && (!subjectId || l.subjectId === subjectId) && (!reasonId || l.reasonId === reasonId);
     }).length;
   };
 
-  const handleSubjectChange = (id: string) => {
-    setSubjectId(id);
-    if (reasonId && !links.some(l => l.subjectId === id && l.reasonId === reasonId)) setReasonId('');
-    if (resultId && !links.some(l => l.subjectId === id && l.resultId === resultId)) setResultId('');
-  };
-  const handleReasonChange = (id: string) => {
-    setReasonId(id);
-    if (subjectId && !links.some(l => l.subjectId === subjectId && l.reasonId === id)) setSubjectId('');
-    if (resultId && !links.some(l => l.reasonId === id && l.resultId === resultId)) setResultId('');
-  };
-  const handleResultChange = (id: string) => {
-    setResultId(id);
-    if (subjectId && !links.some(l => l.subjectId === subjectId && l.resultId === id)) setSubjectId('');
-    if (reasonId && !links.some(l => l.reasonId === reasonId && l.resultId === id)) setReasonId('');
-  };
+  const subjects = words.filter(w => w.category === 'subject' && availableSubjectIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  const reasons = words.filter(w => w.category === 'reason' && availableReasonIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
+  const results = words.filter(w => w.category === 'result' && availableResultIds.has(w.id)).sort((a, b) => a.text.localeCompare(b.text, 'ko'));
 
-  const valid = subjectId && reasonId && resultId &&
-    links.some(l => l.subjectId === subjectId && l.reasonId === reasonId && l.resultId === resultId);
+  const subject = words.find(w => w.id === subjectId);
+  const reason = words.find(w => w.id === reasonId);
+  const result = words.find(w => w.id === resultId);
+
+  const matchedLink = subjectId && reasonId && resultId
+    ? links.find(l => l.subjectId === subjectId && l.reasonId === reasonId && l.resultId === resultId)
+    : undefined;
+
+  const canAdd = subject && reason && result && matchedLink;
+
+  const handleChange = (field: 'subject' | 'reason' | 'result', id: string) => {
+    const next = {
+      subjectId: field === 'subject' ? id : subjectId,
+      reasonId: field === 'reason' ? id : reasonId,
+      resultId: field === 'result' ? id : resultId,
+    };
+    const valid = links.filter(l =>
+      (!next.subjectId || l.subjectId === next.subjectId) &&
+      (!next.reasonId || l.reasonId === next.reasonId) &&
+      (!next.resultId || l.resultId === next.resultId)
+    );
+    const validSubjects = new Set(valid.map(l => l.subjectId));
+    const validReasons = new Set(valid.map(l => l.reasonId));
+    const validResults = new Set(valid.map(l => l.resultId));
+
+    if (next.subjectId && !validSubjects.has(next.subjectId) && field !== 'subject') next.subjectId = '';
+    if (next.reasonId && !validReasons.has(next.reasonId) && field !== 'reason') next.reasonId = '';
+    if (next.resultId && !validResults.has(next.resultId) && field !== 'result') next.resultId = '';
+
+    setSubjectId(next.subjectId);
+    setReasonId(next.reasonId);
+    setResultId(next.resultId);
+  };
 
   const handleAdd = () => {
-    if (!valid) return;
-    const subject = subjects.find(w => w.id === subjectId)!;
-    const reason = reasons.find(w => w.id === reasonId)!;
-    const result = results.find(w => w.id === resultId)!;
+    if (!subject || !reason || !result || !matchedLink) return;
     const sentence = `${subject.text} ${reason.text} ${result.text}`;
     onAddCard({ subject, reason, result, sentence });
+    setResultId('');
   };
 
-  const handleClear = () => {
-    setSubjectId(''); setReasonId(''); setResultId('');
-  };
+  const selectClass = "w-full rounded-2xl border-2 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40";
 
   return (
-    <div className="rounded-2xl border-2 border-primary/20 bg-card p-4 sm:p-6 card-shadow">
-      <div className="grid gap-4 sm:grid-cols-3">
-        {/* 주어 */}
-        <div>
-          <label className={`inline-block px-3 py-1 rounded-full text-white text-xs font-bold mb-2 ${labelColors.subject}`}>누가 👤</label>
-          <select
-            value={subjectId}
-            onChange={e => handleSubjectChange(e.target.value)}
-            className="w-full rounded-2xl border-2 bg-card px-3 py-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
+    <div className="rounded-2xl border-2 border-primary/15 bg-card p-6 card-shadow">
+      <div className="flex items-center justify-between mb-5">
+        <h2 className="font-bold text-xl flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-primary" />
+          문장 만들기
+        </h2>
+        {(subjectId || reasonId || resultId) && (
+          <button
+            type="button"
+            onClick={() => { setSubjectId(''); setReasonId(''); setResultId(''); }}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[hsl(var(--kiddy-blue))]/15 text-[hsl(var(--kiddy-blue))] font-bold text-sm hover:bg-[hsl(var(--kiddy-blue))]/25 transition-colors btn-puffy"
           >
-            <option value="">선택하세요</option>
-            {subjects.map(w => {
-              const disabled = (reasonId || resultId) && !availableSubjectIds.has(w.id);
-              return (
-                <option key={w.id} value={w.id} disabled={!!disabled}>
-                  {w.text} ({countForWord(w.id, 'subject')})
-                </option>
-              );
-            })}
-          </select>
-        </div>
-
-        {/* ~느라 */}
-        <div>
-          <label className={`inline-block px-3 py-1 rounded-full text-white text-xs font-bold mb-2 ${labelColors.reason}`}>~느라 💭</label>
-          <select
-            value={reasonId}
-            onChange={e => handleReasonChange(e.target.value)}
-            className="w-full rounded-2xl border-2 bg-card px-3 py-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
-          >
-            <option value="">선택하세요</option>
-            {reasons.map(w => {
-              const disabled = (subjectId || resultId) && !availableReasonIds.has(w.id);
-              return (
-                <option key={w.id} value={w.id} disabled={!!disabled}>
-                  {w.text} ({countForWord(w.id, 'reason')})
-                </option>
-              );
-            })}
-          </select>
-        </div>
-
-        {/* ~해요 */}
-        <div>
-          <label className={`inline-block px-3 py-1 rounded-full text-white text-xs font-bold mb-2 ${labelColors.result}`}>~해요 ✨</label>
-          <select
-            value={resultId}
-            onChange={e => handleResultChange(e.target.value)}
-            className="w-full rounded-2xl border-2 bg-card px-3 py-3 text-base font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
-          >
-            <option value="">선택하세요</option>
-            {results.map(w => {
-              const disabled = (subjectId || reasonId) && !availableResultIds.has(w.id);
-              return (
-                <option key={w.id} value={w.id} disabled={!!disabled}>
-                  {w.text} ({countForWord(w.id, 'result')})
-                </option>
-              );
-            })}
-          </select>
-        </div>
+            <RotateCcw className="w-3.5 h-3.5" />
+            전체 초기화
+          </button>
+        )}
       </div>
 
-      <div className="flex gap-3 mt-5 flex-wrap">
-        <button
-          onClick={handleAdd}
-          disabled={!valid}
-          className="flex-1 min-w-[140px] px-5 py-3 rounded-2xl bg-primary text-primary-foreground font-bold disabled:opacity-40 btn-puffy"
-        >
-          + 카드 추가
-        </button>
-        <button
-          onClick={handleClear}
-          className="px-5 py-3 rounded-2xl border-2 border-primary/20 bg-card font-bold btn-puffy"
-        >
-          전체 초기화
-        </button>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+        {[
+          { label: '누가 👤', value: subjectId, options: subjects, field: 'subject' as const, color: labelColors[0] },
+          { label: '~느라 💭', value: reasonId, options: reasons, field: 'reason' as const, color: labelColors[1] },
+          { label: '~해요 ✨', value: resultId, options: results, field: 'result' as const, color: labelColors[2] },
+        ].map(({ label, value, options, field, color }) => (
+          <div key={field}>
+            <label className={`text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex ${color.bg} ${color.text}`}>
+              {label}
+            </label>
+            <select
+              value={value}
+              onChange={e => handleChange(field, e.target.value)}
+              className={`${selectClass} ${color.border}`}
+            >
+              <option value="">선택하세요</option>
+              {options.map(w => {
+                const count = countForWord(w.id, field);
+                return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
+              })}
+            </select>
+          </div>
+        ))}
       </div>
+
+      <button
+        onClick={handleAdd}
+        disabled={!canAdd}
+        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy"
+      >
+        <Plus className="w-6 h-6" />
+        카드 추가하기!
+      </button>
     </div>
   );
 }
