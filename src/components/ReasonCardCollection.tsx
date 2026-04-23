@@ -302,14 +302,13 @@ export default function ReasonCardCollection({ cards, onRemove }: Props) {
       ) : (
         <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3">
           {cards.map(card => (
-            <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-card p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
+            <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
               <button
                 onClick={() => onRemove(card.id)}
                 className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
               >
                 <X className="w-4 h-4" />
               </button>
-
               {card.imageUrl ? (
                 <LoadingImage
                   src={card.imageUrl}
@@ -318,12 +317,9 @@ export default function ReasonCardCollection({ cards, onRemove }: Props) {
                   className="w-full h-full object-contain rounded-xl mb-1"
                 />
               ) : (
-                <div className="w-full flex-1 min-h-0 rounded-xl border border-border/50 bg-muted/30 mb-1" aria-hidden="true" />
+                <div className="w-full flex-1 min-h-0 rounded-xl border border-dashed border-border/50 bg-muted/20 mb-1" aria-hidden="true" />
               )}
-
-              <p className="w-full text-center font-bold leading-tight pb-1 px-1 text-sm sm:text-base md:text-lg whitespace-normal break-keep">
-                {card.sentence}
-              </p>
+              <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg break-keep">{card.sentence}</p>
             </div>
           ))}
         </div>
