@@ -4,6 +4,7 @@ import reasonBearRunOutOfBreath from '@/assets/reason-bear-run-out-of-breath.png
 import reasonRabbitPuzzleFox from '@/assets/reason-rabbit-puzzle-fox.png';
 import reasonFoxTvLate from '@/assets/reason-fox-tv-late.png';
 import reasonSheepTvNoHear from '@/assets/reason-sheep-tv-no-hear.png';
+import reasonSheepTvNoHomework from '@/assets/reason-sheep-tv-no-homework.png';
 
 export interface ReasonWord {
   id: string;
