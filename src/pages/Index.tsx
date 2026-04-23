@@ -41,6 +41,7 @@ const cardTypes: Array<{
     example: '🐰 토끼가 노느라 숙제를 못 했어요',
     color: 'bg-primary',
     emoji: '💭',
+    premium: true,
   },
   {
     path: '/conditional',
