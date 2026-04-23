@@ -7,6 +7,7 @@ import Index from "./pages/Index.tsx";
 import ThreeWord from "./pages/ThreeWord.tsx";
 import ThreeWordPerson from "./pages/ThreeWordPerson.tsx";
 import CauseEffect from "./pages/CauseEffect.tsx";
+import Reason from "./pages/Reason.tsx";
 import Conditional from "./pages/Conditional.tsx";
 import Simultaneous from "./pages/Simultaneous.tsx";
 import Emotion from "./pages/Emotion.tsx";
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/three-word" element={<ThreeWord />} />
           <Route path="/three-word-person" element={<ThreeWordPerson />} />
           <Route path="/cause-effect" element={<CauseEffect />} />
+          <Route path="/reason" element={<Reason />} />
           <Route path="/conditional" element={<Conditional />} />
           <Route path="/simultaneous" element={<Simultaneous />} />
           <Route path="/place" element={<Place />} />
