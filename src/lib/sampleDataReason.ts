@@ -8,16 +8,15 @@ export interface ReasonLink {
   subjectId: string;
   reasonId: string;
   resultId: string;
+  imageUrl?: string;
 }
 
 export const reasonWords: ReasonWord[] = [
-  // 주어
   { id: 'subj-rabbit', category: 'subject', text: '토끼가' },
   { id: 'subj-sheep', category: 'subject', text: '양이' },
   { id: 'subj-bear', category: 'subject', text: '곰이' },
   { id: 'subj-fox', category: 'subject', text: '여우가' },
 
-  // ~느라 (원인 행동)
   { id: 'reason-play', category: 'reason', text: '노느라' },
   { id: 'reason-draw', category: 'reason', text: '그림 그리느라' },
   { id: 'reason-honey', category: 'reason', text: '꿀 먹느라' },
@@ -29,7 +28,6 @@ export const reasonWords: ReasonWord[] = [
   { id: 'reason-sleep', category: 'reason', text: '자느라' },
   { id: 'reason-cartoon', category: 'reason', text: '만화 보느라' },
 
-  // ~해요 (결과)
   { id: 'result-no-homework', category: 'result', text: '숙제를 못 했어요' },
   { id: 'result-no-meal', category: 'result', text: '밥을 안 먹었어요' },
   { id: 'result-hand-hurt', category: 'result', text: '손이 아파요' },
