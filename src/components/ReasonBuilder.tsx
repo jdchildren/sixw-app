@@ -2,18 +2,19 @@ import { useMemo, useState } from 'react';
 import { RotateCcw, Plus, Sparkles } from 'lucide-react';
 import { ReasonWord, ReasonLink } from '@/lib/sampleDataReason';
 
-export interface ReasonTextCard {
+export interface ReasonCard {
   id: string;
   subject: ReasonWord;
   reason: ReasonWord;
   result: ReasonWord;
   sentence: string;
+  imageUrl?: string;
 }
 
 interface ReasonBuilderProps {
   words: ReasonWord[];
   links: ReasonLink[];
-  onAddCard: (card: Omit<ReasonTextCard, 'id'>) => void;
+  onAddCard: (card: Omit<ReasonCard, 'id'>) => void;
 }
 
 const labelColors = [
@@ -30,9 +31,11 @@ export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilder
   const availableSubjectIds = useMemo(() => new Set(
     links.filter(l => (!reasonId || l.reasonId === reasonId) && (!resultId || l.resultId === resultId)).map(l => l.subjectId)
   ), [links, reasonId, resultId]);
+
   const availableReasonIds = useMemo(() => new Set(
     links.filter(l => (!subjectId || l.subjectId === subjectId) && (!resultId || l.resultId === resultId)).map(l => l.reasonId)
   ), [links, subjectId, resultId]);
+
   const availableResultIds = useMemo(() => new Set(
     links.filter(l => (!subjectId || l.subjectId === subjectId) && (!reasonId || l.reasonId === reasonId)).map(l => l.resultId)
   ), [links, subjectId, reasonId]);
@@ -57,7 +60,7 @@ export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilder
     ? links.find(l => l.subjectId === subjectId && l.reasonId === reasonId && l.resultId === resultId)
     : undefined;
 
-  const canAdd = subject && reason && result && matchedLink;
+  const canAdd = !!(subject && reason && result && matchedLink);
 
   const handleChange = (field: 'subject' | 'reason' | 'result', id: string) => {
     const next = {
@@ -65,11 +68,13 @@ export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilder
       reasonId: field === 'reason' ? id : reasonId,
       resultId: field === 'result' ? id : resultId,
     };
+
     const valid = links.filter(l =>
       (!next.subjectId || l.subjectId === next.subjectId) &&
       (!next.reasonId || l.reasonId === next.reasonId) &&
       (!next.resultId || l.resultId === next.resultId)
     );
+
     const validSubjects = new Set(valid.map(l => l.subjectId));
     const validReasons = new Set(valid.map(l => l.reasonId));
     const validResults = new Set(valid.map(l => l.resultId));
@@ -85,12 +90,19 @@ export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilder
 
   const handleAdd = () => {
     if (!subject || !reason || !result || !matchedLink) return;
-    const sentence = `${subject.text} ${reason.text} ${result.text}`;
-    onAddCard({ subject, reason, result, sentence });
+
+    onAddCard({
+      subject,
+      reason,
+      result,
+      sentence: `${subject.text} ${reason.text} ${result.text}`,
+      imageUrl: matchedLink.imageUrl,
+    });
+
     setResultId('');
   };
 
-  const selectClass = "w-full rounded-2xl border-2 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40";
+  const selectClass = 'w-full rounded-2xl border-2 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40';
 
   return (
     <div className="rounded-2xl border-2 border-primary/15 bg-card p-6 card-shadow">
@@ -129,7 +141,11 @@ export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilder
               <option value="">선택하세요</option>
               {options.map(w => {
                 const count = countForWord(w.id, field);
-                return <option key={w.id} value={w.id}>{w.text} ({count})</option>;
+                return (
+                  <option key={w.id} value={w.id}>
+                    {field === 'result' ? w.text : `${w.text} (${count})`}
+                  </option>
+                );
               })}
             </select>
           </div>

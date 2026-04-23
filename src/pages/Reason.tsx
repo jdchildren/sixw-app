@@ -2,14 +2,14 @@ import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Home } from 'lucide-react';
 import { reasonWords, reasonLinks } from '@/lib/sampleDataReason';
-import ReasonBuilder, { ReasonTextCard } from '@/components/ReasonBuilder';
+import ReasonBuilder, { ReasonCard } from '@/components/ReasonBuilder';
 import ReasonCardCollection from '@/components/ReasonCardCollection';
 
 export default function Reason() {
   const navigate = useNavigate();
-  const [cards, setCards] = useState<ReasonTextCard[]>([]);
+  const [cards, setCards] = useState<ReasonCard[]>([]);
 
-  const addCard = useCallback((card: Omit<ReasonTextCard, 'id'>) => {
+  const addCard = useCallback((card: Omit<ReasonCard, 'id'>) => {
     setCards(prev => [...prev, { ...card, id: crypto.randomUUID() }]);
   }, []);
 
@@ -44,9 +44,6 @@ export default function Reason() {
           </section>
         )}
       </main>
-      <footer className="max-w-5xl mx-auto px-4 py-4 text-center text-xs text-muted-foreground/60">
-        * 텍스트 카드 (이미지 없음)
-      </footer>
     </div>
   );
 }
