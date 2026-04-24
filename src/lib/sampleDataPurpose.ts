@@ -13,6 +13,14 @@ import purposeFoxDrinkWaterGetCup from '@/assets/purpose-fox-drink-water-get-cup
 import purposeFoxDrinkWaterGoWaterCooler from '@/assets/purpose-fox-drink-water-go-water-cooler.png';
 import purposeFoxDrawGetPencils from '@/assets/purpose-fox-draw-get-pencils.png';
 import purposeFoxDrawGetPaint from '@/assets/purpose-fox-draw-get-paint.png';
+import purposeFoxWriteLetterSitDesk from '@/assets/purpose-fox-write-letter-sit-desk.png';
+import purposeFoxDoHomeworkSitDesk from '@/assets/purpose-fox-do-homework-sit-desk.png';
+import purposeSheepSleepLayBlanket from '@/assets/purpose-sheep-sleep-lay-blanket.png';
+import purposeSheepSleepUsePillow from '@/assets/purpose-sheep-sleep-use-pillow.png';
+import purposeSheepCleanGetBroom from '@/assets/purpose-sheep-clean-get-broom.png';
+import purposeSheepVentilateOpenWindow from '@/assets/purpose-sheep-ventilate-open-window.png';
+import purposeSheepEatAppleWashApple from '@/assets/purpose-sheep-eat-apple-wash-apple.png';
+import purposeSheepEatApplePeelApple from '@/assets/purpose-sheep-eat-apple-peel-apple.png';
 
 export interface PurposeWord {
   id: string;
@@ -92,14 +100,14 @@ export const purposeLinks: PurposeLink[] = [
   { subjectId: 'subj-fox', purposeId: 'purpose-drink-water',  actionId: 'action-go-water-cooler', imageUrl: purposeFoxDrinkWaterGoWaterCooler },
   { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-pencils',     imageUrl: purposeFoxDrawGetPencils },
   { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-paint',       imageUrl: purposeFoxDrawGetPaint },
-  { subjectId: 'subj-fox', purposeId: 'purpose-write-letter', actionId: 'action-sit-desk' },
-  { subjectId: 'subj-fox', purposeId: 'purpose-do-homework',  actionId: 'action-sit-desk' },
+  { subjectId: 'subj-fox', purposeId: 'purpose-write-letter', actionId: 'action-sit-desk',     imageUrl: purposeFoxWriteLetterSitDesk },
+  { subjectId: 'subj-fox', purposeId: 'purpose-do-homework',  actionId: 'action-sit-desk',     imageUrl: purposeFoxDoHomeworkSitDesk },
 
   // 양이
-  { subjectId: 'subj-sheep', purposeId: 'purpose-sleep',       actionId: 'action-lay-blanket' },
-  { subjectId: 'subj-sheep', purposeId: 'purpose-sleep',       actionId: 'action-use-pillow' },
-  { subjectId: 'subj-sheep', purposeId: 'purpose-clean',       actionId: 'action-get-broom' },
-  { subjectId: 'subj-sheep', purposeId: 'purpose-ventilate',   actionId: 'action-open-window' },
-  { subjectId: 'subj-sheep', purposeId: 'purpose-eat-apple',   actionId: 'action-wash-apple' },
-  { subjectId: 'subj-sheep', purposeId: 'purpose-eat-apple',   actionId: 'action-peel-apple' },
+  { subjectId: 'subj-sheep', purposeId: 'purpose-sleep',       actionId: 'action-lay-blanket',  imageUrl: purposeSheepSleepLayBlanket },
+  { subjectId: 'subj-sheep', purposeId: 'purpose-sleep',       actionId: 'action-use-pillow',   imageUrl: purposeSheepSleepUsePillow },
+  { subjectId: 'subj-sheep', purposeId: 'purpose-clean',       actionId: 'action-get-broom',    imageUrl: purposeSheepCleanGetBroom },
+  { subjectId: 'subj-sheep', purposeId: 'purpose-ventilate',   actionId: 'action-open-window',  imageUrl: purposeSheepVentilateOpenWindow },
+  { subjectId: 'subj-sheep', purposeId: 'purpose-eat-apple',   actionId: 'action-wash-apple',   imageUrl: purposeSheepEatAppleWashApple },
+  { subjectId: 'subj-sheep', purposeId: 'purpose-eat-apple',   actionId: 'action-peel-apple',   imageUrl: purposeSheepEatApplePeelApple },
 ];
