@@ -173,15 +173,6 @@ export default function ParticleBuilder({ onAddCard }: Props) {
         </div>
       </div>
 
-      {/* 문장 미리보기 */}
-      <div className={`mb-5 rounded-2xl border-2 border-dashed px-6 py-4 text-center transition-all
-        ${sentence ? 'border-primary/40 bg-primary/5' : 'border-muted/30 bg-muted/10'}`}>
-        {sentence
-          ? <p className="text-2xl font-extrabold text-primary tracking-wide">{sentence}</p>
-          : <p className="text-muted-foreground text-base">위에서 선택하면 문장이 여기 나와요</p>
-        }
-      </div>
-
       <button
         onClick={handleAdd}
         disabled={!canAdd}
