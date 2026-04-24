@@ -84,7 +84,7 @@ export const particleActions: ParticleAction[] = [
   { id: 'eat-apple',   text: '사과를 먹어요' },
   { id: 'wear-hat',    text: '모자를 써요' },
   { id: 'read-book',   text: '책을 읽어요' },
-  { id: 'draw',        text: '그림을 그려요' },
+  { id: 'drum',        text: '북을 쳐요' },
 ];
 
 export const particleLinks: ParticleLink[] = [
@@ -142,9 +142,9 @@ export const particleLinks: ParticleLink[] = [
   { subjectId: 'fox',    particleId: 'eun-neun', actionId: 'read-book', imageUrl: particleFoxEunNeunReadBook },
   { subjectId: 'fox',    particleId: 'do',        actionId: 'read-book', imageUrl: particleFoxDoReadBook },
   { subjectId: 'fox',    particleId: 'man',       actionId: 'read-book', imageUrl: particleFoxManReadBook },
-  // 그림을 그려요 (이미지 추가 예정)
+  // 북을 쳐요 (이미지 추가 예정)
   ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
-    (['i-ga','eun-neun','do','man'] as const).map(p => ({ subjectId: s, particleId: p, actionId: 'draw' }))
+    (['i-ga','eun-neun','do','man'] as const).map(p => ({ subjectId: s, particleId: p, actionId: 'drum' }))
   ),
 ];
 
