@@ -1,3 +1,12 @@
+import particleRabbitIGaEatApple from '@/assets/particle-rabbit-i-ga-eat-apple.png';
+import particleRabbitEunNeunEatApple from '@/assets/particle-rabbit-eun-neun-eat-apple.png';
+import particleRabbitDoEatApple from '@/assets/particle-rabbit-do-eat-apple.png';
+import particleRabbitManEatApple from '@/assets/particle-rabbit-man-eat-apple.png';
+import particleBearIGaEatApple from '@/assets/particle-bear-i-ga-eat-apple.png';
+import particleBearEunNeunEatApple from '@/assets/particle-bear-eun-neun-eat-apple.png';
+import particleBearDoEatApple from '@/assets/particle-bear-do-eat-apple.png';
+import particleBearManEatApple from '@/assets/particle-bear-man-eat-apple.png';
+
 export interface ParticleSubject {
   id: string;
   text: string;       // '토끼', '곰', ...
@@ -38,16 +47,34 @@ export const particleActions: ParticleAction[] = [
   { id: 'draw',        text: '그림을 그려요' },
 ];
 
-// 모든 조합 (이미지는 나중에 추가)
-const subjects = ['rabbit', 'bear', 'sheep', 'fox'];
-const particles = ['i-ga', 'eun-neun', 'do', 'man'] as const;
-const actions = ['eat-apple', 'drink-water', 'read-book', 'draw'];
-
-export const particleLinks: ParticleLink[] = subjects.flatMap(subjectId =>
-  particles.flatMap(particleId =>
-    actions.map(actionId => ({ subjectId, particleId, actionId }))
-  )
-);
+export const particleLinks: ParticleLink[] = [
+  // 토끼 + 사과를 먹어요
+  { subjectId: 'rabbit', particleId: 'i-ga',     actionId: 'eat-apple', imageUrl: particleRabbitIGaEatApple },
+  { subjectId: 'rabbit', particleId: 'eun-neun', actionId: 'eat-apple', imageUrl: particleRabbitEunNeunEatApple },
+  { subjectId: 'rabbit', particleId: 'do',        actionId: 'eat-apple', imageUrl: particleRabbitDoEatApple },
+  { subjectId: 'rabbit', particleId: 'man',       actionId: 'eat-apple', imageUrl: particleRabbitManEatApple },
+  // 곰 + 사과를 먹어요
+  { subjectId: 'bear', particleId: 'i-ga',     actionId: 'eat-apple', imageUrl: particleBearIGaEatApple },
+  { subjectId: 'bear', particleId: 'eun-neun', actionId: 'eat-apple', imageUrl: particleBearEunNeunEatApple },
+  { subjectId: 'bear', particleId: 'do',        actionId: 'eat-apple', imageUrl: particleBearDoEatApple },
+  { subjectId: 'bear', particleId: 'man',       actionId: 'eat-apple', imageUrl: particleBearManEatApple },
+  // 양 + 사과를 먹어요 (이미지 추가 예정)
+  { subjectId: 'sheep', particleId: 'i-ga',     actionId: 'eat-apple' },
+  { subjectId: 'sheep', particleId: 'eun-neun', actionId: 'eat-apple' },
+  { subjectId: 'sheep', particleId: 'do',        actionId: 'eat-apple' },
+  { subjectId: 'sheep', particleId: 'man',       actionId: 'eat-apple' },
+  // 여우 + 사과를 먹어요 (이미지 추가 예정)
+  { subjectId: 'fox', particleId: 'i-ga',     actionId: 'eat-apple' },
+  { subjectId: 'fox', particleId: 'eun-neun', actionId: 'eat-apple' },
+  { subjectId: 'fox', particleId: 'do',        actionId: 'eat-apple' },
+  { subjectId: 'fox', particleId: 'man',       actionId: 'eat-apple' },
+  // 나머지 동사 (이미지 추가 예정)
+  ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
+    (['i-ga','eun-neun','do','man'] as const).flatMap(p =>
+      (['drink-water','read-book','draw'] as const).map(a => ({ subjectId: s, particleId: p, actionId: a }))
+    )
+  ),
+];
 
 // 주어+조사 텍스트 계산 헬퍼
 export function getSubjectWithParticle(subject: ParticleSubject, particleId: string): string {
