@@ -25,22 +25,23 @@ export const particleSubjects: ParticleSubject[] = [
 ];
 
 export const particleLabels: Record<string, { label: string; hint: string; color: string }> = {
-  'i-ga':    { label: '이/가', hint: '누가 하는지',     color: 'hsl(210 80% 55%)' },
-  'eun-neun':{ label: '은/는', hint: '대조할 때',       color: 'hsl(150 60% 45%)' },
-  'do':      { label: '도',    hint: '나도 해요',       color: 'hsl(38 90% 50%)'  },
-  'man':     { label: '만',    hint: '혼자만 해요',     color: 'hsl(340 75% 55%)' },
+  'i-ga':    { label: '이/가', hint: '토끼가 먹어요',           color: 'hsl(210 80% 55%)' },
+  'eun-neun':{ label: '은/는', hint: '토끼는 먹고, 곰은 자요',  color: 'hsl(150 60% 45%)' },
+  'do':      { label: '도',    hint: '곰도 먹어요',             color: 'hsl(38 90% 50%)'  },
+  'man':     { label: '만',    hint: '토끼만 먹어요',           color: 'hsl(340 75% 55%)' },
 };
 
 export const particleActions: ParticleAction[] = [
   { id: 'eat-apple',   text: '사과를 먹어요' },
   { id: 'drink-water', text: '물을 마셔요' },
   { id: 'read-book',   text: '책을 읽어요' },
+  { id: 'draw',        text: '그림을 그려요' },
 ];
 
 // 모든 조합 (이미지는 나중에 추가)
 const subjects = ['rabbit', 'bear', 'sheep', 'fox'];
 const particles = ['i-ga', 'eun-neun', 'do', 'man'] as const;
-const actions = ['eat-apple', 'drink-water', 'read-book'];
+const actions = ['eat-apple', 'drink-water', 'read-book', 'draw'];
 
 export const particleLinks: ParticleLink[] = subjects.flatMap(subjectId =>
   particles.flatMap(particleId =>

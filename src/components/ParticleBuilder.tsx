@@ -139,7 +139,7 @@ export default function ParticleBuilder({ onAddCard }: Props) {
                 }
               >
                 <span className="text-lg font-extrabold">{label}</span>
-                <span className="text-[11px] font-normal opacity-80">{hint}</span>
+                <span className="hidden sm:block text-[11px] font-normal opacity-80">{hint}</span>
               </button>
             );
           })}
@@ -149,7 +149,7 @@ export default function ParticleBuilder({ onAddCard }: Props) {
       {/* 동작 선택 */}
       <div className="mb-6">
         <p className="text-sm font-bold mb-2 px-3 py-1 rounded-full inline-flex bg-secondary text-secondary-foreground">무엇을/동사 ✨</p>
-        <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {particleActions.map(a => {
             const available = availableActionIds.has(a.id);
             const selected = actionId === a.id;
@@ -158,7 +158,7 @@ export default function ParticleBuilder({ onAddCard }: Props) {
                 key={a.id}
                 onClick={() => setActionId(selected ? '' : a.id)}
                 disabled={!available && !selected}
-                className={`py-3 px-4 rounded-2xl border-2 font-bold text-base text-left transition-all btn-puffy
+                className={`py-3 px-4 rounded-2xl border-2 font-bold text-base text-center transition-all btn-puffy
                   ${selected
                     ? 'border-secondary-foreground/50 bg-secondary text-secondary-foreground'
                     : available
