@@ -69,6 +69,15 @@ const cardTypes: Array<{
     premium: true,
   },
   {
+    path: '/purpose',
+    title: '누가 ~하려고 ~해요',
+    description: '주어 + 목적 + 행동으로 문장을 만들어요',
+    example: '🐰 토끼가 사과를 먹으려고 씻어요',
+    color: 'bg-primary',
+    emoji: '🎯',
+    premium: true,
+  },
+  {
     path: '/emotion',
     title: '감정을 나타내는 말',
     description: '감정 단어를 선택하고 카드를 만들어요',
