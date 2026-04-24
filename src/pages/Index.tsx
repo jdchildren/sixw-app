@@ -179,7 +179,6 @@ export default function Index() {
             ))}
           </div>
         </div>
-        </div>
       </main>
 
       <footer className="relative max-w-3xl mx-auto px-4 pb-8 pt-2 text-center space-y-1">
