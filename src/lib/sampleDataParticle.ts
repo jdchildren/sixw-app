@@ -6,6 +6,14 @@ import particleBearIGaEatApple from '@/assets/particle-bear-i-ga-eat-apple.png';
 import particleBearEunNeunEatApple from '@/assets/particle-bear-eun-neun-eat-apple.png';
 import particleBearDoEatApple from '@/assets/particle-bear-do-eat-apple.png';
 import particleBearManEatApple from '@/assets/particle-bear-man-eat-apple.png';
+import particleSheepIGaEatApple from '@/assets/particle-sheep-i-ga-eat-apple.png';
+import particleSheepEunNeunEatApple from '@/assets/particle-sheep-eun-neun-eat-apple.png';
+import particleSheepDoEatApple from '@/assets/particle-sheep-do-eat-apple.png';
+import particleSheepManEatApple from '@/assets/particle-sheep-man-eat-apple.png';
+import particleFoxIGaEatApple from '@/assets/particle-fox-i-ga-eat-apple.png';
+import particleFoxEunNeunEatApple from '@/assets/particle-fox-eun-neun-eat-apple.png';
+import particleFoxDoEatApple from '@/assets/particle-fox-do-eat-apple.png';
+import particleFoxManEatApple from '@/assets/particle-fox-man-eat-apple.png';
 
 export interface ParticleSubject {
   id: string;
@@ -58,16 +66,16 @@ export const particleLinks: ParticleLink[] = [
   { subjectId: 'bear', particleId: 'eun-neun', actionId: 'eat-apple', imageUrl: particleBearEunNeunEatApple },
   { subjectId: 'bear', particleId: 'do',        actionId: 'eat-apple', imageUrl: particleBearDoEatApple },
   { subjectId: 'bear', particleId: 'man',       actionId: 'eat-apple', imageUrl: particleBearManEatApple },
-  // 양 + 사과를 먹어요 (이미지 추가 예정)
-  { subjectId: 'sheep', particleId: 'i-ga',     actionId: 'eat-apple' },
-  { subjectId: 'sheep', particleId: 'eun-neun', actionId: 'eat-apple' },
-  { subjectId: 'sheep', particleId: 'do',        actionId: 'eat-apple' },
-  { subjectId: 'sheep', particleId: 'man',       actionId: 'eat-apple' },
-  // 여우 + 사과를 먹어요 (이미지 추가 예정)
-  { subjectId: 'fox', particleId: 'i-ga',     actionId: 'eat-apple' },
-  { subjectId: 'fox', particleId: 'eun-neun', actionId: 'eat-apple' },
-  { subjectId: 'fox', particleId: 'do',        actionId: 'eat-apple' },
-  { subjectId: 'fox', particleId: 'man',       actionId: 'eat-apple' },
+  // 양 + 사과를 먹어요
+  { subjectId: 'sheep', particleId: 'i-ga',     actionId: 'eat-apple', imageUrl: particleSheepIGaEatApple },
+  { subjectId: 'sheep', particleId: 'eun-neun', actionId: 'eat-apple', imageUrl: particleSheepEunNeunEatApple },
+  { subjectId: 'sheep', particleId: 'do',        actionId: 'eat-apple', imageUrl: particleSheepDoEatApple },
+  { subjectId: 'sheep', particleId: 'man',       actionId: 'eat-apple', imageUrl: particleSheepManEatApple },
+  // 여우 + 사과를 먹어요
+  { subjectId: 'fox', particleId: 'i-ga',     actionId: 'eat-apple', imageUrl: particleFoxIGaEatApple },
+  { subjectId: 'fox', particleId: 'eun-neun', actionId: 'eat-apple', imageUrl: particleFoxEunNeunEatApple },
+  { subjectId: 'fox', particleId: 'do',        actionId: 'eat-apple', imageUrl: particleFoxDoEatApple },
+  { subjectId: 'fox', particleId: 'man',       actionId: 'eat-apple', imageUrl: particleFoxManEatApple },
   // 나머지 동사 (이미지 추가 예정)
   ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
     (['i-ga','eun-neun','do','man'] as const).flatMap(p =>
