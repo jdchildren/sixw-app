@@ -118,29 +118,45 @@ export default function Index() {
         </div>
       </header>
 
-      <main className="relative max-w-3xl mx-auto px-4 py-8">
-        <div className="grid gap-5">
-          {cardTypes.map(type => (
-            <button
-              key={type.path}
-              onClick={() => navigate(type.path)}
-              className={
-                type.premium
-                  ? "relative w-full text-left rounded-2xl border-2 p-6 btn-puffy group overflow-hidden"
-                  : "w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
-              }
-              style={
-                type.premium
-                  ? {
-                      borderColor: 'hsl(38 85% 55% / 0.5)',
-                      background:
-                        'linear-gradient(135deg, hsl(45 100% 96%) 0%, hsl(38 100% 92%) 50%, hsl(30 100% 94%) 100%)',
-                      boxShadow: '0 4px 0 hsl(38 85% 55% / 0.35), 0 8px 20px hsl(38 85% 55% / 0.18)',
-                    }
-                  : undefined
-              }
-            >
-              {type.premium && (
+      <main className="relative max-w-5xl mx-auto px-4 py-8">
+        {/* 모바일: 1열 / PC·태블릿: 2열 (좌=무료, 우=프리미엄) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* 좌측: 무료 */}
+          <div className="flex flex-col gap-5">
+            {cardTypes.filter(t => !t.premium).map(type => (
+              <button
+                key={type.path}
+                onClick={() => navigate(type.path)}
+                className="w-full text-left rounded-2xl border-2 border-primary/20 bg-card p-6 btn-puffy group"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="text-4xl">{type.emoji}</div>
+                  <div className="flex-1">
+                    <h2 className="font-bold text-xl mb-1">{type.title}</h2>
+                    <p className="text-sm text-muted-foreground">{type.description}</p>
+                    <p className="text-sm text-muted-foreground/70 mt-1">{type.example}</p>
+                  </div>
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <ArrowRight className="w-5 h-5" />
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* 우측: 프리미엄 */}
+          <div className="flex flex-col gap-5">
+            {cardTypes.filter(t => t.premium).map(type => (
+              <button
+                key={type.path}
+                onClick={() => navigate(type.path)}
+                className="relative w-full text-left rounded-2xl border-2 p-6 btn-puffy group overflow-hidden"
+                style={{
+                  borderColor: 'hsl(38 85% 55% / 0.5)',
+                  background: 'linear-gradient(135deg, hsl(45 100% 96%) 0%, hsl(38 100% 92%) 50%, hsl(30 100% 94%) 100%)',
+                  boxShadow: '0 4px 0 hsl(38 85% 55% / 0.35), 0 8px 20px hsl(38 85% 55% / 0.18)',
+                }}
+              >
                 <span
                   className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide text-white shadow-md"
                   style={{ background: 'linear-gradient(135deg, hsl(38 90% 50%), hsl(28 95% 55%))' }}
@@ -148,30 +164,21 @@ export default function Index() {
                   <Sparkles className="w-3 h-3" />
                   PREMIUM
                 </span>
-              )}
-              <div className="flex items-center gap-4">
-                <div className="text-4xl">{type.emoji}</div>
-                <div className="flex-1">
-                  <h2 className="font-bold text-xl mb-1">{type.title}</h2>
-                  <p className="text-sm text-muted-foreground">{type.description}</p>
-                  <p className="text-sm text-muted-foreground/70 mt-1">{type.example}</p>
+                <div className="flex items-center gap-4">
+                  <div className="text-4xl">{type.emoji}</div>
+                  <div className="flex-1">
+                    <h2 className="font-bold text-xl mb-1">{type.title}</h2>
+                    <p className="text-sm text-muted-foreground">{type.description}</p>
+                    <p className="text-sm text-muted-foreground/70 mt-1">{type.example}</p>
+                  </div>
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style={{ background: 'hsl(38 90% 50% / 0.2)' }}>
+                    <ArrowRight className="w-5 h-5" style={{ color: 'hsl(28 90% 45%)' }} />
+                  </div>
                 </div>
-                <div
-                  className={
-                    type.premium
-                      ? "w-10 h-10 rounded-full flex items-center justify-center transition-colors"
-                      : "w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors"
-                  }
-                  style={type.premium ? { background: 'hsl(38 90% 50% / 0.2)' } : undefined}
-                >
-                  <ArrowRight
-                    className="w-5 h-5"
-                    style={type.premium ? { color: 'hsl(28 90% 45%)' } : undefined}
-                  />
-                </div>
-              </div>
-            </button>
-          ))}
+              </button>
+            ))}
+          </div>
+        </div>
         </div>
       </main>
 
