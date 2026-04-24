@@ -3,6 +3,11 @@ import purposeRabbitEatMealWashHands from '@/assets/purpose-rabbit-eat-meal-wash
 import purposeRabbitHugBabyWashHands from '@/assets/purpose-rabbit-hug-baby-wash-hands.png';
 import purposeRabbitDoHomeworkSitDesk from '@/assets/purpose-rabbit-do-homework-sit-desk.png';
 import purposeRabbitDoHomeworkEnterRoom from '@/assets/purpose-rabbit-do-homework-enter-room.png';
+import purposeRabbitPicnicPackLunch from '@/assets/purpose-rabbit-picnic-pack-lunch.png';
+import purposeBearBuildHouseCarryBricks from '@/assets/purpose-bear-build-house-carry-bricks.png';
+import purposeBearBuildHouseStackBricks from '@/assets/purpose-bear-build-house-stack-bricks.png';
+import purposeBearSleepLieBed from '@/assets/purpose-bear-sleep-lie-bed.png';
+import purposeBearSleepTurnOffLight from '@/assets/purpose-bear-sleep-turn-off-light.png';
 
 export interface PurposeWord {
   id: string;
@@ -38,12 +43,13 @@ export const purposeWords: PurposeWord[] = [
   { id: 'purpose-clean', category: 'purpose', text: '청소를 하려고' },
   { id: 'purpose-ventilate', category: 'purpose', text: '환기를 하려고' },
   { id: 'purpose-eat-apple', category: 'purpose', text: '사과를 먹으려고' },
+  { id: 'purpose-picnic', category: 'purpose', text: '소풍가려고' },
 
   // actions
   { id: 'action-wash-hands', category: 'action', text: '손을 씻어요' },
   { id: 'action-sit-desk', category: 'action', text: '책상에 앉아요' },
   { id: 'action-enter-room', category: 'action', text: '방에 들어가요' },
-  { id: 'action-go-home', category: 'action', text: '집에 가요' },
+  { id: 'action-pack-lunch', category: 'action', text: '도시락을 싸요' },
   { id: 'action-carry-bricks', category: 'action', text: '벽돌을 날라요' },
   { id: 'action-stack-bricks', category: 'action', text: '벽돌을 쌓아요' },
   { id: 'action-lie-bed', category: 'action', text: '침대에 누워요' },
@@ -68,13 +74,13 @@ export const purposeLinks: PurposeLink[] = [
   { subjectId: 'subj-rabbit', purposeId: 'purpose-hug-baby',     actionId: 'action-wash-hands',  imageUrl: purposeRabbitHugBabyWashHands },
   { subjectId: 'subj-rabbit', purposeId: 'purpose-do-homework',  actionId: 'action-sit-desk',    imageUrl: purposeRabbitDoHomeworkSitDesk },
   { subjectId: 'subj-rabbit', purposeId: 'purpose-do-homework',  actionId: 'action-enter-room',  imageUrl: purposeRabbitDoHomeworkEnterRoom },
-  { subjectId: 'subj-rabbit', purposeId: 'purpose-do-homework',  actionId: 'action-go-home' },
+  { subjectId: 'subj-rabbit', purposeId: 'purpose-picnic',       actionId: 'action-pack-lunch',  imageUrl: purposeRabbitPicnicPackLunch },
 
   // 곰이
-  { subjectId: 'subj-bear', purposeId: 'purpose-build-house',  actionId: 'action-carry-bricks' },
-  { subjectId: 'subj-bear', purposeId: 'purpose-build-house',  actionId: 'action-stack-bricks' },
-  { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-lie-bed' },
-  { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-turn-off-light' },
+  { subjectId: 'subj-bear', purposeId: 'purpose-build-house',  actionId: 'action-carry-bricks', imageUrl: purposeBearBuildHouseCarryBricks },
+  { subjectId: 'subj-bear', purposeId: 'purpose-build-house',  actionId: 'action-stack-bricks', imageUrl: purposeBearBuildHouseStackBricks },
+  { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-lie-bed',       imageUrl: purposeBearSleepLieBed },
+  { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-turn-off-light', imageUrl: purposeBearSleepTurnOffLight },
   { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-turn-off-tv' },
 
   // 여우가
