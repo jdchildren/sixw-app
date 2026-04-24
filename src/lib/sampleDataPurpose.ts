@@ -8,6 +8,11 @@ import purposeBearBuildHouseCarryBricks from '@/assets/purpose-bear-build-house-
 import purposeBearBuildHouseStackBricks from '@/assets/purpose-bear-build-house-stack-bricks.png';
 import purposeBearSleepLieBed from '@/assets/purpose-bear-sleep-lie-bed.png';
 import purposeBearSleepTurnOffLight from '@/assets/purpose-bear-sleep-turn-off-light.png';
+import purposeBearSleepTurnOffTv from '@/assets/purpose-bear-sleep-turn-off-tv.png';
+import purposeFoxDrinkWaterGetCup from '@/assets/purpose-fox-drink-water-get-cup.png';
+import purposeFoxDrinkWaterGoWaterCooler from '@/assets/purpose-fox-drink-water-go-water-cooler.png';
+import purposeFoxDrawGetPencils from '@/assets/purpose-fox-draw-get-pencils.png';
+import purposeFoxDrawGetPaint from '@/assets/purpose-fox-draw-get-paint.png';
 
 export interface PurposeWord {
   id: string;
@@ -81,13 +86,13 @@ export const purposeLinks: PurposeLink[] = [
   { subjectId: 'subj-bear', purposeId: 'purpose-build-house',  actionId: 'action-stack-bricks', imageUrl: purposeBearBuildHouseStackBricks },
   { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-lie-bed',       imageUrl: purposeBearSleepLieBed },
   { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-turn-off-light', imageUrl: purposeBearSleepTurnOffLight },
-  { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-turn-off-tv' },
+  { subjectId: 'subj-bear', purposeId: 'purpose-sleep',        actionId: 'action-turn-off-tv',    imageUrl: purposeBearSleepTurnOffTv },
 
   // 여우가
-  { subjectId: 'subj-fox', purposeId: 'purpose-drink-water',  actionId: 'action-get-cup' },
-  { subjectId: 'subj-fox', purposeId: 'purpose-drink-water',  actionId: 'action-go-water-cooler' },
-  { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-pencils' },
-  { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-paint' },
+  { subjectId: 'subj-fox', purposeId: 'purpose-drink-water',  actionId: 'action-get-cup',         imageUrl: purposeFoxDrinkWaterGetCup },
+  { subjectId: 'subj-fox', purposeId: 'purpose-drink-water',  actionId: 'action-go-water-cooler', imageUrl: purposeFoxDrinkWaterGoWaterCooler },
+  { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-pencils',     imageUrl: purposeFoxDrawGetPencils },
+  { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-paint',       imageUrl: purposeFoxDrawGetPaint },
   { subjectId: 'subj-fox', purposeId: 'purpose-color',        actionId: 'action-get-paint' },
   { subjectId: 'subj-fox', purposeId: 'purpose-write-letter', actionId: 'action-sit-desk' },
   { subjectId: 'subj-fox', purposeId: 'purpose-do-homework',  actionId: 'action-sit-desk' },
