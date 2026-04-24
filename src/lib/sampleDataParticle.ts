@@ -30,6 +30,22 @@ import particleFoxIGaWearHat from '@/assets/particle-fox-i-ga-wear-hat.png';
 import particleFoxEunNeunWearHat from '@/assets/particle-fox-eun-neun-wear-hat.png';
 import particleFoxDoWearHat from '@/assets/particle-fox-do-wear-hat.png';
 import particleFoxManWearHat from '@/assets/particle-fox-man-wear-hat.png';
+import particleRabbitIGaReadBook from '@/assets/particle-rabbit-i-ga-read-book.png';
+import particleRabbitEunNeunReadBook from '@/assets/particle-rabbit-eun-neun-read-book.png';
+import particleRabbitDoReadBook from '@/assets/particle-rabbit-do-read-book.png';
+import particleRabbitManReadBook from '@/assets/particle-rabbit-man-read-book.png';
+import particleBearIGaReadBook from '@/assets/particle-bear-i-ga-read-book.png';
+import particleBearEunNeunReadBook from '@/assets/particle-bear-eun-neun-read-book.png';
+import particleBearDoReadBook from '@/assets/particle-bear-do-read-book.png';
+import particleBearManReadBook from '@/assets/particle-bear-man-read-book.png';
+import particleSheepIGaReadBook from '@/assets/particle-sheep-i-ga-read-book.png';
+import particleSheepEunNeunReadBook from '@/assets/particle-sheep-eun-neun-read-book.png';
+import particleSheepDoReadBook from '@/assets/particle-sheep-do-read-book.png';
+import particleSheepManReadBook from '@/assets/particle-sheep-man-read-book.png';
+import particleFoxIGaReadBook from '@/assets/particle-fox-i-ga-read-book.png';
+import particleFoxEunNeunReadBook from '@/assets/particle-fox-eun-neun-read-book.png';
+import particleFoxDoReadBook from '@/assets/particle-fox-do-read-book.png';
+import particleFoxManReadBook from '@/assets/particle-fox-man-read-book.png';
 
 export interface ParticleSubject {
   id: string;
@@ -109,11 +125,26 @@ export const particleLinks: ParticleLink[] = [
   { subjectId: 'fox',    particleId: 'eun-neun', actionId: 'wear-hat', imageUrl: particleFoxEunNeunWearHat },
   { subjectId: 'fox',    particleId: 'do',        actionId: 'wear-hat', imageUrl: particleFoxDoWearHat },
   { subjectId: 'fox',    particleId: 'man',       actionId: 'wear-hat', imageUrl: particleFoxManWearHat },
-  // 책을 읽어요, 그림을 그려요 (이미지 추가 예정)
+  // 책을 읽어요
+  { subjectId: 'rabbit', particleId: 'i-ga',     actionId: 'read-book', imageUrl: particleRabbitIGaReadBook },
+  { subjectId: 'rabbit', particleId: 'eun-neun', actionId: 'read-book', imageUrl: particleRabbitEunNeunReadBook },
+  { subjectId: 'rabbit', particleId: 'do',        actionId: 'read-book', imageUrl: particleRabbitDoReadBook },
+  { subjectId: 'rabbit', particleId: 'man',       actionId: 'read-book', imageUrl: particleRabbitManReadBook },
+  { subjectId: 'bear',   particleId: 'i-ga',     actionId: 'read-book', imageUrl: particleBearIGaReadBook },
+  { subjectId: 'bear',   particleId: 'eun-neun', actionId: 'read-book', imageUrl: particleBearEunNeunReadBook },
+  { subjectId: 'bear',   particleId: 'do',        actionId: 'read-book', imageUrl: particleBearDoReadBook },
+  { subjectId: 'bear',   particleId: 'man',       actionId: 'read-book', imageUrl: particleBearManReadBook },
+  { subjectId: 'sheep',  particleId: 'i-ga',     actionId: 'read-book', imageUrl: particleSheepIGaReadBook },
+  { subjectId: 'sheep',  particleId: 'eun-neun', actionId: 'read-book', imageUrl: particleSheepEunNeunReadBook },
+  { subjectId: 'sheep',  particleId: 'do',        actionId: 'read-book', imageUrl: particleSheepDoReadBook },
+  { subjectId: 'sheep',  particleId: 'man',       actionId: 'read-book', imageUrl: particleSheepManReadBook },
+  { subjectId: 'fox',    particleId: 'i-ga',     actionId: 'read-book', imageUrl: particleFoxIGaReadBook },
+  { subjectId: 'fox',    particleId: 'eun-neun', actionId: 'read-book', imageUrl: particleFoxEunNeunReadBook },
+  { subjectId: 'fox',    particleId: 'do',        actionId: 'read-book', imageUrl: particleFoxDoReadBook },
+  { subjectId: 'fox',    particleId: 'man',       actionId: 'read-book', imageUrl: particleFoxManReadBook },
+  // 그림을 그려요 (이미지 추가 예정)
   ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
-    (['i-ga','eun-neun','do','man'] as const).flatMap(p =>
-      (['read-book','draw'] as const).map(a => ({ subjectId: s, particleId: p, actionId: a }))
-    )
+    (['i-ga','eun-neun','do','man'] as const).map(p => ({ subjectId: s, particleId: p, actionId: 'draw' }))
   ),
 ];
 
