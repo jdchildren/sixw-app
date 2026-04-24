@@ -42,7 +42,7 @@ export const particleLabels: Record<string, { label: string; hint: string; color
 
 export const particleActions: ParticleAction[] = [
   { id: 'eat-apple',   text: '사과를 먹어요' },
-  { id: 'drink-water', text: '물을 마셔요' },
+  { id: 'wear-hat',    text: '모자를 써요' },
   { id: 'read-book',   text: '책을 읽어요' },
   { id: 'draw',        text: '그림을 그려요' },
 ];
@@ -71,7 +71,7 @@ export const particleLinks: ParticleLink[] = [
   // 나머지 동사 (이미지 추가 예정)
   ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
     (['i-ga','eun-neun','do','man'] as const).flatMap(p =>
-      (['drink-water','read-book','draw'] as const).map(a => ({ subjectId: s, particleId: p, actionId: a }))
+      (['wear-hat','read-book','draw'] as const).map(a => ({ subjectId: s, particleId: p, actionId: a }))
     )
   ),
 ];
