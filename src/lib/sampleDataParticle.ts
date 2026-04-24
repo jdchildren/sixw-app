@@ -14,6 +14,22 @@ import particleFoxIGaEatApple from '@/assets/particle-fox-i-ga-eat-apple.png';
 import particleFoxEunNeunEatApple from '@/assets/particle-fox-eun-neun-eat-apple.png';
 import particleFoxDoEatApple from '@/assets/particle-fox-do-eat-apple.png';
 import particleFoxManEatApple from '@/assets/particle-fox-man-eat-apple.png';
+import particleRabbitIGaWearHat from '@/assets/particle-rabbit-i-ga-wear-hat.png';
+import particleRabbitEunNeunWearHat from '@/assets/particle-rabbit-eun-neun-wear-hat.png';
+import particleRabbitDoWearHat from '@/assets/particle-rabbit-do-wear-hat.png';
+import particleRabbitManWearHat from '@/assets/particle-rabbit-man-wear-hat.png';
+import particleBearIGaWearHat from '@/assets/particle-bear-i-ga-wear-hat.png';
+import particleBearEunNeunWearHat from '@/assets/particle-bear-eun-neun-wear-hat.png';
+import particleBearDoWearHat from '@/assets/particle-bear-do-wear-hat.png';
+import particleBearManWearHat from '@/assets/particle-bear-man-wear-hat.png';
+import particleSheepIGaWearHat from '@/assets/particle-sheep-i-ga-wear-hat.png';
+import particleSheepEunNeunWearHat from '@/assets/particle-sheep-eun-neun-wear-hat.png';
+import particleSheepDoWearHat from '@/assets/particle-sheep-do-wear-hat.png';
+import particleSheepManWearHat from '@/assets/particle-sheep-man-wear-hat.png';
+import particleFoxIGaWearHat from '@/assets/particle-fox-i-ga-wear-hat.png';
+import particleFoxEunNeunWearHat from '@/assets/particle-fox-eun-neun-wear-hat.png';
+import particleFoxDoWearHat from '@/assets/particle-fox-do-wear-hat.png';
+import particleFoxManWearHat from '@/assets/particle-fox-man-wear-hat.png';
 
 export interface ParticleSubject {
   id: string;
@@ -76,10 +92,27 @@ export const particleLinks: ParticleLink[] = [
   { subjectId: 'fox', particleId: 'eun-neun', actionId: 'eat-apple', imageUrl: particleFoxEunNeunEatApple },
   { subjectId: 'fox', particleId: 'do',        actionId: 'eat-apple', imageUrl: particleFoxDoEatApple },
   { subjectId: 'fox', particleId: 'man',       actionId: 'eat-apple', imageUrl: particleFoxManEatApple },
-  // 나머지 동사 (이미지 추가 예정)
+  // 모자를 써요
+  { subjectId: 'rabbit', particleId: 'i-ga',     actionId: 'wear-hat', imageUrl: particleRabbitIGaWearHat },
+  { subjectId: 'rabbit', particleId: 'eun-neun', actionId: 'wear-hat', imageUrl: particleRabbitEunNeunWearHat },
+  { subjectId: 'rabbit', particleId: 'do',        actionId: 'wear-hat', imageUrl: particleRabbitDoWearHat },
+  { subjectId: 'rabbit', particleId: 'man',       actionId: 'wear-hat', imageUrl: particleRabbitManWearHat },
+  { subjectId: 'bear',   particleId: 'i-ga',     actionId: 'wear-hat', imageUrl: particleBearIGaWearHat },
+  { subjectId: 'bear',   particleId: 'eun-neun', actionId: 'wear-hat', imageUrl: particleBearEunNeunWearHat },
+  { subjectId: 'bear',   particleId: 'do',        actionId: 'wear-hat', imageUrl: particleBearDoWearHat },
+  { subjectId: 'bear',   particleId: 'man',       actionId: 'wear-hat', imageUrl: particleBearManWearHat },
+  { subjectId: 'sheep',  particleId: 'i-ga',     actionId: 'wear-hat', imageUrl: particleSheepIGaWearHat },
+  { subjectId: 'sheep',  particleId: 'eun-neun', actionId: 'wear-hat', imageUrl: particleSheepEunNeunWearHat },
+  { subjectId: 'sheep',  particleId: 'do',        actionId: 'wear-hat', imageUrl: particleSheepDoWearHat },
+  { subjectId: 'sheep',  particleId: 'man',       actionId: 'wear-hat', imageUrl: particleSheepManWearHat },
+  { subjectId: 'fox',    particleId: 'i-ga',     actionId: 'wear-hat', imageUrl: particleFoxIGaWearHat },
+  { subjectId: 'fox',    particleId: 'eun-neun', actionId: 'wear-hat', imageUrl: particleFoxEunNeunWearHat },
+  { subjectId: 'fox',    particleId: 'do',        actionId: 'wear-hat', imageUrl: particleFoxDoWearHat },
+  { subjectId: 'fox',    particleId: 'man',       actionId: 'wear-hat', imageUrl: particleFoxManWearHat },
+  // 책을 읽어요, 그림을 그려요 (이미지 추가 예정)
   ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
     (['i-ga','eun-neun','do','man'] as const).flatMap(p =>
-      (['wear-hat','read-book','draw'] as const).map(a => ({ subjectId: s, particleId: p, actionId: a }))
+      (['read-book','draw'] as const).map(a => ({ subjectId: s, particleId: p, actionId: a }))
     )
   ),
 ];
