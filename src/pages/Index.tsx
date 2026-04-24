@@ -78,6 +78,15 @@ const cardTypes: Array<{
     premium: true,
   },
   {
+    path: '/particle',
+    title: '은/는/이/가/도/만',
+    description: '조사를 선택하고 문장을 만들어요',
+    example: '🐰 토끼는 사과를 먹어요',
+    color: 'bg-primary',
+    emoji: '🏷️',
+    premium: true,
+  },
+  {
     path: '/emotion',
     title: '감정을 나타내는 말',
     description: '감정 단어를 선택하고 카드를 만들어요',

@@ -14,6 +14,7 @@ import Emotion from "./pages/Emotion.tsx";
 import Personality from "./pages/Personality.tsx";
 import Place from "./pages/Place.tsx";
 import Purpose from "./pages/Purpose.tsx";
+import Particle from "./pages/Particle.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/emotion" element={<Emotion />} />
           <Route path="/personality" element={<Personality />} />
           <Route path="/purpose" element={<Purpose />} />
+          <Route path="/particle" element={<Particle />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
