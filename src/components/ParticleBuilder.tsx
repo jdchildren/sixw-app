@@ -139,7 +139,7 @@ export default function ParticleBuilder({ onAddCard }: Props) {
                 }
               >
                 <span className="text-lg font-extrabold">{label}</span>
-                <span className="hidden sm:block text-[11px] font-normal opacity-80">{hint}</span>
+                <span className="hidden sm:block text-xs font-medium opacity-90">{hint}</span>
               </button>
             );
           })}
