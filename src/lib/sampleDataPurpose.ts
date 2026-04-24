@@ -43,7 +43,6 @@ export const purposeWords: PurposeWord[] = [
   { id: 'purpose-sleep', category: 'purpose', text: '잠을 자려고' },
   { id: 'purpose-drink-water', category: 'purpose', text: '물을 마시려고' },
   { id: 'purpose-draw', category: 'purpose', text: '그림을 그리려고' },
-  { id: 'purpose-color', category: 'purpose', text: '색칠하려고' },
   { id: 'purpose-write-letter', category: 'purpose', text: '편지를 쓰려고' },
   { id: 'purpose-clean', category: 'purpose', text: '청소를 하려고' },
   { id: 'purpose-ventilate', category: 'purpose', text: '환기를 하려고' },
@@ -93,7 +92,6 @@ export const purposeLinks: PurposeLink[] = [
   { subjectId: 'subj-fox', purposeId: 'purpose-drink-water',  actionId: 'action-go-water-cooler', imageUrl: purposeFoxDrinkWaterGoWaterCooler },
   { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-pencils',     imageUrl: purposeFoxDrawGetPencils },
   { subjectId: 'subj-fox', purposeId: 'purpose-draw',         actionId: 'action-get-paint',       imageUrl: purposeFoxDrawGetPaint },
-  { subjectId: 'subj-fox', purposeId: 'purpose-color',        actionId: 'action-get-paint' },
   { subjectId: 'subj-fox', purposeId: 'purpose-write-letter', actionId: 'action-sit-desk' },
   { subjectId: 'subj-fox', purposeId: 'purpose-do-homework',  actionId: 'action-sit-desk' },
 
