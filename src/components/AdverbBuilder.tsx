@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { RotateCcw, Plus, Sparkles } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { RotateCcw, Plus, Sparkles, ChevronDown } from 'lucide-react';
 import { adverbGroups } from '@/lib/sampleDataAdverb';
 
 export interface AdverbCard {
@@ -12,22 +12,60 @@ interface Props {
   onAddCard: (card: Omit<AdverbCard, 'id'>) => void;
 }
 
-// 카테고리별로 묶기
 const groupedByCategory = adverbGroups.reduce<Record<string, typeof adverbGroups>>((acc, g) => {
   if (!acc[g.category]) acc[g.category] = [];
   acc[g.category].push(g);
   return acc;
 }, {});
 
-// 선택값 형식: "group:groupId" | "item:groupId:itemIdx" | "groupcard:groupId"
 function parseValue(val: string) {
   const parts = val.split(':');
   return { type: parts[0] as 'group' | 'item' | 'groupcard', groupId: parts[1], itemIdx: Number(parts[2] ?? 0) };
 }
 
+interface DropdownOption {
+  value: string;
+  label: string;
+  isHeader?: boolean;
+}
+
 export default function AdverbBuilder({ onAddCard }: Props) {
   const [selected, setSelected] = useState('');
   const [pairMode, setPairMode] = useState(false);
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // 바깥 클릭 시 닫기
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
+
+  const options: DropdownOption[] = [];
+  Object.entries(groupedByCategory).forEach(([category, groups]) => {
+    options.push({ value: `__sep__${category}`, label: `── ${category} ──`, isHeader: true });
+    if (pairMode) {
+      groups.forEach(g => {
+        options.push({ value: `group:${g.id}`, label: g.items.map(i => i.adverb).join(' / ') });
+      });
+    } else {
+      groups.forEach(g => {
+        g.items.forEach((item, idx) => {
+          options.push({ value: `item:${g.id}:${idx}`, label: `${item.adverb} ${item.verb}` });
+        });
+        if (g.groupCard) {
+          options.push({ value: `groupcard:${g.id}`, label: g.groupCard.label });
+        }
+      });
+    }
+  });
+
+  const selectedLabel = options.find(o => o.value === selected)?.label ?? '선택하세요';
 
   const selectedGroup = (() => {
     if (!selected) return null;
@@ -89,7 +127,7 @@ export default function AdverbBuilder({ onAddCard }: Props) {
           </label>
           <button
             type="button"
-            onClick={() => { setPairMode(v => !v); setSelected(''); }}
+            onClick={() => { setPairMode(v => !v); setSelected(''); setOpen(false); }}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors btn-puffy
               ${pairMode
                 ? 'bg-primary text-primary-foreground'
@@ -99,35 +137,54 @@ export default function AdverbBuilder({ onAddCard }: Props) {
             🔁 그룹 선택
           </button>
         </div>
-        <select
-          value={selected}
-          onChange={e => setSelected(e.target.value)}
-          className="w-full rounded-2xl border-2 border-primary/30 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40"
-        >
-          <option value="">선택하세요</option>
-          {Object.entries(groupedByCategory).map(([category, groups]) => [
-            <option key={`sep-${category}`} disabled>── {category} ──</option>,
-            ...(pairMode
-              ? groups.map(g => (
-                  <option key={`group:${g.id}`} value={`group:${g.id}`}>
-                    {g.items.map(i => i.adverb).join(' / ')}
-                  </option>
-                ))
-              : groups.flatMap(g => [
-                  ...g.items.map((item, idx) => (
-                    <option key={`item:${g.id}:${idx}`} value={`item:${g.id}:${idx}`}>
-                      {item.adverb} {item.verb}
-                    </option>
-                  )),
-                  ...(g.groupCard ? [
-                    <option key={`groupcard:${g.id}`} value={`groupcard:${g.id}`}>
-                      {g.groupCard.label}
-                    </option>
-                  ] : []),
-                ])
-            ),
-          ])}
-        </select>
+
+        {/* 커스텀 드롭다운 */}
+        <div ref={dropdownRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setOpen(v => !v)}
+            className="w-full rounded-2xl border-2 border-primary/30 bg-card px-4 py-3 text-base font-medium text-left flex items-center justify-between hover:border-primary/50 transition-colors"
+          >
+            <span className={selected ? 'text-foreground' : 'text-muted-foreground'}>
+              {selectedLabel}
+            </span>
+            <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`} />
+          </button>
+
+          {open && (
+            <div className="absolute z-50 w-full mt-1 rounded-2xl border-2 border-primary/20 bg-card shadow-lg overflow-hidden">
+              <div
+                className="overflow-y-scroll max-h-60 py-1"
+                style={{
+                  scrollbarWidth: 'thin',
+                  scrollbarColor: 'hsl(var(--primary) / 0.4) transparent',
+                }}
+              >
+                {options.map(opt =>
+                  opt.isHeader ? (
+                    <div
+                      key={opt.value}
+                      className="px-4 py-1.5 text-xs font-bold text-muted-foreground/70 select-none"
+                    >
+                      {opt.label}
+                    </div>
+                  ) : (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => { setSelected(opt.value); setOpen(false); }}
+                      className={`w-full text-left px-5 py-2.5 text-sm font-medium hover:bg-primary/8 transition-colors
+                        ${selected === opt.value ? 'bg-primary/10 text-primary font-bold' : 'text-foreground'}
+                      `}
+                    >
+                      {opt.label}
+                    </button>
+                  )
+                )}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
 
       <button
