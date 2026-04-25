@@ -39,6 +39,8 @@ import adverbLengthLong     from '@/assets/adverb-length-long.png';
 import adverbLengthShort    from '@/assets/adverb-length-short.png';
 import adverbTimeEarly      from '@/assets/adverb-time-early.png';
 import adverbTimeLate       from '@/assets/adverb-time-late.png';
+import adverbTempWarm       from '@/assets/adverb-temp-warm.png';
+import adverbTempCold       from '@/assets/adverb-temp-cold.png';
 
 export interface AdverbItem {
   adverb: string;
@@ -127,8 +129,8 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '늦게',    verb: '일어나요', imageUrl: adverbTimeLate },
   ]},
   { id: 'temp',     category: '온도', items: [
-    { adverb: '따뜻하게', verb: '대해요' },
-    { adverb: '차갑게',  verb: '대해요' },
+    { adverb: '따뜻하게', verb: '데워요', imageUrl: adverbTempWarm },
+    { adverb: '차갑게',  verb: '식혀요', imageUrl: adverbTempCold },
   ]},
   { id: 'order',    category: '순서', items: [
     { adverb: '먼저',    verb: '해요' },
