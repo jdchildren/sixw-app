@@ -70,8 +70,8 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '돌아서',  verb: '가요' },
   ]},
   { id: 'method',   category: '방법', items: [
-    { adverb: '바르게',  verb: '걸어요' },
-    { adverb: '거꾸로',  verb: '걸어요' },
+    { adverb: '제대로',  verb: '입어요' },
+    { adverb: '거꾸로',  verb: '입어요' },
   ]},
   { id: 'freq',     category: '빈도', items: [
     { adverb: '항상',    verb: '운동해요' },
