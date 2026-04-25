@@ -27,15 +27,22 @@ function parseValue(val: string) {
 
 export default function AdverbBuilder({ onAddCard }: Props) {
   const [selected, setSelected] = useState('');
+  const [pairMode, setPairMode] = useState(false);
 
   const handleAdd = () => {
     if (!selected) return;
     const { pairId, side } = parseValue(selected);
     const pair = adverbPairs.find(p => p.id === pairId);
     if (!pair) return;
-    const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
-    const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
-    onAddCard({ sentence: `${adverb} ${pair.verb}`, imageUrl });
+
+    if (pairMode) {
+      onAddCard({ sentence: `${pair.leftAdverb} ${pair.verb}`, imageUrl: pair.leftImageUrl });
+      onAddCard({ sentence: `${pair.rightAdverb} ${pair.verb}`, imageUrl: pair.rightImageUrl });
+    } else {
+      const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
+      const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
+      onAddCard({ sentence: `${adverb} ${pair.verb}`, imageUrl });
+    }
     setSelected('');
   };
 
@@ -59,9 +66,22 @@ export default function AdverbBuilder({ onAddCard }: Props) {
       </div>
 
       <div className="mb-5">
-        <label className="text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex bg-primary/10 text-primary">
-          부사 💨
-        </label>
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-sm font-bold px-3 py-1 rounded-full inline-flex bg-primary/10 text-primary">
+            부사 💨
+          </label>
+          <button
+            type="button"
+            onClick={() => setPairMode(v => !v)}
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors btn-puffy
+              ${pairMode
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary'
+              }`}
+          >
+            🔁 쌍으로 추가
+          </button>
+        </div>
         <select
           value={selected}
           onChange={e => setSelected(e.target.value)}
@@ -91,7 +111,7 @@ export default function AdverbBuilder({ onAddCard }: Props) {
         className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy"
       >
         <Plus className="w-6 h-6" />
-        카드 추가하기!
+        {pairMode ? '쌍으로 추가하기! (2장)' : '카드 추가하기!'}
       </button>
     </div>
   );
