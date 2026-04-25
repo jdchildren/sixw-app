@@ -1,19 +1,44 @@
-import adverbSpeedFast    from '@/assets/adverb-speed-fast.png';
-import adverbSpeedSlow    from '@/assets/adverb-speed-slow.png';
-import adverbSpeedCompare from '@/assets/adverb-speed-compare.png';
-import adverbAmountMany   from '@/assets/adverb-amount-many.png';
-import adverbAmountMod    from '@/assets/adverb-amount-moderate.png';
-import adverbAmountLittle from '@/assets/adverb-amount-little.png';
-import adverbAmountCompare from '@/assets/adverb-amount-compare.png';
-import adverbSizeBig      from '@/assets/adverb-size-big.png';
-import adverbSizeSmall    from '@/assets/adverb-size-small.png';
-import adverbSizeCompare   from '@/assets/adverb-size-compare.png';
-import adverbForceGentle  from '@/assets/adverb-force-gentle.png';
-import adverbForceStrong  from '@/assets/adverb-force-strong.png';
-import adverbForceCompare from '@/assets/adverb-force-compare.png';
-import adverbGripTight    from '@/assets/adverb-grip-tight.png';
-import adverbGripLight    from '@/assets/adverb-grip-light.png';
-import adverbGripCompare  from '@/assets/adverb-grip-compare.png';
+import adverbSpeedFast      from '@/assets/adverb-speed-fast.png';
+import adverbSpeedSlow      from '@/assets/adverb-speed-slow.png';
+import adverbSpeedCompare   from '@/assets/adverb-speed-compare.png';
+import adverbAmountMany     from '@/assets/adverb-amount-many.png';
+import adverbAmountMod      from '@/assets/adverb-amount-moderate.png';
+import adverbAmountLittle   from '@/assets/adverb-amount-little.png';
+import adverbAmountCompare  from '@/assets/adverb-amount-compare.png';
+import adverbSizeBig        from '@/assets/adverb-size-big.png';
+import adverbSizeSmall      from '@/assets/adverb-size-small.png';
+import adverbSizeCompare    from '@/assets/adverb-size-compare.png';
+import adverbForceGentle    from '@/assets/adverb-force-gentle.png';
+import adverbForceStrong    from '@/assets/adverb-force-strong.png';
+import adverbForceCompare   from '@/assets/adverb-force-compare.png';
+import adverbGripTight      from '@/assets/adverb-grip-tight.png';
+import adverbGripLight      from '@/assets/adverb-grip-light.png';
+import adverbGripCompare    from '@/assets/adverb-grip-compare.png';
+import adverbTogetherWith   from '@/assets/adverb-together-with.png';
+import adverbTogetherAlone  from '@/assets/adverb-together-alone.png';
+import adverbTogetherCompare from '@/assets/adverb-together-compare.png';
+import adverbRouteDirect    from '@/assets/adverb-route-direct.png';
+import adverbRouteAround    from '@/assets/adverb-route-around.png';
+import adverbRouteCompare   from '@/assets/adverb-route-compare.png';
+import adverbMethodCorrect  from '@/assets/adverb-method-correct.png';
+import adverbMethodReverse  from '@/assets/adverb-method-reverse.png';
+import adverbMethodCompare  from '@/assets/adverb-method-compare.png';
+import adverbFreqAlways     from '@/assets/adverb-freq-always.png';
+import adverbFreqOften      from '@/assets/adverb-freq-often.png';
+import adverbFreqSometimes  from '@/assets/adverb-freq-sometimes.png';
+import adverbDistFar        from '@/assets/adverb-dist-far.png';
+import adverbDistNear       from '@/assets/adverb-dist-near.png';
+import adverbDistCompare    from '@/assets/adverb-dist-compare.png';
+import adverbHeightHigh     from '@/assets/adverb-height-high.png';
+import adverbHeightLow      from '@/assets/adverb-height-low.png';
+import adverbHeightCompare  from '@/assets/adverb-height-compare.png';
+import adverbFullFull       from '@/assets/adverb-full-full.png';
+import adverbCleanClean     from '@/assets/adverb-clean-clean.png';
+import adverbCleanDirty     from '@/assets/adverb-clean-dirty.png';
+import adverbLengthLong     from '@/assets/adverb-length-long.png';
+import adverbLengthShort    from '@/assets/adverb-length-short.png';
+import adverbTimeEarly      from '@/assets/adverb-time-early.png';
+import adverbTimeLate       from '@/assets/adverb-time-late.png';
 
 export interface AdverbItem {
   adverb: string;
@@ -62,44 +87,44 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '살짝',    verb: '잡아요', imageUrl: adverbGripLight },
   ], groupCard: { label: '꽉 / 살짝 잡아요', imageUrl: adverbGripCompare }},
   { id: 'together', category: '함께', items: [
-    { adverb: '함께',    verb: '놀아요' },
-    { adverb: '혼자',    verb: '놀아요' },
-  ]},
+    { adverb: '함께',    verb: '놀아요', imageUrl: adverbTogetherWith },
+    { adverb: '혼자',    verb: '놀아요', imageUrl: adverbTogetherAlone },
+  ], groupCard: { label: '함께 / 혼자 놀아요', imageUrl: adverbTogetherCompare }},
   { id: 'route',    category: '경로', items: [
-    { adverb: '바로',    verb: '가요' },
-    { adverb: '돌아서',  verb: '가요' },
-  ]},
+    { adverb: '바로',    verb: '가요', imageUrl: adverbRouteDirect },
+    { adverb: '돌아서',  verb: '가요', imageUrl: adverbRouteAround },
+  ], groupCard: { label: '바로 / 돌아서 가요', imageUrl: adverbRouteCompare }},
   { id: 'method',   category: '방법', items: [
-    { adverb: '제대로',  verb: '입어요' },
-    { adverb: '거꾸로',  verb: '입어요' },
-  ]},
+    { adverb: '제대로',  verb: '입어요', imageUrl: adverbMethodCorrect },
+    { adverb: '거꾸로',  verb: '입어요', imageUrl: adverbMethodReverse },
+  ], groupCard: { label: '제대로 / 거꾸로 입어요', imageUrl: adverbMethodCompare }},
   { id: 'freq',     category: '빈도', items: [
-    { adverb: '항상',    verb: '운동해요' },
-    { adverb: '자주',    verb: '운동해요' },
-    { adverb: '가끔',    verb: '운동해요' },
+    { adverb: '항상',    verb: '운동해요', imageUrl: adverbFreqAlways },
+    { adverb: '자주',    verb: '운동해요', imageUrl: adverbFreqOften },
+    { adverb: '가끔',    verb: '운동해요', imageUrl: adverbFreqSometimes },
   ]},
   { id: 'dist',     category: '거리', items: [
-    { adverb: '멀리',    verb: '서요' },
-    { adverb: '가까이',  verb: '서요' },
-  ]},
+    { adverb: '멀리',    verb: '서요', imageUrl: adverbDistFar },
+    { adverb: '가까이',  verb: '서요', imageUrl: adverbDistNear },
+  ], groupCard: { label: '멀리 / 가까이 서요', imageUrl: adverbDistCompare }},
   { id: 'height',   category: '높이', items: [
-    { adverb: '높이',    verb: '던져요' },
-    { adverb: '낮게',    verb: '던져요' },
-  ]},
+    { adverb: '높이',    verb: '던져요', imageUrl: adverbHeightHigh },
+    { adverb: '낮게',    verb: '던져요', imageUrl: adverbHeightLow },
+  ], groupCard: { label: '높이 / 낮게 던져요', imageUrl: adverbHeightCompare }},
   { id: 'full',     category: '상태', items: [
-    { adverb: '가득',    verb: '채워요' },
+    { adverb: '가득',    verb: '채워요', imageUrl: adverbFullFull },
   ]},
   { id: 'clean',    category: '상태', items: [
-    { adverb: '깨끗하게', verb: '치워요' },
-    { adverb: '더럽게',  verb: '놀아요' },
+    { adverb: '깨끗하게', verb: '치워요', imageUrl: adverbCleanClean },
+    { adverb: '더럽게',  verb: '놀아요', imageUrl: adverbCleanDirty },
   ]},
   { id: 'length',   category: '상태', items: [
-    { adverb: '길게',    verb: '만들어요' },
-    { adverb: '짧게',    verb: '만들어요' },
+    { adverb: '길게',    verb: '만들어요', imageUrl: adverbLengthLong },
+    { adverb: '짧게',    verb: '만들어요', imageUrl: adverbLengthShort },
   ]},
   { id: 'time',     category: '시간', items: [
-    { adverb: '일찍',    verb: '일어나요' },
-    { adverb: '늦게',    verb: '일어나요' },
+    { adverb: '일찍',    verb: '일어나요', imageUrl: adverbTimeEarly },
+    { adverb: '늦게',    verb: '일어나요', imageUrl: adverbTimeLate },
   ]},
   { id: 'temp',     category: '온도', items: [
     { adverb: '따뜻하게', verb: '대해요' },
