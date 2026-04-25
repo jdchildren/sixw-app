@@ -1,4 +1,5 @@
-import { Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { RotateCcw, Plus, Sparkles } from 'lucide-react';
 import { adverbPairs } from '@/lib/sampleDataAdverb';
 
 export interface AdverbCard {
@@ -11,65 +12,87 @@ interface Props {
   onAddCard: (card: Omit<AdverbCard, 'id'>) => void;
 }
 
-const CATEGORY_COLORS: Record<string, string> = {
-  '속도': 'hsl(210 80% 55%)',
-  '양':   'hsl(150 60% 45%)',
-  '크기': 'hsl(280 65% 55%)',
-  '힘':   'hsl(0 70% 55%)',
-  '함께': 'hsl(38 90% 50%)',
-  '방향': 'hsl(195 75% 45%)',
-  '거리': 'hsl(195 75% 45%)',
-  '높이': 'hsl(195 75% 45%)',
-  '상태': 'hsl(160 55% 45%)',
-  '시간': 'hsl(240 65% 60%)',
-  '온도': 'hsl(15 80% 55%)',
-  '순서': 'hsl(55 80% 45%)',
-  '태도': 'hsl(320 65% 55%)',
-  '감정': 'hsl(340 75% 55%)',
-  '소리': 'hsl(270 60% 55%)',
-  '정성': 'hsl(100 55% 45%)',
-};
+// 카테고리별로 묶기
+const groupedPairs = adverbPairs.reduce<Record<string, typeof adverbPairs>>((acc, pair) => {
+  if (!acc[pair.category]) acc[pair.category] = [];
+  acc[pair.category].push(pair);
+  return acc;
+}, {});
+
+// 선택값 형식: "pairId:left" 또는 "pairId:right"
+function parseValue(val: string) {
+  const [pairId, side] = val.split(':');
+  return { pairId, side: side as 'left' | 'right' };
+}
 
 export default function AdverbBuilder({ onAddCard }: Props) {
+  const [selected, setSelected] = useState('');
+
+  const handleAdd = () => {
+    if (!selected) return;
+    const { pairId, side } = parseValue(selected);
+    const pair = adverbPairs.find(p => p.id === pairId);
+    if (!pair) return;
+    const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
+    const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
+    onAddCard({ sentence: `${adverb} ${pair.verb}`, imageUrl });
+    setSelected('');
+  };
+
   return (
     <div className="rounded-2xl border-2 border-primary/15 bg-card p-6 card-shadow">
-      <div className="mb-6">
+      <div className="flex items-center justify-between mb-5">
         <h2 className="font-bold text-xl flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-primary" />
-          카드 고르기
+          부사 카드 만들기
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">원하는 카드를 눌러서 추가하세요</p>
+        {selected && (
+          <button
+            type="button"
+            onClick={() => setSelected('')}
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[hsl(var(--kiddy-blue))]/15 text-[hsl(var(--kiddy-blue))] font-bold text-sm hover:bg-[hsl(var(--kiddy-blue))]/25 transition-colors btn-puffy"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            초기화
+          </button>
+        )}
       </div>
 
-      <div className="space-y-2">
-        {adverbPairs.map(pair => {
-          const color = CATEGORY_COLORS[pair.category] ?? 'hsl(210 80% 55%)';
-          return (
-            <div key={pair.id} className="flex items-center gap-2">
-              <span
-                className="text-xs font-bold px-2.5 py-1 rounded-full text-white shrink-0 w-10 text-center"
-                style={{ background: color }}
-              >
-                {pair.category}
-              </span>
-              <div className="flex-1 grid grid-cols-2 gap-2">
-                <button
-                  onClick={() => onAddCard({ sentence: `${pair.leftAdverb} ${pair.verb}`, imageUrl: pair.leftImageUrl })}
-                  className="py-2.5 px-3 rounded-2xl border-2 border-primary/20 bg-card hover:border-primary/50 font-bold text-sm sm:text-base transition-all btn-puffy text-center"
-                >
-                  {pair.leftAdverb} {pair.verb}
-                </button>
-                <button
-                  onClick={() => onAddCard({ sentence: `${pair.rightAdverb} ${pair.verb}`, imageUrl: pair.rightImageUrl })}
-                  className="py-2.5 px-3 rounded-2xl border-2 border-primary/20 bg-card hover:border-primary/50 font-bold text-sm sm:text-base transition-all btn-puffy text-center"
-                >
-                  {pair.rightAdverb} {pair.verb}
-                </button>
-              </div>
-            </div>
-          );
-        })}
+      <div className="mb-5">
+        <label className="text-sm font-bold mb-2 block px-3 py-1 rounded-full inline-flex bg-primary/10 text-primary">
+          부사 💨
+        </label>
+        <select
+          value={selected}
+          onChange={e => setSelected(e.target.value)}
+          className="w-full rounded-2xl border-2 border-primary/30 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40"
+        >
+          <option value="">선택하세요</option>
+          {Object.entries(groupedPairs).map(([category, pairs]) => (
+            <optgroup key={category} label={`── ${category} ──`}>
+              {pairs.map(pair => (
+                <>
+                  <option key={`${pair.id}:left`} value={`${pair.id}:left`}>
+                    {pair.leftAdverb} {pair.verb}
+                  </option>
+                  <option key={`${pair.id}:right`} value={`${pair.id}:right`}>
+                    {pair.rightAdverb} {pair.verb}
+                  </option>
+                </>
+              ))}
+            </optgroup>
+          ))}
+        </select>
       </div>
+
+      <button
+        onClick={handleAdd}
+        disabled={!selected}
+        className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy"
+      >
+        <Plus className="w-6 h-6" />
+        카드 추가하기!
+      </button>
     </div>
   );
 }
