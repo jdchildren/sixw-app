@@ -132,10 +132,6 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '따뜻하게', verb: '데워요', imageUrl: adverbTempWarm },
     { adverb: '차갑게',  verb: '식혀요', imageUrl: adverbTempCold },
   ]},
-  { id: 'order',    category: '순서', items: [
-    { adverb: '먼저',    verb: '해요' },
-    { adverb: '나중에',  verb: '해요' },
-  ]},
   { id: 'posture',  category: '태도', items: [
     { adverb: '바르게',     verb: '앉아요' },
     { adverb: '삐딱하게',   verb: '앉아요' },
