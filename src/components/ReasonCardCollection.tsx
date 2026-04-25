@@ -37,9 +37,9 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
 type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string; landscape: boolean };
 
 const LAYOUTS: GridLayout[] = [
-  { cols: 2, rows: 2, perPage: 4, fontSize: 22, label: '2×2 (4장)', landscape: false },
-  { cols: 3, rows: 3, perPage: 9, fontSize: 18, label: '3×3 (9장)', landscape: false },
-  { cols: 4, rows: 2, perPage: 8, fontSize: 13, label: '4×2 (8장)', landscape: true },
+  { cols: 2, rows: 2, perPage: 4, fontSize: 24, label: '2×2 (4장)', landscape: false },
+  { cols: 3, rows: 3, perPage: 9, fontSize: 20, label: '3×3 (9장)', landscape: false },
+  { cols: 4, rows: 2, perPage: 8, fontSize: 14, label: '4×2 (8장)', landscape: true },
 ];
 
 async function renderPageToCanvas(pageCards: ReasonCard[], layout: GridLayout): Promise<HTMLCanvasElement> {
@@ -77,24 +77,22 @@ async function renderPageToCanvas(pageCards: ReasonCard[], layout: GridLayout): 
       border: 2px solid hsl(340, 75%, 85%);
       border-radius: 16px; padding: 8px; background: #fff;
       display: flex; flex-direction: column; align-items: center;
-      justify-content: center; box-sizing: border-box;
+      justify-content: flex-start; box-sizing: border-box; overflow: hidden;
     `;
 
     const media = document.createElement('div');
-    const mediaHeight = Math.max(cellHeight - fontSize * 2.8 - 26, 80);
+    const mediaHeight = Math.max(cellHeight - 16 - Math.ceil(fontSize * 1.2) * 2 - 26, 60);
     media.style.cssText = `
       width: 100%; height: ${mediaHeight}px;
-      display: flex; align-items: center; justify-content: center;
-      flex: 1 1 auto; min-height: 0;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
     `;
 
     if (dataUrls[i]) {
       const img = document.createElement('img');
       img.src = dataUrls[i]!;
-      img.style.cssText = `
-        width: 100%; height: 100%; object-fit: contain;
-        border-radius: 12px;
-      `;
+      const imgSize = Math.min(cellWidth - 16, mediaHeight);
+      img.style.cssText = `width:${imgSize}px;height:${imgSize}px;border-radius:12px;display:block;`;
       media.appendChild(img);
     } else {
       const empty = document.createElement('div');
@@ -110,10 +108,10 @@ async function renderPageToCanvas(pageCards: ReasonCard[], layout: GridLayout): 
     const p = document.createElement('p');
     p.textContent = card.sentence;
     p.style.cssText = `
-      width: 100%; margin: 6px 0 0; padding: 0 8px 8px;
+      width: 100%; margin: 8px 0 0; padding: 0 8px;
       text-align: center; font-weight: 700;
       font-size: ${fontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
-      line-height: 1.2; white-space: normal; word-break: keep-all;
+      line-height: 1.3; white-space: normal; word-break: keep-all;
       box-sizing: border-box;
     `;
 
@@ -138,6 +136,7 @@ async function renderPageToCanvas(pageCards: ReasonCard[], layout: GridLayout): 
       )
     );
 
+    await document.fonts.ready;
     return await html2canvas(container, {
       scale: 2,
       backgroundColor: '#ffffff',

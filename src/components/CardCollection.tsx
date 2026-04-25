@@ -96,10 +96,8 @@ async function renderPageToCanvas(
     `;
     const img = document.createElement('img');
     img.src = dataUrls[i];
-    img.style.cssText = `
-      max-width: 100%; max-height: 100%; object-fit: contain;
-      border-radius: 12px;
-    `;
+    const imgSize = Math.min(Math.floor(cellWidth * 0.9), imgHeight);
+    img.style.cssText = `width:${imgSize}px;height:${imgSize}px;border-radius:12px;display:block;`;
 
     const p = document.createElement('p');
     p.textContent = card.sentence;
@@ -118,10 +116,11 @@ async function renderPageToCanvas(
   document.body.appendChild(container);
 
   try {
-    // 모든 이미지가 실제로 로드될 때까지 대기
+    // 폰트 + 이미지 로딩 대기
     const imgs = container.querySelectorAll('img');
-    await Promise.all(
-      Array.from(imgs).map(img =>
+    await Promise.all([
+      document.fonts.ready,
+      ...Array.from(imgs).map(img =>
         img.complete
           ? Promise.resolve()
           : new Promise<void>(resolve => {
@@ -129,8 +128,8 @@ async function renderPageToCanvas(
               img.onload = done;
               img.onerror = done;
             })
-      )
-    );
+      ),
+    ]);
 
     const canvas = await html2canvas(container, {
       scale: 2,
