@@ -73,10 +73,25 @@ async function renderPageToCanvas(
     gap: ${gap}px;
   `;
 
-  // base64 변환을 먼저 수행
   const dataUrls = await Promise.all(
     pageCards.map(card => toDataURL(card.imageUrl).catch(() => card.imageUrl))
   );
+
+  const textAreaW = cellWidth - 32;
+  const mCvs = document.createElement('canvas');
+  const mCtx = mCvs.getContext('2d')!;
+  mCtx.font = `700 ${fontSize}px Jua, "Noto Sans KR", sans-serif`;
+  const maxTextW = Math.max(...pageCards.map(c => mCtx.measureText(c.sentence).width));
+  let pageFontSize = fontSize;
+  if (maxTextW > textAreaW) {
+    pageFontSize = Math.max(11, Math.floor(fontSize * textAreaW / maxTextW));
+    mCtx.font = `700 ${pageFontSize}px Jua, "Noto Sans KR", sans-serif`;
+    while (pageFontSize > 11 && pageCards.some(c => mCtx.measureText(c.sentence).width > textAreaW)) {
+      pageFontSize--;
+      mCtx.font = `700 ${pageFontSize}px Jua, "Noto Sans KR", sans-serif`;
+    }
+  }
+  const imgHeight = cellHeight - pageFontSize - 40;
 
   pageCards.forEach((card, i) => {
     const cell = document.createElement('div');
@@ -85,13 +100,12 @@ async function renderPageToCanvas(
       border: 2px solid hsl(340, 75%, 85%);
       border-radius: 16px; padding: 8px; background: #fff;
       display: flex; flex-direction: column; align-items: center;
-      justify-content: center; box-sizing: border-box;
+      justify-content: flex-start; box-sizing: border-box; overflow: hidden;
     `;
 
     const imgWrapper = document.createElement('div');
-    const imgHeight = cellHeight - fontSize - 40; // padding + text + margins
     imgWrapper.style.cssText = `
-      width: 95%; height: ${imgHeight}px;
+      width: 95%; height: ${imgHeight}px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
     `;
     const img = document.createElement('img');
@@ -103,7 +117,7 @@ async function renderPageToCanvas(
     p.textContent = card.sentence;
     p.style.cssText = `
       text-align: center; font-weight: 700;
-      font-size: ${fontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
+      font-size: ${pageFontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
       line-height: 1.2; white-space: nowrap; padding-bottom: 8px;
     `;
 

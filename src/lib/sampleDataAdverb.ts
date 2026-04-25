@@ -87,8 +87,7 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '낮게',    verb: '던져요' },
   ]},
   { id: 'full',     category: '상태', items: [
-    { adverb: '가득',    verb: '담아요' },
-    { adverb: '텅',      verb: '비워요' },
+    { adverb: '가득',    verb: '채워요' },
   ]},
   { id: 'clean',    category: '상태', items: [
     { adverb: '깨끗이',  verb: '씻어요' },

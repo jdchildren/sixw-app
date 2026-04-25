@@ -56,11 +56,26 @@ async function renderPageToCanvas(pageCards: AdverbCard[], layout: GridLayout): 
     pageCards.map(c => c.imageUrl ? toDataURL(c.imageUrl).catch(() => null) : Promise.resolve(null))
   );
 
+  const textAreaW = cellWidth - 32;
+  const mCvs = document.createElement('canvas');
+  const mCtx = mCvs.getContext('2d')!;
+  mCtx.font = `700 ${fontSize}px Jua, "Noto Sans KR", sans-serif`;
+  const maxTextW = Math.max(...pageCards.map(c => mCtx.measureText(c.sentence).width));
+  let pageFontSize = fontSize;
+  if (maxTextW > textAreaW) {
+    pageFontSize = Math.max(11, Math.floor(fontSize * textAreaW / maxTextW));
+    mCtx.font = `700 ${pageFontSize}px Jua, "Noto Sans KR", sans-serif`;
+    while (pageFontSize > 11 && pageCards.some(c => mCtx.measureText(c.sentence).width > textAreaW)) {
+      pageFontSize--;
+      mCtx.font = `700 ${pageFontSize}px Jua, "Noto Sans KR", sans-serif`;
+    }
+  }
+  const mediaH = Math.max(cellHeight - 16 - Math.ceil(pageFontSize * 1.2) * 2 - 26, 60);
+
   pageCards.forEach((card, i) => {
     const cell = document.createElement('div');
     cell.style.cssText = `width:${cellWidth}px;height:${cellHeight}px;border:2px solid hsl(210,75%,85%);border-radius:16px;padding:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-sizing:border-box;overflow:hidden;`;
 
-    const mediaH = Math.max(cellHeight - 16 - Math.ceil(fontSize * 1.2) * 2 - 26, 60);
     const media = document.createElement('div');
     media.style.cssText = `width:100%;height:${mediaH}px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;`;
 
@@ -78,7 +93,7 @@ async function renderPageToCanvas(pageCards: AdverbCard[], layout: GridLayout): 
 
     const p = document.createElement('p');
     p.textContent = card.sentence;
-    p.style.cssText = `width:100%;margin:8px 0 0;padding:0 8px;text-align:center;font-weight:700;font-size:${fontSize}px;font-family:Jua,Noto Sans KR,sans-serif;line-height:1.3;white-space:normal;word-break:keep-all;box-sizing:border-box;`;
+    p.style.cssText = `width:100%;margin:8px 0 0;padding:0 8px;text-align:center;font-weight:700;font-size:${pageFontSize}px;font-family:Jua,Noto Sans KR,sans-serif;line-height:1.3;white-space:nowrap;word-break:keep-all;box-sizing:border-box;`;
 
     cell.appendChild(media);
     cell.appendChild(p);
