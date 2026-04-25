@@ -46,6 +46,22 @@ import particleFoxIGaReadBook from '@/assets/particle-fox-i-ga-read-book.png';
 import particleFoxEunNeunReadBook from '@/assets/particle-fox-eun-neun-read-book.png';
 import particleFoxDoReadBook from '@/assets/particle-fox-do-read-book.png';
 import particleFoxManReadBook from '@/assets/particle-fox-man-read-book.png';
+import particleRabbitIGaDrum from '@/assets/particle-rabbit-i-ga-drum.png';
+import particleRabbitEunNeunDrum from '@/assets/particle-rabbit-eun-neun-drum.png';
+import particleRabbitDoDrum from '@/assets/particle-rabbit-do-drum.png';
+import particleRabbitManDrum from '@/assets/particle-rabbit-man-drum.png';
+import particleBearIGaDrum from '@/assets/particle-bear-i-ga-drum.png';
+import particleBearEunNeunDrum from '@/assets/particle-bear-eun-neun-drum.png';
+import particleBearDoDrum from '@/assets/particle-bear-do-drum.png';
+import particleBearManDrum from '@/assets/particle-bear-man-drum.png';
+import particleSheepIGaDrum from '@/assets/particle-sheep-i-ga-drum.png';
+import particleSheepEunNeunDrum from '@/assets/particle-sheep-eun-neun-drum.png';
+import particleSheepDoDrum from '@/assets/particle-sheep-do-drum.png';
+import particleSheepManDrum from '@/assets/particle-sheep-man-drum.png';
+import particleFoxIGaDrum from '@/assets/particle-fox-i-ga-drum.png';
+import particleFoxEunNeunDrum from '@/assets/particle-fox-eun-neun-drum.png';
+import particleFoxDoDrum from '@/assets/particle-fox-do-drum.png';
+import particleFoxManDrum from '@/assets/particle-fox-man-drum.png';
 
 export interface ParticleSubject {
   id: string;
@@ -142,10 +158,23 @@ export const particleLinks: ParticleLink[] = [
   { subjectId: 'fox',    particleId: 'eun-neun', actionId: 'read-book', imageUrl: particleFoxEunNeunReadBook },
   { subjectId: 'fox',    particleId: 'do',        actionId: 'read-book', imageUrl: particleFoxDoReadBook },
   { subjectId: 'fox',    particleId: 'man',       actionId: 'read-book', imageUrl: particleFoxManReadBook },
-  // 북을 쳐요 (이미지 추가 예정)
-  ...(['rabbit','bear','sheep','fox'] as const).flatMap(s =>
-    (['i-ga','eun-neun','do','man'] as const).map(p => ({ subjectId: s, particleId: p, actionId: 'drum' }))
-  ),
+  // 북을 쳐요
+  { subjectId: 'rabbit', particleId: 'i-ga',     actionId: 'drum', imageUrl: particleRabbitIGaDrum },
+  { subjectId: 'rabbit', particleId: 'eun-neun', actionId: 'drum', imageUrl: particleRabbitEunNeunDrum },
+  { subjectId: 'rabbit', particleId: 'do',        actionId: 'drum', imageUrl: particleRabbitDoDrum },
+  { subjectId: 'rabbit', particleId: 'man',       actionId: 'drum', imageUrl: particleRabbitManDrum },
+  { subjectId: 'bear',   particleId: 'i-ga',     actionId: 'drum', imageUrl: particleBearIGaDrum },
+  { subjectId: 'bear',   particleId: 'eun-neun', actionId: 'drum', imageUrl: particleBearEunNeunDrum },
+  { subjectId: 'bear',   particleId: 'do',        actionId: 'drum', imageUrl: particleBearDoDrum },
+  { subjectId: 'bear',   particleId: 'man',       actionId: 'drum', imageUrl: particleBearManDrum },
+  { subjectId: 'sheep',  particleId: 'i-ga',     actionId: 'drum', imageUrl: particleSheepIGaDrum },
+  { subjectId: 'sheep',  particleId: 'eun-neun', actionId: 'drum', imageUrl: particleSheepEunNeunDrum },
+  { subjectId: 'sheep',  particleId: 'do',        actionId: 'drum', imageUrl: particleSheepDoDrum },
+  { subjectId: 'sheep',  particleId: 'man',       actionId: 'drum', imageUrl: particleSheepManDrum },
+  { subjectId: 'fox',    particleId: 'i-ga',     actionId: 'drum', imageUrl: particleFoxIGaDrum },
+  { subjectId: 'fox',    particleId: 'eun-neun', actionId: 'drum', imageUrl: particleFoxEunNeunDrum },
+  { subjectId: 'fox',    particleId: 'do',        actionId: 'drum', imageUrl: particleFoxDoDrum },
+  { subjectId: 'fox',    particleId: 'man',       actionId: 'drum', imageUrl: particleFoxManDrum },
 ];
 
 // 주어+조사 텍스트 계산 헬퍼
