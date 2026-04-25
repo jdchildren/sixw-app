@@ -95,7 +95,7 @@ export default function PurposeBuilder({ words, links, onAddCard }: PurposeBuild
       subject,
       purpose,
       action,
-      sentence: `${subject.text} ${purpose.text} ${action.text}`,
+      sentence: `${subject.text} ${purpose.text}\n${action.text}`,
       imageUrl: matchedLink.imageUrl,
     });
 

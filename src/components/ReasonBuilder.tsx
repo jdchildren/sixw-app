@@ -95,7 +95,7 @@ export default function ReasonBuilder({ words, links, onAddCard }: ReasonBuilder
       subject,
       reason,
       result,
-      sentence: `${subject.text} ${reason.text} ${result.text}`,
+      sentence: `${subject.text} ${reason.text}\n${result.text}`,
       imageUrl: matchedLink.imageUrl,
     });
 

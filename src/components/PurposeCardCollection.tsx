@@ -70,22 +70,8 @@ async function renderPageToCanvas(pageCards: PurposeCard[], layout: GridLayout):
     pageCards.map(card => card.imageUrl ? toDataURL(card.imageUrl).catch(() => null) : Promise.resolve(null))
   );
 
-  // 가장 긴 문장이 1줄에 들어오도록 페이지 단위 폰트 크기 자동 조정
-  const textAreaW = cellWidth - 32;
-  const mCvs = document.createElement('canvas');
-  const mCtx = mCvs.getContext('2d')!;
-  mCtx.font = `700 ${fontSize}px Jua, "Noto Sans KR", sans-serif`;
-  const maxTextW = Math.max(...pageCards.map(c => mCtx.measureText(c.sentence).width));
-  let pageFontSize = fontSize;
-  if (maxTextW > textAreaW) {
-    pageFontSize = Math.max(11, Math.floor(fontSize * textAreaW / maxTextW));
-    mCtx.font = `700 ${pageFontSize}px Jua, "Noto Sans KR", sans-serif`;
-    while (pageFontSize > 11 && pageCards.some(c => mCtx.measureText(c.sentence).width > textAreaW)) {
-      pageFontSize--;
-      mCtx.font = `700 ${pageFontSize}px Jua, "Noto Sans KR", sans-serif`;
-    }
-  }
-  const mediaHeight = Math.max(cellHeight - 16 - Math.ceil(pageFontSize * 1.2) * 2 - 26, 60);
+  const pageFontSize = fontSize;
+  const mediaHeight = Math.max(cellHeight - 16 - Math.ceil(pageFontSize * 1.2) * 3 - 26, 60);
 
   pageCards.forEach((card, i) => {
     const cell = document.createElement('div');
@@ -127,7 +113,7 @@ async function renderPageToCanvas(pageCards: PurposeCard[], layout: GridLayout):
       width: 100%; margin: 8px 0 0; padding: 0 8px;
       text-align: center; font-weight: 700;
       font-size: ${pageFontSize}px; font-family: Jua, Noto Sans KR, sans-serif;
-      line-height: 1.3; white-space: nowrap; word-break: keep-all;
+      line-height: 1.3; white-space: pre-line; word-break: keep-all;
       box-sizing: border-box;
     `;
 
@@ -334,7 +320,7 @@ export default function PurposeCardCollection({ cards, onRemove }: Props) {
               ) : (
                 <div className="w-full flex-1 min-h-0 rounded-xl border border-dashed border-border/50 bg-muted/20 mb-1" aria-hidden="true" />
               )}
-              <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg break-keep">{card.sentence}</p>
+              <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg break-keep whitespace-pre-line">{card.sentence}</p>
             </div>
           ))}
         </div>
