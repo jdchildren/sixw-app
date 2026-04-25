@@ -4,10 +4,16 @@ export interface AdverbItem {
   imageUrl?: string;
 }
 
+export interface AdverbGroupCard {
+  label: string;      // 카드에 표시될 문장
+  imageUrl?: string;  // 비교 이미지 (두 개념이 한 장에)
+}
+
 export interface AdverbGroup {
   id: string;
   category: string;
   items: AdverbItem[];
+  groupCard?: AdverbGroupCard; // 그룹 추가 시 함께 추가되는 보너스 비교 카드
 }
 
 export interface AdverbCard {
@@ -18,10 +24,9 @@ export interface AdverbCard {
 
 export const adverbGroups: AdverbGroup[] = [
   { id: 'speed',    category: '속도', items: [
-    { adverb: '빨리',    verb: '달려요' },
-    { adverb: '천천히',  verb: '가요' },
-    { adverb: '느리게',  verb: '걸어요' },
-  ]},
+    { adverb: '빨리',   verb: '가요' },
+    { adverb: '천천히', verb: '가요' },
+  ], groupCard: { label: '빨리 / 천천히 가요' }},
   { id: 'amount',   category: '양',   items: [
     { adverb: '많이',    verb: '먹어요' },
     { adverb: '적당히',  verb: '먹어요' },

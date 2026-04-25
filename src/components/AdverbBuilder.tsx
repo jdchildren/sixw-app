@@ -35,7 +35,9 @@ export default function AdverbBuilder({ onAddCard }: Props) {
     return adverbGroups.find(g => g.id === groupId) ?? null;
   })();
 
-  const addCount = pairMode && selectedGroup ? selectedGroup.items.length : 1;
+  const addCount = pairMode && selectedGroup
+    ? selectedGroup.items.length + (selectedGroup.groupCard ? 1 : 0)
+    : 1;
 
   const handleAdd = () => {
     if (!selected) return;
@@ -47,6 +49,9 @@ export default function AdverbBuilder({ onAddCard }: Props) {
       group.items.forEach(item =>
         onAddCard({ sentence: `${item.adverb} ${item.verb}`, imageUrl: item.imageUrl })
       );
+      if (group.groupCard) {
+        onAddCard({ sentence: group.groupCard.label, imageUrl: group.groupCard.imageUrl });
+      }
     } else {
       const item = group.items[itemIdx];
       if (!item) return;
