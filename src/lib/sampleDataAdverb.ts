@@ -144,10 +144,10 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '바르게',     verb: '앉아요', imageUrl: adverbPostureStraight },
     { adverb: '삐딱하게',   verb: '앉아요', imageUrl: adverbPostureSlouch },
   ], groupCard: { label: '바르게 / 삐딱하게 앉아요', imageUrl: adverbPostureCompare }},
-  { id: 'emotion',  category: '감정', items: [
-    { adverb: '신나게',     verb: '말해요' },
-    { adverb: '시무룩하게', verb: '말해요' },
-  ]},
+  { id: 'wear',     category: '온도', items: [
+    { adverb: '따뜻하게', verb: '입어요' },
+    { adverb: '시원하게', verb: '입어요' },
+  ], groupCard: { label: '따뜻하게 / 시원하게 입어요' }},
   { id: 'sound',    category: '소리', items: [
     { adverb: '조용하게',   verb: '놀아요', imageUrl: adverbSoundQuiet },
     { adverb: '시끄럽게',   verb: '놀아요', imageUrl: adverbSoundLoud },
