@@ -113,6 +113,15 @@ const cardTypes: Array<{
     emoji: '💨',
     premium: true,
   },
+  {
+    path: '/worksheet',
+    title: '학습지 만들기',
+    description: '모든 덱에서 문제를 뽑아 학습지를 자동으로 만들어요. 빈칸·따라쓰기·객관식·6하원칙 등 유형 선택 가능',
+    example: '📄 문제지 + 정답지 PDF',
+    color: 'bg-primary',
+    emoji: '📄',
+    premium: true,
+  },
 ];
 
 export default function Index() {

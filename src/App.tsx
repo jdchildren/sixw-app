@@ -16,6 +16,7 @@ import Place from "./pages/Place.tsx";
 import Purpose from "./pages/Purpose.tsx";
 import Particle from "./pages/Particle.tsx";
 import Adverb from "./pages/Adverb.tsx";
+import Worksheet from "./pages/Worksheet.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/purpose" element={<Purpose />} />
           <Route path="/particle" element={<Particle />} />
           <Route path="/adverb" element={<Adverb />} />
+          <Route path="/worksheet" element={<Worksheet />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
