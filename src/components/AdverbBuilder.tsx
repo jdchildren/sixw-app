@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { RotateCcw, Plus, Sparkles } from 'lucide-react';
-import { adverbPairs } from '@/lib/sampleDataAdverb';
+import { adverbPairs, adverbSingles } from '@/lib/sampleDataAdverb';
 
 export interface AdverbCard {
   id: string;
@@ -19,10 +19,10 @@ const groupedPairs = adverbPairs.reduce<Record<string, typeof adverbPairs>>((acc
   return acc;
 }, {});
 
-// 선택값 형식: "pairId:left" 또는 "pairId:right"
+// 선택값 형식: "pair:pairId:left|right" 또는 "single:singleId"
 function parseValue(val: string) {
-  const [pairId, side] = val.split(':');
-  return { pairId, side: side as 'left' | 'right' };
+  const parts = val.split(':');
+  return { type: parts[0] as 'pair' | 'single', id: parts[1], side: parts[2] as 'left' | 'right' | undefined };
 }
 
 export default function AdverbBuilder({ onAddCard }: Props) {
@@ -31,17 +31,23 @@ export default function AdverbBuilder({ onAddCard }: Props) {
 
   const handleAdd = () => {
     if (!selected) return;
-    const { pairId, side } = parseValue(selected);
-    const pair = adverbPairs.find(p => p.id === pairId);
-    if (!pair) return;
+    const { type, id, side } = parseValue(selected);
 
-    if (pairMode) {
-      onAddCard({ sentence: `${pair.leftAdverb} ${pair.verb}`, imageUrl: pair.leftImageUrl });
-      onAddCard({ sentence: `${pair.rightAdverb} ${pair.verb}`, imageUrl: pair.rightImageUrl });
+    if (type === 'single') {
+      const s = adverbSingles.find(s => s.id === id);
+      if (!s) return;
+      onAddCard({ sentence: `${s.adverb} ${s.verb}`, imageUrl: s.imageUrl });
     } else {
-      const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
-      const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
-      onAddCard({ sentence: `${adverb} ${pair.verb}`, imageUrl });
+      const pair = adverbPairs.find(p => p.id === id);
+      if (!pair) return;
+      if (pairMode) {
+        onAddCard({ sentence: `${pair.leftAdverb} ${pair.verb}`, imageUrl: pair.leftImageUrl });
+        onAddCard({ sentence: `${pair.rightAdverb} ${pair.verb}`, imageUrl: pair.rightImageUrl });
+      } else {
+        const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
+        const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
+        onAddCard({ sentence: `${adverb} ${pair.verb}`, imageUrl });
+      }
     }
     setSelected('');
   };
@@ -92,13 +98,18 @@ export default function AdverbBuilder({ onAddCard }: Props) {
             <optgroup key={category} label={`── ${category} ──`}>
               {pairs.map(pair => (
                 <>
-                  <option key={`${pair.id}:left`} value={`${pair.id}:left`}>
+                  <option key={`pair:${pair.id}:left`} value={`pair:${pair.id}:left`}>
                     {pair.leftAdverb} {pair.verb}
                   </option>
-                  <option key={`${pair.id}:right`} value={`${pair.id}:right`}>
+                  <option key={`pair:${pair.id}:right`} value={`pair:${pair.id}:right`}>
                     {pair.rightAdverb} {pair.verb}
                   </option>
                 </>
+              ))}
+              {adverbSingles.filter(s => s.category === category).map(s => (
+                <option key={`single:${s.id}`} value={`single:${s.id}`}>
+                  {s.adverb} {s.verb}
+                </option>
               ))}
             </optgroup>
           ))}

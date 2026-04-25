@@ -1,3 +1,11 @@
+export interface AdverbSingle {
+  id: string;
+  category: string;
+  adverb: string;
+  verb: string;
+  imageUrl?: string;
+}
+
 export interface AdverbPair {
   id: string;
   category: string;
@@ -36,4 +44,8 @@ export const adverbPairs: AdverbPair[] = [
   { id: 'emotion',  category: '감정', leftAdverb: '신나게',    rightAdverb: '시무룩하게', verb: '말해요' },
   { id: 'sound',    category: '소리', leftAdverb: '조용히',    rightAdverb: '시끄럽게',  verb: '놀아요' },
   { id: 'care',     category: '정성', leftAdverb: '꼼꼼히',    rightAdverb: '대충',      verb: '해요' },
+];
+
+export const adverbSingles: AdverbSingle[] = [
+  { id: 'moderate', category: '양', adverb: '적당히', verb: '먹어요' },
 ];
