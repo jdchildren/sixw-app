@@ -62,12 +62,13 @@ async function renderPageToCanvas(pageCards: AdverbCard[], layout: GridLayout): 
 
     const mediaH = Math.max(cellHeight - fontSize * 2.8 - 26, 80);
     const media = document.createElement('div');
-    media.style.cssText = `width:100%;height:${mediaH}px;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;`;
+    media.style.cssText = `width:100%;height:${mediaH}px;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;overflow:hidden;`;
 
     if (dataUrls[i]) {
       const img = document.createElement('img');
       img.src = dataUrls[i]!;
-      img.style.cssText = `width:100%;height:100%;object-fit:contain;border-radius:12px;`;
+      // object-fit:contain은 html2canvas에서 무시됨 → max-width/max-height로 비율 유지
+      img.style.cssText = `max-width:100%;max-height:${mediaH}px;width:auto;height:auto;border-radius:12px;display:block;`;
       media.appendChild(img);
     } else {
       const empty = document.createElement('div');
@@ -99,6 +100,7 @@ export default function AdverbCardCollection({ cards, onRemove }: Props) {
   const [layoutIdx, setLayoutIdx] = useState(1);
   const [downloading, setDownloading] = useState(false);
   const layout = LAYOUTS[layoutIdx];
+  const pages = chunkArray(cards, layout.perPage);
 
   const downloadAs = async (format: 'png' | 'pdf') => {
     if (!cards.length) return;
@@ -109,7 +111,6 @@ export default function AdverbCardCollection({ cards, onRemove }: Props) {
       let ip = '';
       try { ip = await (await fetch('https://api.ipify.org?format=text')).text(); } catch { ip = 'unknown'; }
       const footerText = `${timestamp}  |  ${ip}`;
-      const pages = chunkArray(cards, layout.perPage);
 
       if (format === 'png') {
         if (pages.length > 1) alert(`카드가 ${cards.length}장이라 ${pages.length}개 PNG로 나눠서 다운로드됩니다.`);
@@ -146,6 +147,9 @@ export default function AdverbCardCollection({ cards, onRemove }: Props) {
     } finally { setDownloading(false); }
   };
 
+  // 미리보기용 열 수 (레이아웃에 맞춤)
+  const previewCols = layout.cols === 4 ? 'grid-cols-4' : layout.cols === 3 ? 'grid-cols-3' : 'grid-cols-2';
+
   return (
     <div className="rounded-2xl border-2 border-accent/20 bg-card p-4 sm:p-6 card-shadow">
       <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
@@ -179,21 +183,36 @@ export default function AdverbCardCollection({ cards, onRemove }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3">
-        {cards.map(card => (
-          <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
-            <button onClick={() => onRemove(card.id)}
-              className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10">
-              <X className="w-4 h-4" />
-            </button>
-            {card.imageUrl ? (
-              <LoadingImage src={card.imageUrl} alt={card.sentence}
-                containerClassName="w-full flex-1 min-h-0"
-                className="w-full h-full object-contain rounded-xl mb-1" />
-            ) : (
-              <div className="w-full flex-1 min-h-0 rounded-xl border border-dashed border-border/50 bg-muted/20 mb-1" />
+      {/* 페이지별 미리보기 */}
+      <div className="space-y-4">
+        {pages.map((pageCards, pageIdx) => (
+          <div key={pageIdx}>
+            {pages.length > 1 && (
+              <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs font-bold text-muted-foreground bg-muted/50 px-2 py-0.5 rounded-full">
+                  {pageIdx + 1}페이지
+                </span>
+                <div className="flex-1 border-t border-dashed border-muted-foreground/20" />
+              </div>
             )}
-            <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg break-keep">{card.sentence}</p>
+            <div className={`grid gap-2 sm:gap-3 ${previewCols}`}>
+              {pageCards.map(card => (
+                <div key={card.id} className="relative group rounded-2xl border-2 border-primary/10 bg-white p-2 card-shadow hover:card-shadow-hover transition-all flex flex-col items-center justify-center aspect-[3/4]">
+                  <button onClick={() => onRemove(card.id)}
+                    className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-destructive text-destructive-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10">
+                    <X className="w-4 h-4" />
+                  </button>
+                  {card.imageUrl ? (
+                    <LoadingImage src={card.imageUrl} alt={card.sentence}
+                      containerClassName="w-full flex-1 min-h-0"
+                      className="w-full h-full object-contain rounded-xl mb-1" />
+                  ) : (
+                    <div className="w-full flex-1 min-h-0 rounded-xl border border-dashed border-border/50 bg-muted/20 mb-1" />
+                  )}
+                  <p className="text-center font-bold leading-tight pb-1 text-sm sm:text-base md:text-lg break-keep">{card.sentence}</p>
+                </div>
+              ))}
+            </div>
           </div>
         ))}
       </div>
