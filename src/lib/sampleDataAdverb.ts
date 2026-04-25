@@ -41,6 +41,9 @@ import adverbTimeEarly      from '@/assets/adverb-time-early.png';
 import adverbTimeLate       from '@/assets/adverb-time-late.png';
 import adverbTempWarm       from '@/assets/adverb-temp-warm.png';
 import adverbTempCold       from '@/assets/adverb-temp-cold.png';
+import adverbWearWarm       from '@/assets/adverb-wear-warm.png';
+import adverbWearCool       from '@/assets/adverb-wear-cool.png';
+import adverbWearCompare    from '@/assets/adverb-wear-compare.png';
 import adverbPostureStraight from '@/assets/adverb-posture-straight.png';
 import adverbPostureSlouch  from '@/assets/adverb-posture-slouch.png';
 import adverbPostureCompare from '@/assets/adverb-posture-compare.png';
@@ -145,9 +148,9 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '삐딱하게',   verb: '앉아요', imageUrl: adverbPostureSlouch },
   ], groupCard: { label: '바르게 / 삐딱하게 앉아요', imageUrl: adverbPostureCompare }},
   { id: 'wear',     category: '온도', items: [
-    { adverb: '따뜻하게', verb: '입어요' },
-    { adverb: '시원하게', verb: '입어요' },
-  ], groupCard: { label: '따뜻하게 / 시원하게 입어요' }},
+    { adverb: '따뜻하게', verb: '입어요', imageUrl: adverbWearWarm },
+    { adverb: '시원하게', verb: '입어요', imageUrl: adverbWearCool },
+  ], groupCard: { label: '따뜻하게 / 시원하게 입어요', imageUrl: adverbWearCompare }},
   { id: 'sound',    category: '소리', items: [
     { adverb: '조용하게',   verb: '놀아요', imageUrl: adverbSoundQuiet },
     { adverb: '시끄럽게',   verb: '놀아요', imageUrl: adverbSoundLoud },
