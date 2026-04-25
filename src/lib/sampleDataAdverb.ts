@@ -48,9 +48,9 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '작게',   verb: '말해요', imageUrl: adverbSizeSmall },
   ], groupCard: { label: '크게 / 작게 말해요', imageUrl: adverbSizeCompare }},
   { id: 'force1',   category: '힘',   items: [
-    { adverb: '살살',    verb: '안아요' },
-    { adverb: '힘껏',    verb: '안아요' },
-  ]},
+    { adverb: '살살',    verb: '공을 던져요' },
+    { adverb: '세게',    verb: '공을 던져요' },
+  ], groupCard: { label: '살살 / 세게 공을 차요' }},
   { id: 'force2',   category: '힘',   items: [
     { adverb: '꽉',      verb: '잡아요' },
     { adverb: '살짝',    verb: '잡아요' },
