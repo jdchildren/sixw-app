@@ -19,10 +19,10 @@ const groupedPairs = adverbPairs.reduce<Record<string, typeof adverbPairs>>((acc
   return acc;
 }, {});
 
-// 선택값 형식: "pair:pairId:left|right" 또는 "single:singleId"
+// 선택값 형식: "pair:pairId[:left|right]" 또는 "single:singleId"
 function parseValue(val: string) {
   const parts = val.split(':');
-  return { type: parts[0] as 'pair' | 'single', id: parts[1], side: parts[2] as 'left' | 'right' | undefined };
+  return { type: parts[0] as 'pair' | 'single', id: parts[1], side: (parts[2] ?? null) as 'left' | 'right' | null };
 }
 
 export default function AdverbBuilder({ onAddCard }: Props) {
@@ -78,7 +78,7 @@ export default function AdverbBuilder({ onAddCard }: Props) {
           </label>
           <button
             type="button"
-            onClick={() => setPairMode(v => !v)}
+            onClick={() => { setPairMode(v => !v); setSelected(''); }}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors btn-puffy
               ${pairMode
                 ? 'bg-primary text-primary-foreground'
@@ -96,16 +96,23 @@ export default function AdverbBuilder({ onAddCard }: Props) {
           <option value="">선택하세요</option>
           {Object.entries(groupedPairs).map(([category, pairs]) => (
             <optgroup key={category} label={`── ${category} ──`}>
-              {pairs.map(pair => (
-                <>
-                  <option key={`pair:${pair.id}:left`} value={`pair:${pair.id}:left`}>
-                    {pair.leftAdverb} {pair.verb}
-                  </option>
-                  <option key={`pair:${pair.id}:right`} value={`pair:${pair.id}:right`}>
-                    {pair.rightAdverb} {pair.verb}
-                  </option>
-                </>
-              ))}
+              {pairMode
+                ? pairs.map(pair => (
+                    <option key={`pair:${pair.id}`} value={`pair:${pair.id}`}>
+                      {pair.leftAdverb} ↔ {pair.rightAdverb} {pair.verb}
+                    </option>
+                  ))
+                : pairs.map(pair => (
+                    <>
+                      <option key={`pair:${pair.id}:left`} value={`pair:${pair.id}:left`}>
+                        {pair.leftAdverb} {pair.verb}
+                      </option>
+                      <option key={`pair:${pair.id}:right`} value={`pair:${pair.id}:right`}>
+                        {pair.rightAdverb} {pair.verb}
+                      </option>
+                    </>
+                  ))
+              }
               {adverbSingles.filter(s => s.category === category).map(s => (
                 <option key={`single:${s.id}`} value={`single:${s.id}`}>
                   {s.adverb} {s.verb}
