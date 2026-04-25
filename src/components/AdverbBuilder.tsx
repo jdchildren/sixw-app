@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { RotateCcw, Plus, Sparkles } from 'lucide-react';
-import { adverbPairs, adverbSingles } from '@/lib/sampleDataAdverb';
+import { adverbGroups } from '@/lib/sampleDataAdverb';
 
 export interface AdverbCard {
   id: string;
@@ -13,55 +13,44 @@ interface Props {
 }
 
 // 카테고리별로 묶기
-const groupedPairs = adverbPairs.reduce<Record<string, typeof adverbPairs>>((acc, pair) => {
-  if (!acc[pair.category]) acc[pair.category] = [];
-  acc[pair.category].push(pair);
+const groupedByCategory = adverbGroups.reduce<Record<string, typeof adverbGroups>>((acc, g) => {
+  if (!acc[g.category]) acc[g.category] = [];
+  acc[g.category].push(g);
   return acc;
 }, {});
 
-// 선택값 형식: "pair:pairId[:left|right]" 또는 "single:singleId"
+// 선택값 형식: "group:groupId" (pair mode) | "item:groupId:itemIdx" (single mode)
 function parseValue(val: string) {
   const parts = val.split(':');
-  return { type: parts[0] as 'pair' | 'single', id: parts[1], side: (parts[2] ?? null) as 'left' | 'right' | null };
+  return { type: parts[0] as 'group' | 'item', groupId: parts[1], itemIdx: Number(parts[2] ?? 0) };
 }
 
 export default function AdverbBuilder({ onAddCard }: Props) {
   const [selected, setSelected] = useState('');
   const [pairMode, setPairMode] = useState(false);
 
-  // 쌍 모드에서 선택된 pair의 총 추가 카드 수 계산
-  const pairAddCount = (() => {
-    if (!selected || !pairMode) return 2;
-    const { type, id } = parseValue(selected);
-    if (type === 'single') return 1;
-    const pair = adverbPairs.find(p => p.id === id);
-    if (!pair) return 2;
-    return 2 + adverbSingles.filter(s => s.category === pair.category).length;
+  const selectedGroup = (() => {
+    if (!selected) return null;
+    const { groupId } = parseValue(selected);
+    return adverbGroups.find(g => g.id === groupId) ?? null;
   })();
+
+  const addCount = pairMode && selectedGroup ? selectedGroup.items.length : 1;
 
   const handleAdd = () => {
     if (!selected) return;
-    const { type, id, side } = parseValue(selected);
+    const { type, groupId, itemIdx } = parseValue(selected);
+    const group = adverbGroups.find(g => g.id === groupId);
+    if (!group) return;
 
-    if (type === 'single') {
-      const s = adverbSingles.find(s => s.id === id);
-      if (!s) return;
-      onAddCard({ sentence: `${s.adverb} ${s.verb}`, imageUrl: s.imageUrl });
+    if (type === 'group' && pairMode) {
+      group.items.forEach(item =>
+        onAddCard({ sentence: `${item.adverb} ${item.verb}`, imageUrl: item.imageUrl })
+      );
     } else {
-      const pair = adverbPairs.find(p => p.id === id);
-      if (!pair) return;
-      if (pairMode) {
-        onAddCard({ sentence: `${pair.leftAdverb} ${pair.verb}`, imageUrl: pair.leftImageUrl });
-        onAddCard({ sentence: `${pair.rightAdverb} ${pair.verb}`, imageUrl: pair.rightImageUrl });
-        // 같은 카테고리의 단독 부사도 함께 추가
-        adverbSingles
-          .filter(s => s.category === pair.category)
-          .forEach(s => onAddCard({ sentence: `${s.adverb} ${s.verb}`, imageUrl: s.imageUrl }));
-      } else {
-        const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
-        const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
-        onAddCard({ sentence: `${adverb} ${pair.verb}`, imageUrl });
-      }
+      const item = group.items[itemIdx];
+      if (!item) return;
+      onAddCard({ sentence: `${item.adverb} ${item.verb}`, imageUrl: item.imageUrl });
     }
     setSelected('');
   };
@@ -99,7 +88,7 @@ export default function AdverbBuilder({ onAddCard }: Props) {
                 : 'bg-muted text-muted-foreground hover:bg-primary/10 hover:text-primary'
               }`}
           >
-            🔁 쌍으로 추가
+            🔁 그룹 선택
           </button>
         </div>
         <select
@@ -108,30 +97,22 @@ export default function AdverbBuilder({ onAddCard }: Props) {
           className="w-full rounded-2xl border-2 border-primary/30 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40"
         >
           <option value="">선택하세요</option>
-          {Object.entries(groupedPairs).map(([category, pairs]) => (
+          {Object.entries(groupedByCategory).map(([category, groups]) => (
             <optgroup key={category} label={`── ${category} ──`}>
               {pairMode
-                ? pairs.map(pair => (
-                    <option key={`pair:${pair.id}`} value={`pair:${pair.id}`}>
-                      {pair.leftAdverb} ↔ {pair.rightAdverb} {pair.verb}
+                ? groups.map(g => (
+                    <option key={`group:${g.id}`} value={`group:${g.id}`}>
+                      {g.items.map(i => i.adverb).join(' / ')}
                     </option>
                   ))
-                : pairs.map(pair => (
-                    <>
-                      <option key={`pair:${pair.id}:left`} value={`pair:${pair.id}:left`}>
-                        {pair.leftAdverb} {pair.verb}
+                : groups.flatMap(g =>
+                    g.items.map((item, idx) => (
+                      <option key={`item:${g.id}:${idx}`} value={`item:${g.id}:${idx}`}>
+                        {item.adverb} {item.verb}
                       </option>
-                      <option key={`pair:${pair.id}:right`} value={`pair:${pair.id}:right`}>
-                        {pair.rightAdverb} {pair.verb}
-                      </option>
-                    </>
-                  ))
+                    ))
+                  )
               }
-              {adverbSingles.filter(s => s.category === category).map(s => (
-                <option key={`single:${s.id}`} value={`single:${s.id}`}>
-                  {s.adverb} {s.verb}
-                </option>
-              ))}
             </optgroup>
           ))}
         </select>
@@ -143,7 +124,7 @@ export default function AdverbBuilder({ onAddCard }: Props) {
         className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy"
       >
         <Plus className="w-6 h-6" />
-        {pairMode ? `쌍으로 추가하기! (${pairAddCount}장)` : '카드 추가하기!'}
+        {pairMode && addCount > 1 ? `그룹으로 추가하기! (${addCount}장)` : '카드 추가하기!'}
       </button>
     </div>
   );
