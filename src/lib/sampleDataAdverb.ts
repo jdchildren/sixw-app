@@ -41,6 +41,14 @@ import adverbTimeEarly      from '@/assets/adverb-time-early.png';
 import adverbTimeLate       from '@/assets/adverb-time-late.png';
 import adverbTempWarm       from '@/assets/adverb-temp-warm.png';
 import adverbTempCold       from '@/assets/adverb-temp-cold.png';
+import adverbPostureStraight from '@/assets/adverb-posture-straight.png';
+import adverbPostureSlouch  from '@/assets/adverb-posture-slouch.png';
+import adverbPostureCompare from '@/assets/adverb-posture-compare.png';
+import adverbSoundQuiet     from '@/assets/adverb-sound-quiet.png';
+import adverbSoundLoud      from '@/assets/adverb-sound-loud.png';
+import adverbSoundCompare   from '@/assets/adverb-sound-compare.png';
+import adverbCareCareful    from '@/assets/adverb-care-careful.png';
+import adverbCareSloppy     from '@/assets/adverb-care-sloppy.png';
 
 export interface AdverbItem {
   adverb: string;
@@ -133,19 +141,19 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '차갑게',  verb: '식혀요', imageUrl: adverbTempCold },
   ]},
   { id: 'posture',  category: '태도', items: [
-    { adverb: '바르게',     verb: '앉아요' },
-    { adverb: '삐딱하게',   verb: '앉아요' },
-  ]},
+    { adverb: '바르게',     verb: '앉아요', imageUrl: adverbPostureStraight },
+    { adverb: '삐딱하게',   verb: '앉아요', imageUrl: adverbPostureSlouch },
+  ], groupCard: { label: '바르게 / 삐딱하게 앉아요', imageUrl: adverbPostureCompare }},
   { id: 'emotion',  category: '감정', items: [
     { adverb: '신나게',     verb: '말해요' },
     { adverb: '시무룩하게', verb: '말해요' },
   ]},
   { id: 'sound',    category: '소리', items: [
-    { adverb: '조용하게',   verb: '놀아요' },
-    { adverb: '시끄럽게',   verb: '놀아요' },
-  ]},
+    { adverb: '조용하게',   verb: '놀아요', imageUrl: adverbSoundQuiet },
+    { adverb: '시끄럽게',   verb: '놀아요', imageUrl: adverbSoundLoud },
+  ], groupCard: { label: '조용하게 / 시끄럽게 놀아요', imageUrl: adverbSoundCompare }},
   { id: 'care',     category: '정성', items: [
-    { adverb: '꼼꼼히',     verb: '해요' },
-    { adverb: '대충',       verb: '해요' },
+    { adverb: '꼼꼼히',     verb: '해요', imageUrl: adverbCareCareful },
+    { adverb: '대충',       verb: '해요', imageUrl: adverbCareSloppy },
   ]},
 ];
