@@ -105,29 +105,28 @@ export default function AdverbBuilder({ onAddCard }: Props) {
           className="w-full rounded-2xl border-2 border-primary/30 bg-card px-4 py-3 text-base font-medium focus:outline-none focus:ring-3 focus:ring-primary/30 appearance-none cursor-pointer transition-all hover:border-primary/40"
         >
           <option value="">선택하세요</option>
-          {Object.entries(groupedByCategory).map(([category, groups]) => (
-            <optgroup key={category} label={`── ${category} ──`}>
-              {pairMode
-                ? groups.map(g => (
-                    <option key={`group:${g.id}`} value={`group:${g.id}`}>
-                      {g.items.map(i => i.adverb).join(' / ')}
+          {Object.entries(groupedByCategory).map(([category, groups]) => [
+            <option key={`sep-${category}`} disabled>── {category} ──</option>,
+            ...(pairMode
+              ? groups.map(g => (
+                  <option key={`group:${g.id}`} value={`group:${g.id}`}>
+                    {g.items.map(i => i.adverb).join(' / ')}
+                  </option>
+                ))
+              : groups.flatMap(g => [
+                  ...g.items.map((item, idx) => (
+                    <option key={`item:${g.id}:${idx}`} value={`item:${g.id}:${idx}`}>
+                      {item.adverb} {item.verb}
                     </option>
-                  ))
-                : groups.flatMap(g => [
-                    ...g.items.map((item, idx) => (
-                      <option key={`item:${g.id}:${idx}`} value={`item:${g.id}:${idx}`}>
-                        {item.adverb} {item.verb}
-                      </option>
-                    )),
-                    ...(g.groupCard ? [
-                      <option key={`groupcard:${g.id}`} value={`groupcard:${g.id}`}>
-                        {g.groupCard.label}
-                      </option>
-                    ] : []),
-                  ])
-              }
-            </optgroup>
-          ))}
+                  )),
+                  ...(g.groupCard ? [
+                    <option key={`groupcard:${g.id}`} value={`groupcard:${g.id}`}>
+                      {g.groupCard.label}
+                    </option>
+                  ] : []),
+                ])
+            ),
+          ])}
         </select>
       </div>
 
