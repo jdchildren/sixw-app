@@ -141,7 +141,7 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '시무룩하게', verb: '말해요' },
   ]},
   { id: 'sound',    category: '소리', items: [
-    { adverb: '조용히',     verb: '놀아요' },
+    { adverb: '조용하게',   verb: '놀아요' },
     { adverb: '시끄럽게',   verb: '놀아요' },
   ]},
   { id: 'care',     category: '정성', items: [
