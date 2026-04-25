@@ -35,9 +35,9 @@ function chunkArray<T>(arr: T[], size: number): T[][] {
 type GridLayout = { cols: number; rows: number; perPage: number; fontSize: number; label: string; landscape: boolean };
 
 const LAYOUTS: GridLayout[] = [
-  { cols: 2, rows: 2, perPage: 4,  fontSize: 24, label: '2×2 (4장)',  landscape: false },
-  { cols: 3, rows: 3, perPage: 9,  fontSize: 20, label: '3×3 (9장)',  landscape: false },
-  { cols: 4, rows: 2, perPage: 8,  fontSize: 14, label: '4×2 (8장)',  landscape: true  },
+  { cols: 2, rows: 2, perPage: 4,  fontSize: 22, label: '2×2 (4장)',  landscape: false },
+  { cols: 3, rows: 3, perPage: 9,  fontSize: 18, label: '3×3 (9장)',  landscape: false },
+  { cols: 4, rows: 2, perPage: 8,  fontSize: 13, label: '4×2 (8장)',  landscape: true  },
 ];
 
 async function renderPageToCanvas(pageCards: ParticleCard[], layout: GridLayout): Promise<HTMLCanvasElement> {

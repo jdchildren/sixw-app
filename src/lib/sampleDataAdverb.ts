@@ -83,8 +83,8 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '가까이',  verb: '서요' },
   ]},
   { id: 'height',   category: '높이', items: [
-    { adverb: '높이',    verb: '점프해요' },
-    { adverb: '낮게',    verb: '앉아요' },
+    { adverb: '높이',    verb: '던져요' },
+    { adverb: '낮게',    verb: '던져요' },
   ]},
   { id: 'full',     category: '상태', items: [
     { adverb: '가득',    verb: '담아요' },
