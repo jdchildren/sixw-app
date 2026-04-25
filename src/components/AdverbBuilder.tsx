@@ -29,6 +29,16 @@ export default function AdverbBuilder({ onAddCard }: Props) {
   const [selected, setSelected] = useState('');
   const [pairMode, setPairMode] = useState(false);
 
+  // 쌍 모드에서 선택된 pair의 총 추가 카드 수 계산
+  const pairAddCount = (() => {
+    if (!selected || !pairMode) return 2;
+    const { type, id } = parseValue(selected);
+    if (type === 'single') return 1;
+    const pair = adverbPairs.find(p => p.id === id);
+    if (!pair) return 2;
+    return 2 + adverbSingles.filter(s => s.category === pair.category).length;
+  })();
+
   const handleAdd = () => {
     if (!selected) return;
     const { type, id, side } = parseValue(selected);
@@ -43,6 +53,10 @@ export default function AdverbBuilder({ onAddCard }: Props) {
       if (pairMode) {
         onAddCard({ sentence: `${pair.leftAdverb} ${pair.verb}`, imageUrl: pair.leftImageUrl });
         onAddCard({ sentence: `${pair.rightAdverb} ${pair.verb}`, imageUrl: pair.rightImageUrl });
+        // 같은 카테고리의 단독 부사도 함께 추가
+        adverbSingles
+          .filter(s => s.category === pair.category)
+          .forEach(s => onAddCard({ sentence: `${s.adverb} ${s.verb}`, imageUrl: s.imageUrl }));
       } else {
         const adverb = side === 'left' ? pair.leftAdverb : pair.rightAdverb;
         const imageUrl = side === 'left' ? pair.leftImageUrl : pair.rightImageUrl;
@@ -129,7 +143,7 @@ export default function AdverbBuilder({ onAddCard }: Props) {
         className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy"
       >
         <Plus className="w-6 h-6" />
-        {pairMode ? '쌍으로 추가하기! (2장)' : '카드 추가하기!'}
+        {pairMode ? `쌍으로 추가하기! (${pairAddCount}장)` : '카드 추가하기!'}
       </button>
     </div>
   );
