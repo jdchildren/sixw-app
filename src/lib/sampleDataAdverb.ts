@@ -7,7 +7,13 @@ import adverbAmountLittle from '@/assets/adverb-amount-little.png';
 import adverbAmountCompare from '@/assets/adverb-amount-compare.png';
 import adverbSizeBig      from '@/assets/adverb-size-big.png';
 import adverbSizeSmall    from '@/assets/adverb-size-small.png';
-import adverbSizeCompare  from '@/assets/adverb-size-compare.png';
+import adverbSizeCompare   from '@/assets/adverb-size-compare.png';
+import adverbForceGentle  from '@/assets/adverb-force-gentle.png';
+import adverbForceStrong  from '@/assets/adverb-force-strong.png';
+import adverbForceCompare from '@/assets/adverb-force-compare.png';
+import adverbGripTight    from '@/assets/adverb-grip-tight.png';
+import adverbGripLight    from '@/assets/adverb-grip-light.png';
+import adverbGripCompare  from '@/assets/adverb-grip-compare.png';
 
 export interface AdverbItem {
   adverb: string;
@@ -48,13 +54,13 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '작게',   verb: '말해요', imageUrl: adverbSizeSmall },
   ], groupCard: { label: '크게 / 작게 말해요', imageUrl: adverbSizeCompare }},
   { id: 'force1',   category: '힘',   items: [
-    { adverb: '살살',    verb: '공을 던져요' },
-    { adverb: '세게',    verb: '공을 던져요' },
-  ], groupCard: { label: '살살 / 세게 공을 차요' }},
+    { adverb: '살살',    verb: '공을 던져요', imageUrl: adverbForceGentle },
+    { adverb: '세게',    verb: '공을 던져요', imageUrl: adverbForceStrong },
+  ], groupCard: { label: '살살 / 세게 공을 차요', imageUrl: adverbForceCompare }},
   { id: 'force2',   category: '힘',   items: [
-    { adverb: '꽉',      verb: '잡아요' },
-    { adverb: '살짝',    verb: '잡아요' },
-  ]},
+    { adverb: '꽉',      verb: '잡아요', imageUrl: adverbGripTight },
+    { adverb: '살짝',    verb: '잡아요', imageUrl: adverbGripLight },
+  ], groupCard: { label: '꽉 / 살짝 잡아요', imageUrl: adverbGripCompare }},
   { id: 'together', category: '함께', items: [
     { adverb: '함께',    verb: '놀아요' },
     { adverb: '혼자',    verb: '놀아요' },
