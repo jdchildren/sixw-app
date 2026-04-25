@@ -106,7 +106,7 @@ const cardTypes: Array<{
   {
     path: '/adverb',
     title: '동사를 꾸며주는 말',
-    description: '부사, 형용사의 부사형, 명사와 조사의 결합어 등 움직임을 자세히 설명해 주는 꾸밈말 — 빨리 달려요 ↔ 천천히 달려요',
+    description: '부사, 형용사의 부사형, 명사와 조사의 결합어 등 움직임을 자세히 설명해 주는 꾸밈말 — 빨리, 천천히',
     example: '',
     color: 'bg-primary',
     emoji: '💨',
