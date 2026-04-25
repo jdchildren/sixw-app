@@ -1,3 +1,14 @@
+import adverbSpeedFast    from '@/assets/adverb-speed-fast.png';
+import adverbSpeedSlow    from '@/assets/adverb-speed-slow.png';
+import adverbSpeedCompare from '@/assets/adverb-speed-compare.png';
+import adverbAmountMany   from '@/assets/adverb-amount-many.png';
+import adverbAmountMod    from '@/assets/adverb-amount-moderate.png';
+import adverbAmountLittle from '@/assets/adverb-amount-little.png';
+import adverbAmountCompare from '@/assets/adverb-amount-compare.png';
+import adverbSizeBig      from '@/assets/adverb-size-big.png';
+import adverbSizeSmall    from '@/assets/adverb-size-small.png';
+import adverbSizeCompare  from '@/assets/adverb-size-compare.png';
+
 export interface AdverbItem {
   adverb: string;
   verb: string;
@@ -24,18 +35,18 @@ export interface AdverbCard {
 
 export const adverbGroups: AdverbGroup[] = [
   { id: 'speed',    category: '속도', items: [
-    { adverb: '빨리',   verb: '가요' },
-    { adverb: '천천히', verb: '가요' },
-  ], groupCard: { label: '빨리 / 천천히 가요' }},
+    { adverb: '빨리',   verb: '가요',   imageUrl: adverbSpeedFast },
+    { adverb: '천천히', verb: '가요',   imageUrl: adverbSpeedSlow },
+  ], groupCard: { label: '빨리 / 천천히 가요', imageUrl: adverbSpeedCompare }},
   { id: 'amount',   category: '양',   items: [
-    { adverb: '많이',    verb: '먹어요' },
-    { adverb: '적당히',  verb: '먹어요' },
-    { adverb: '조금',    verb: '먹어요' },
-  ]},
+    { adverb: '많이',   verb: '먹어요', imageUrl: adverbAmountMany },
+    { adverb: '적당히', verb: '먹어요', imageUrl: adverbAmountMod },
+    { adverb: '조금',   verb: '먹어요', imageUrl: adverbAmountLittle },
+  ], groupCard: { label: '많이 / 조금 먹어요', imageUrl: adverbAmountCompare }},
   { id: 'size',     category: '크기', items: [
-    { adverb: '크게',    verb: '말해요' },
-    { adverb: '작게',    verb: '말해요' },
-  ]},
+    { adverb: '크게',   verb: '말해요', imageUrl: adverbSizeBig },
+    { adverb: '작게',   verb: '말해요', imageUrl: adverbSizeSmall },
+  ], groupCard: { label: '크게 / 작게 말해요', imageUrl: adverbSizeCompare }},
   { id: 'force1',   category: '힘',   items: [
     { adverb: '살살',    verb: '안아요' },
     { adverb: '힘껏',    verb: '안아요' },
