@@ -19,10 +19,10 @@ const groupedByCategory = adverbGroups.reduce<Record<string, typeof adverbGroups
   return acc;
 }, {});
 
-// 선택값 형식: "group:groupId" (pair mode) | "item:groupId:itemIdx" (single mode)
+// 선택값 형식: "group:groupId" | "item:groupId:itemIdx" | "groupcard:groupId"
 function parseValue(val: string) {
   const parts = val.split(':');
-  return { type: parts[0] as 'group' | 'item', groupId: parts[1], itemIdx: Number(parts[2] ?? 0) };
+  return { type: parts[0] as 'group' | 'item' | 'groupcard', groupId: parts[1], itemIdx: Number(parts[2] ?? 0) };
 }
 
 export default function AdverbBuilder({ onAddCard }: Props) {
@@ -45,7 +45,10 @@ export default function AdverbBuilder({ onAddCard }: Props) {
     const group = adverbGroups.find(g => g.id === groupId);
     if (!group) return;
 
-    if (type === 'group' && pairMode) {
+    if (type === 'groupcard') {
+      if (!group.groupCard) return;
+      onAddCard({ sentence: group.groupCard.label, imageUrl: group.groupCard.imageUrl });
+    } else if (type === 'group' && pairMode) {
       group.items.forEach(item =>
         onAddCard({ sentence: `${item.adverb} ${item.verb}`, imageUrl: item.imageUrl })
       );
@@ -110,13 +113,18 @@ export default function AdverbBuilder({ onAddCard }: Props) {
                       {g.items.map(i => i.adverb).join(' / ')}
                     </option>
                   ))
-                : groups.flatMap(g =>
-                    g.items.map((item, idx) => (
+                : groups.flatMap(g => [
+                    ...g.items.map((item, idx) => (
                       <option key={`item:${g.id}:${idx}`} value={`item:${g.id}:${idx}`}>
                         {item.adverb} {item.verb}
                       </option>
-                    ))
-                  )
+                    )),
+                    ...(g.groupCard ? [
+                      <option key={`groupcard:${g.id}`} value={`groupcard:${g.id}`}>
+                        {g.groupCard.label}
+                      </option>
+                    ] : []),
+                  ])
               }
             </optgroup>
           ))}
