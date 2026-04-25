@@ -93,6 +93,10 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '깨끗하게', verb: '치워요' },
     { adverb: '더럽게',  verb: '놀아요' },
   ]},
+  { id: 'length',   category: '상태', items: [
+    { adverb: '길게',    verb: '만들어요' },
+    { adverb: '짧게',    verb: '만들어요' },
+  ]},
   { id: 'time',     category: '시간', items: [
     { adverb: '일찍',    verb: '일어나요' },
     { adverb: '늦게',    verb: '일어나요' },
