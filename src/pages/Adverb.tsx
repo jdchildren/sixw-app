@@ -1,26 +1,27 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Home, ChevronDown } from 'lucide-react';
+import { Home } from 'lucide-react';
 import AdverbBuilder, { AdverbCard } from '@/components/AdverbBuilder';
 import AdverbCardCollection from '@/components/AdverbCardCollection';
 
 export default function Adverb() {
   const navigate = useNavigate();
   const [cards, setCards] = useState<AdverbCard[]>([]);
-  const [showScrollHint, setShowScrollHint] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [canScroll, setCanScroll] = useState(false);
 
   useEffect(() => {
-    const check = () => {
-      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 40;
-      const canScroll = document.body.scrollHeight > window.innerHeight + 80;
-      setShowScrollHint(canScroll && !atBottom);
+    const update = () => {
+      const scrollable = document.body.scrollHeight - window.innerHeight;
+      setCanScroll(scrollable > 80);
+      setScrollProgress(scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0);
     };
-    check();
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check, { passive: true });
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
     return () => {
-      window.removeEventListener('scroll', check);
-      window.removeEventListener('resize', check);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
     };
   }, [cards]);
 
@@ -64,15 +65,14 @@ export default function Adverb() {
         * 본 페이지에 사용된 이미지는 AI를 활용하여 제작되었습니다.
       </footer>
 
-      {/* 스크롤 힌트 */}
-      {showScrollHint && (
-        <button
-          onClick={() => window.scrollBy({ top: 300, behavior: 'smooth' })}
-          className="fixed bottom-6 right-6 w-10 h-10 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center animate-bounce z-50 opacity-80 hover:opacity-100 transition-opacity"
-          aria-label="아래로 스크롤"
-        >
-          <ChevronDown className="w-5 h-5" />
-        </button>
+      {/* 스크롤 프로그레스 바 */}
+      {canScroll && (
+        <div className="fixed right-2 top-1/2 -translate-y-1/2 h-40 w-1.5 rounded-full bg-muted/40 z-50">
+          <div
+            className="w-full rounded-full bg-primary/50 transition-all duration-75"
+            style={{ height: `${scrollProgress * 100}%` }}
+          />
+        </div>
       )}
     </div>
   );
