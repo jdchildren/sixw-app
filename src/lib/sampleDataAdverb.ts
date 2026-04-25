@@ -48,17 +48,18 @@ export const adverbGroups: AdverbGroup[] = [
     { adverb: '함께',    verb: '놀아요' },
     { adverb: '혼자',    verb: '놀아요' },
   ]},
-  { id: 'dir1',     category: '방향', items: [
-    { adverb: '앞으로',  verb: '가요' },
-    { adverb: '뒤로',    verb: '가요' },
-  ]},
-  { id: 'dir2',     category: '방향', items: [
-    { adverb: '위로',    verb: '올라가요' },
-    { adverb: '아래로',  verb: '내려가요' },
-  ]},
-  { id: 'dir3',     category: '방향', items: [
+  { id: 'route',    category: '경로', items: [
     { adverb: '바로',    verb: '가요' },
     { adverb: '돌아서',  verb: '가요' },
+  ]},
+  { id: 'method',   category: '방법', items: [
+    { adverb: '바르게',  verb: '걸어요' },
+    { adverb: '거꾸로',  verb: '걸어요' },
+  ]},
+  { id: 'freq',     category: '빈도', items: [
+    { adverb: '항상',    verb: '운동해요' },
+    { adverb: '자주',    verb: '운동해요' },
+    { adverb: '가끔',    verb: '운동해요' },
   ]},
   { id: 'dist',     category: '거리', items: [
     { adverb: '멀리',    verb: '서요' },
