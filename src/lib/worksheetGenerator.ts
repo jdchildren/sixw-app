@@ -31,6 +31,7 @@ export interface WorksheetSentence {
   fullSentence: string;
   parts: SentencePart[];
   imageUrl?: string;
+  multipleActors?: boolean; // true when image contains 2+ animal characters
 }
 
 export interface WorksheetProblem {
@@ -38,10 +39,128 @@ export interface WorksheetProblem {
   num: number;
   type: ProblemType;
   item: WorksheetSentence;
+  // fill-blank (particle/connector blanking)
+  fillBlankDisplay?: string;    // e.g. "토끼( ) 사과( ) 먹어요"
+  fillBlankAnswers?: string[];  // e.g. ["가", "를"]
+  // multiple-choice
   blankPartIndex?: number;
   choices?: string[];
   correctChoiceIndex?: number;
+  // 6W
   questions?: { q: string; a: string }[];
+}
+
+// ─── Fill-blank: particle / connector blanking ───────────────────────────────
+
+function getFillBlank(item: WorksheetSentence): { display: string; answers: string[] } {
+  const { parts, deckId } = item;
+
+  // Helper: strip N chars from end
+  const strip = (text: string, n: number) => ({
+    base: text.slice(0, -n),
+    particle: text.slice(-n),
+  });
+
+  // Helper: detect place particle length (에서=2, 에=1)
+  const placeParticleLen = (text: string) =>
+    text.endsWith('에서') || text.endsWith('에서') ? 2 : 1;
+
+  // Helper: detect person particle (이랑=2, 에게=2, 랑=1)
+  const personParticleLen = (text: string) => {
+    if (text.endsWith('이랑') || text.endsWith('에게')) return 2;
+    return 1; // 랑
+  };
+
+  switch (deckId) {
+    case 'three-word':
+    case 'cause-effect': {
+      const subj = strip(parts[0].text, 1);
+      const obj  = strip(parts[1].text, 1);
+      const verb = parts[2].text;
+      return {
+        display: `${subj.base}( ) ${obj.base}( ) ${verb}`,
+        answers: [subj.particle, obj.particle],
+      };
+    }
+    case 'three-word-person': {
+      const subj   = strip(parts[0].text, 1);
+      const pLen   = personParticleLen(parts[1].text);
+      const person = strip(parts[1].text, pLen);
+      const verb   = parts[2].text;
+      return {
+        display: `${subj.base}( ) ${person.base}( ) ${verb}`,
+        answers: [subj.particle, person.particle],
+      };
+    }
+    case 'reason': {
+      // blank "느라" (last 2 chars of reason)
+      const subj   = parts[0].text;
+      const reason = strip(parts[1].text, 2);
+      const result = parts[2].text;
+      return {
+        display: `${subj} ${reason.base}( ) ${result}`,
+        answers: [reason.particle],
+      };
+    }
+    case 'conditional': {
+      // blank "면" (last 1 char of condition)
+      const cond   = strip(parts[0].text, 1);
+      const action = parts[1].text;
+      return {
+        display: `${cond.base}( ) ${action}`,
+        answers: [cond.particle],
+      };
+    }
+    case 'simultaneous': {
+      // blank "면서" (last 2 chars of while word)
+      const w      = strip(parts[0].text, 2);
+      const action = parts[1].text;
+      return {
+        display: `${w.base}( ) ${action}`,
+        answers: [w.particle],
+      };
+    }
+    case 'place': {
+      const subj  = parts[0].text;
+      const pLen  = placeParticleLen(parts[1].text);
+      const place = strip(parts[1].text, pLen);
+      const verb  = parts[2].text;
+      return {
+        display: `${subj} ${place.base}( ) ${verb}`,
+        answers: [place.particle],
+      };
+    }
+    case 'purpose': {
+      // blank "려고" (last 2 chars of purpose)
+      const subj    = parts[0].text;
+      const purpose = strip(parts[1].text, 2);
+      const action  = parts[2].text;
+      return {
+        display: `${subj} ${purpose.base}( ) ${action}`,
+        answers: [purpose.particle],
+      };
+    }
+    case 'particle': {
+      // parts: [subject base, particle, action]
+      const subj     = parts[0].text;
+      const particle = parts[1].text;
+      const action   = parts[2].text;
+      return {
+        display: `${subj}( ) ${action}`,
+        answers: [particle],
+      };
+    }
+    case 'adverb': {
+      // blank the whole adverb
+      const verb = parts[1].text;
+      return {
+        display: `( ) ${verb}`,
+        answers: [parts[0].text],
+      };
+    }
+    default:
+      return { display: item.fullSentence, answers: [] };
+  }
 }
 
 export const DECK_INFO: Record<DeckId, { name: string; emoji: string; premium: boolean }> = {
@@ -110,6 +229,7 @@ function extractThreeWordPerson(): WorksheetSentence[] {
         { text: verb.text,    role: 'verb'    },
       ],
       imageUrl: link.imageUrl,
+      multipleActors: true, // always two animal characters in image
     };
   });
 }
@@ -416,22 +536,25 @@ function getBlankableIndices(item: WorksheetSentence): number[] {
 // ─── Problem generator ───────────────────────────────────────────────────────
 
 export function generateProblems(
-  count: number,
-  types: ProblemType[],
+  totalCount: number,
+  typeDist: { type: ProblemType; count: number }[],
   deckIds: DeckId[],
 ): WorksheetProblem[] {
   const all = getAllSentences();
   const pool = shuffle(all.filter(s => deckIds.includes(s.deckId)));
 
-  if (pool.length === 0) return [];
+  if (pool.length === 0 || typeDist.length === 0) return [];
+
+  // Build page pattern e.g. [fill-blank, fill-blank, 6w, 6w]
+  const pagePattern: ProblemType[] = typeDist.flatMap(d => Array(Math.max(1, d.count)).fill(d.type));
 
   const problems: WorksheetProblem[] = [];
-  let typeIdx = 0;
+  let poolIdx = 0;
 
-  for (let i = 0; i < count; i++) {
-    const item = pool[i % pool.length];
-    const type = types[typeIdx % types.length];
-    typeIdx++;
+  for (let i = 0; i < totalCount; i++) {
+    const type = pagePattern[i % pagePattern.length];
+    const item = pool[poolIdx % pool.length];
+    poolIdx++;
 
     const problem: WorksheetProblem = {
       id: crypto.randomUUID(),
@@ -440,31 +563,37 @@ export function generateProblems(
       item,
     };
 
-    if (type === 'fill-blank' || type === 'multiple-choice') {
+    if (type === 'fill-blank') {
+      const blankable = getBlankableIndices(item);
+      if (blankable.length > 0) {
+        problem.blankPartIndex = blankable[0];
+        const fb = getFillBlank(item);
+        problem.fillBlankDisplay = fb.display;
+        problem.fillBlankAnswers = fb.answers;
+      } else {
+        problem.type = 'write';
+      }
+    } else if (type === 'multiple-choice') {
       const blankable = getBlankableIndices(item);
       if (blankable.length > 0) {
         const blankIdx = blankable[Math.floor(Math.random() * blankable.length)];
         problem.blankPartIndex = blankIdx;
-
-        if (type === 'multiple-choice') {
-          const correct = item.parts[blankIdx].text;
-          const distractors = getDistractors(item, blankIdx, all);
-          if (distractors.length < 3) {
-            // fallback to fill-blank if not enough distractors
-            problem.type = 'fill-blank';
-          } else {
-            const choicesRaw = shuffle([correct, ...distractors.slice(0, 3)]);
-            problem.choices = choicesRaw;
-            problem.correctChoiceIndex = choicesRaw.indexOf(correct);
-          }
+        const correct = item.parts[blankIdx].text;
+        const distractors = getDistractors(item, blankIdx, all);
+        if (distractors.length < 3) {
+          problem.type = 'fill-blank';
+          const fb = getFillBlank(item);
+          problem.fillBlankDisplay = fb.display;
+          problem.fillBlankAnswers = fb.answers;
+        } else {
+          const choicesRaw = shuffle([correct, ...distractors.slice(0, 3)]);
+          problem.choices = choicesRaw;
+          problem.correctChoiceIndex = choicesRaw.indexOf(correct);
         }
       } else {
-        // fallback: single-part items → write type
         problem.type = 'write';
       }
-    }
-
-    if (type === '6w') {
+    } else if (type === '6w') {
       problem.questions = generate6WQuestions(item);
     }
 

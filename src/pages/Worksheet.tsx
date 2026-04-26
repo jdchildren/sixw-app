@@ -1,22 +1,27 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Home, RefreshCw, FileText, Loader2 } from 'lucide-react';
+import { Home, RefreshCw, FileText, Loader2, X } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
-import {
-  DeckId, ProblemType, WorksheetProblem,
-  DECK_INFO, generateProblems, renderWithBlank,
-} from '@/lib/worksheetGenerator';
+import { SixWType, SixWProblem, generateSixWProblems } from '@/lib/sixWGenerator';
 
-const ALL_DECK_IDS = Object.keys(DECK_INFO) as DeckId[];
-const PROBLEM_TYPES: { id: ProblemType; label: string; desc: string }[] = [
-  { id: 'fill-blank',      label: '빈칸 채우기',    desc: '문장의 일부를 ___ 로 가려요' },
-  { id: 'copy',            label: '문장 따라쓰기',   desc: '문장을 보고 따라 써요' },
-  { id: 'write',           label: '문장 전체 쓰기',  desc: '그림을 보고 문장을 써요' },
-  { id: 'multiple-choice', label: '객관식',          desc: '4개 중에 맞는 답을 골라요' },
-  { id: '6w',              label: '6하원칙 질문',    desc: '누가/무엇을/왜/어디서 물어봐요' },
+const SIX_W_TYPES: { id: SixWType; label: string; emoji: string }[] = [
+  { id: '누가',   label: '누가',   emoji: '🙋' },
+  { id: '무엇',   label: '무엇',   emoji: '🎁' },
+  { id: '어디서',  label: '어디서',  emoji: '📍' },
+  { id: '언제',   label: '언제',   emoji: '⏰' },
+  { id: '왜',    label: '왜',    emoji: '💭' },
+  { id: '어떻게',  label: '어떻게',  emoji: '🎯' },
 ];
-const PER_PAGE_OPTIONS = [4, 6, 8] as const;
+
+const W_STYLE: Record<SixWType, { bg: string; text: string; border: string }> = {
+  '누가':   { bg: 'bg-blue-50',   text: 'text-blue-700',   border: 'border-blue-200' },
+  '무엇':   { bg: 'bg-teal-50',   text: 'text-teal-700',   border: 'border-teal-200' },
+  '어디서':  { bg: 'bg-green-50',  text: 'text-green-700',  border: 'border-green-200' },
+  '언제':   { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
+  '왜':    { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
+  '어떻게':  { bg: 'bg-pink-50',   text: 'text-pink-700',   border: 'border-pink-200' },
+};
 
 function numberCircle(n: number) {
   const circles = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩',
@@ -24,92 +29,57 @@ function numberCircle(n: number) {
   return circles[n - 1] ?? `${n}.`;
 }
 
-function ProblemCard({ problem, small }: { problem: WorksheetProblem; small?: boolean }) {
-  const { type, item, blankPartIndex, choices, questions } = problem;
-  const fs = small ? 'text-xs' : 'text-sm';
-  const imgH = small ? 'h-20' : 'h-28';
+// ─── Problem Card (preview) ──────────────────────────────────────────────────
 
-  const renderContent = () => {
-    switch (type) {
-      case 'fill-blank':
-        return (
-          <div className={`${fs} font-bold text-center mt-1 leading-relaxed`}>
-            {blankPartIndex !== undefined
-              ? renderWithBlank(item.parts, blankPartIndex)
-              : item.fullSentence}
-            <div className="mt-2 border-b border-gray-400 w-full" />
-          </div>
-        );
+function ProblemCard({ problem, onDelete, perPage }: {
+  problem: SixWProblem;
+  onDelete?: () => void;
+  perPage: 4 | 6;
+}) {
+  const qSize   = perPage === 4 ? 'text-xl'  : 'text-lg';
+  const ansSize = perPage === 4 ? 'text-sm'  : 'text-xs';
 
-      case 'copy':
-        return (
-          <div className="w-full mt-1">
-            <p className={`${fs} font-bold text-center text-gray-300 leading-relaxed`}>{item.fullSentence}</p>
-            <div className="mt-1 space-y-1">
-              <div className="border-b border-dashed border-gray-300 h-5" />
-            </div>
-          </div>
-        );
-
-      case 'write':
-        return (
-          <div className="w-full mt-1 space-y-1">
-            <div className="border-b border-dashed border-gray-300 h-5" />
-            <div className="border-b border-dashed border-gray-300 h-5" />
-          </div>
-        );
-
-      case 'multiple-choice':
-        return (
-          <div className="w-full mt-1">
-            <p className={`${fs} font-bold text-center leading-relaxed mb-1`}>
-              {blankPartIndex !== undefined
-                ? renderWithBlank(item.parts, blankPartIndex)
-                : item.fullSentence}
-            </p>
-            <div className="grid grid-cols-2 gap-0.5">
-              {(choices ?? []).map((c, i) => (
-                <div key={i} className={`${fs} border rounded px-1 py-0.5 text-center`}>
-                  {['①','②','③','④'][i]} {c}
-                </div>
-              ))}
-            </div>
-          </div>
-        );
-
-      case '6w':
-        return (
-          <div className="w-full mt-1 space-y-0.5">
-            {(questions ?? []).map((q, i) => (
-              <div key={i} className="flex items-center gap-1">
-                <span className={`${fs} font-bold text-primary whitespace-nowrap`}>{q.q}</span>
-                <div className="flex-1 border-b border-dashed border-gray-300" />
-              </div>
-            ))}
-          </div>
-        );
-    }
-  };
+  const imgPct = perPage === 4 ? '62%' : problem.wType === '어디서' ? '70%' : problem.wType === '언제' ? '80%' : problem.wType === '어떻게' ? '80%' : '90%';
 
   return (
-    <div className="border-2 border-gray-200 rounded-xl p-2 flex flex-col items-center bg-white h-full">
-      <div className="flex items-center gap-1 w-full mb-1">
-        <span className="text-base font-bold text-primary">{numberCircle(problem.num)}</span>
-        <span className="text-xs text-muted-foreground">{item.deckName}</span>
-      </div>
-      {item.imageUrl ? (
-        <img src={item.imageUrl} alt="" className={`${imgH} w-auto object-contain rounded-lg`} />
-      ) : (
-        <div className={`${imgH} w-full rounded-lg bg-muted/30 flex items-center justify-center`}>
-          <span className="text-2xl">🖼️</span>
-        </div>
+    <div className="relative border border-gray-200 rounded-lg p-2.5 flex flex-col justify-between bg-white h-full group">
+      {onDelete && (
+        <button
+          onClick={onDelete}
+          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white border-2 border-red-300 hover:bg-red-500 hover:border-red-500 hover:text-white text-red-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-10 shadow"
+          title="문제 삭제"
+        >
+          <X className="w-4 h-4" />
+        </button>
       )}
-      {renderContent()}
+
+      {/* Number + Question */}
+      <div className="flex items-start gap-1.5 w-full flex-shrink-0">
+        <span className={`${qSize} font-bold text-primary flex-shrink-0 leading-snug`}>{numberCircle(problem.num)}</span>
+        <span className={`${qSize} font-bold text-gray-800 leading-snug`}>{problem.question}</span>
+      </div>
+
+      {/* Image — fixed % of card height, centred */}
+      <div className="w-full flex-shrink-0 flex items-center justify-center" style={{ height: imgPct }}>
+        {problem.imageUrl ? (
+          <img src={problem.imageUrl} alt="" className="max-h-full max-w-full object-contain rounded" />
+        ) : (
+          <div className="w-full h-full rounded bg-muted/30 flex items-center justify-center">
+            <span className="text-2xl">🖼️</span>
+          </div>
+        )}
+      </div>
+
+      {/* Answer line */}
+      <div className="flex-shrink-0 px-1">
+        <p className={`${ansSize} text-gray-400 mb-1`}>답:</p>
+        <div className="border-b-2 border-gray-400 w-full" />
+      </div>
     </div>
   );
 }
 
-// ─── Print-ready DOM renderer ────────────────────────────────────────────────
+// ─── Canvas renderer (PDF) ───────────────────────────────────────────────────
 
 async function toDataURL(src: string): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -126,24 +96,32 @@ async function toDataURL(src: string): Promise<string> {
   });
 }
 
-async function renderPageToCanvas(
-  problems: WorksheetProblem[],
-  perPage: number,
+async function renderProblemPage(
+  problems: SixWProblem[],
   pageTitle: string,
-  isAnswerKey: boolean,
+  perPage: number,
 ): Promise<HTMLCanvasElement> {
-  const landscape = perPage === 8;
-  const W = landscape ? 1123 : 794;
-  const H = landscape ? 794  : 1123;
-  const cols = perPage === 8 ? 4 : 2;
-  const rows = perPage / cols;
-  const pad = 32;
-  const gap = 12;
-  const cellW = Math.floor((W - pad * 2 - gap * (cols - 1)) / cols);
-  const cellH = Math.floor((H - pad * 2 - gap * (rows - 1) - 60) / rows);
+  const W = 794;
+  const H = 1123;
+  const cols = 2;
+  const rows = Math.ceil(problems.length / cols);
+  const pad = 26;
+  const colGap = 10;
+  const rowGap = 10;
+  const headerH = 60;
+
+  const totalGridH = H - pad * 2 - headerH - rowGap * (rows - 1);
+  const cellH = Math.floor(totalGridH / rows);
+  const cellW = Math.floor((W - pad * 2 - colGap) / cols);
+
+  const fs       = perPage <= 4 ? 22  : 19;  // 질문 폰트
+  const imgFixed = perPage <= 4 ? 330 : 215; // 이미지 고정 높이
+  const ansH     = perPage <= 4 ? 48  : 40;  // 답 쓰는 공간
 
   const dataUrls = await Promise.all(
-    problems.map(p => p.item.imageUrl ? toDataURL(p.item.imageUrl).catch(() => null) : Promise.resolve(null))
+    problems.map(p =>
+      p.imageUrl ? toDataURL(p.imageUrl).catch(() => null) : Promise.resolve(null)
+    )
   );
 
   const wrap = document.createElement('div');
@@ -151,118 +129,60 @@ async function renderPageToCanvas(
 
   // Header
   const header = document.createElement('div');
-  header.style.cssText = `display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:3px solid #e5e7eb;padding-bottom:8px;`;
-  header.innerHTML = `<span style="font-size:22px;font-weight:700;color:#333;">${pageTitle}</span><span style="font-size:14px;color:#aaa;">${isAnswerKey ? '정답지' : '문제지'}</span>`;
+  header.style.cssText = `display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;padding-bottom:8px;border-bottom:2.5px solid #d1d5db;height:${headerH - 20}px;`;
+  header.innerHTML = `
+    <span style="font-size:19px;font-weight:700;color:#111;">${pageTitle}</span>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <span style="font-size:12px;color:#555;">이름: <span style="display:inline-block;width:80px;border-bottom:1.5px solid #999;">&nbsp;</span></span>
+      <span style="font-size:12px;color:#555;">날짜: <span style="display:inline-block;width:64px;border-bottom:1.5px solid #999;">&nbsp;</span></span>
+    </div>
+  `;
   wrap.appendChild(header);
 
+  // Grid
   const grid = document.createElement('div');
-  grid.style.cssText = `display:grid;grid-template-columns:repeat(${cols},${cellW}px);grid-template-rows:repeat(${rows},${cellH}px);gap:${gap}px;`;
+  grid.style.cssText = `display:grid;grid-template-columns:${cellW}px ${cellW}px;row-gap:${rowGap}px;column-gap:${colGap}px;`;
 
   for (let i = 0; i < problems.length; i++) {
     const p = problems[i];
-    const cell = document.createElement('div');
-    cell.style.cssText = `width:${cellW}px;height:${cellH}px;border:2px solid #e5e7eb;border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;overflow:hidden;`;
 
-    // Number + deck label
+    const cell = document.createElement('div');
+    cell.style.cssText = `width:${cellW}px;height:${cellH}px;border:1.5px solid #d1d5db;border-radius:10px;padding:8px 10px 10px;background:#fff;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;`;
+
+    // ① 번호 + 질문
     const numRow = document.createElement('div');
-    numRow.style.cssText = `display:flex;align-items:center;gap:6px;width:100%;margin-bottom:6px;`;
-    numRow.innerHTML = `<span style="font-size:18px;font-weight:700;color:hsl(340,75%,55%);">${numberCircle(p.num)}</span><span style="font-size:11px;color:#999;">${p.item.deckName}</span>`;
+    numRow.style.cssText = `display:flex;align-items:flex-start;gap:6px;margin-bottom:14px;flex-shrink:0;`;
+    numRow.innerHTML = `
+      <span style="font-size:${fs + 1}px;font-weight:700;color:hsl(340,75%,55%);flex-shrink:0;line-height:1.4;">${numberCircle(p.num)}</span>
+      <span style="font-size:${fs}px;font-weight:700;color:#111;word-break:keep-all;line-height:1.4;">${p.question}</span>
+    `;
     cell.appendChild(numRow);
 
-    // Image
-    const imgH = Math.floor(cellH * 0.42);
+    // ② 이미지 (고정 높이)
     const imgWrap = document.createElement('div');
-    imgWrap.style.cssText = `width:100%;height:${imgH}px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-bottom:6px;`;
+    imgWrap.style.cssText = `width:100%;height:${imgFixed}px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-bottom:8px;`;
     if (dataUrls[i]) {
-      const img = document.createElement('img');
-      img.src = dataUrls[i]!;
-      const imgSize = Math.min(cellW - 20, imgH);
-      img.style.cssText = `width:${imgSize}px;height:${imgSize}px;object-fit:contain;border-radius:8px;`;
-      imgWrap.appendChild(img);
+      const imgEl = document.createElement('img');
+      imgEl.src = dataUrls[i]!;
+      imgEl.style.cssText = `max-width:${cellW - 24}px;max-height:${imgFixed}px;object-fit:contain;border-radius:6px;`;
+      imgWrap.appendChild(imgEl);
     } else {
-      imgWrap.style.cssText += 'border:1px dashed #ddd;border-radius:8px;background:#f9fafb;';
+      imgWrap.style.cssText += `background:#f3f4f6;border-radius:6px;`;
     }
     cell.appendChild(imgWrap);
 
-    // Content
-    const contentArea = document.createElement('div');
-    contentArea.style.cssText = `width:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-start;`;
-    const fontSize = perPage === 4 ? 16 : perPage === 6 ? 14 : 12;
+    // ③ 답 쓰는 공간
+    const ansWrap = document.createElement('div');
+    ansWrap.style.cssText = `width:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4px;min-height:${ansH}px;`;
+    const ansLabel = document.createElement('div');
+    ansLabel.style.cssText = `font-size:16px;color:#888;margin-bottom:4px;`;
+    ansLabel.textContent = '답:';
+    const ansLine = document.createElement('div');
+    ansLine.style.cssText = `width:100%;border-bottom:1.5px solid #999;height:24px;`;
+    ansWrap.appendChild(ansLabel);
+    ansWrap.appendChild(ansLine);
+    cell.appendChild(ansWrap);
 
-    if (isAnswerKey) {
-      const ans = document.createElement('p');
-      ans.textContent = p.item.fullSentence;
-      ans.style.cssText = `font-size:${fontSize}px;font-weight:700;text-align:center;color:#333;word-break:keep-all;`;
-      contentArea.appendChild(ans);
-    } else {
-      switch (p.type) {
-        case 'fill-blank': {
-          const sent = document.createElement('p');
-          sent.textContent = p.blankPartIndex !== undefined
-            ? renderWithBlank(p.item.parts, p.blankPartIndex)
-            : p.item.fullSentence;
-          sent.style.cssText = `font-size:${fontSize}px;font-weight:700;text-align:center;color:#333;word-break:keep-all;margin-bottom:6px;`;
-          contentArea.appendChild(sent);
-          const line = document.createElement('div');
-          line.style.cssText = `width:90%;height:1px;background:#aaa;margin:4px auto 0;`;
-          contentArea.appendChild(line);
-          break;
-        }
-        case 'copy': {
-          const sent = document.createElement('p');
-          sent.textContent = p.item.fullSentence;
-          sent.style.cssText = `font-size:${fontSize}px;font-weight:700;text-align:center;color:#ccc;word-break:keep-all;margin-bottom:4px;`;
-          contentArea.appendChild(sent);
-          const line = document.createElement('div');
-          line.style.cssText = `width:90%;height:1px;border-top:1px dashed #bbb;margin:4px auto 0;`;
-          contentArea.appendChild(line);
-          break;
-        }
-        case 'write': {
-          for (let li = 0; li < 2; li++) {
-            const line = document.createElement('div');
-            line.style.cssText = `width:90%;height:1px;border-top:1px dashed #bbb;margin:${li === 0 ? 4 : 12}px auto 0;`;
-            contentArea.appendChild(line);
-          }
-          break;
-        }
-        case 'multiple-choice': {
-          const sent = document.createElement('p');
-          sent.textContent = p.blankPartIndex !== undefined
-            ? renderWithBlank(p.item.parts, p.blankPartIndex)
-            : p.item.fullSentence;
-          sent.style.cssText = `font-size:${fontSize}px;font-weight:700;text-align:center;color:#333;word-break:keep-all;margin-bottom:4px;`;
-          contentArea.appendChild(sent);
-          const choiceGrid = document.createElement('div');
-          choiceGrid.style.cssText = `display:grid;grid-template-columns:1fr 1fr;gap:3px;`;
-          (p.choices ?? []).forEach((c, ci) => {
-            const choice = document.createElement('div');
-            choice.textContent = `${['①','②','③','④'][ci]} ${c}`;
-            choice.style.cssText = `font-size:${fontSize - 1}px;border:1px solid #ddd;border-radius:4px;padding:2px 4px;text-align:center;`;
-            choiceGrid.appendChild(choice);
-          });
-          contentArea.appendChild(choiceGrid);
-          break;
-        }
-        case '6w': {
-          (p.questions ?? []).forEach(q => {
-            const row = document.createElement('div');
-            row.style.cssText = `display:flex;align-items:center;gap:4px;margin-bottom:4px;`;
-            const qLabel = document.createElement('span');
-            qLabel.textContent = q.q;
-            qLabel.style.cssText = `font-size:${fontSize - 1}px;font-weight:700;color:hsl(340,75%,55%);white-space:nowrap;`;
-            const qLine = document.createElement('div');
-            qLine.style.cssText = `flex:1;height:1px;border-top:1px dashed #bbb;`;
-            row.appendChild(qLabel);
-            row.appendChild(qLine);
-            contentArea.appendChild(row);
-          });
-          break;
-        }
-      }
-    }
-
-    cell.appendChild(contentArea);
     grid.appendChild(cell);
   }
 
@@ -270,9 +190,62 @@ async function renderPageToCanvas(
   document.body.appendChild(wrap);
 
   try {
-    await Promise.all(Array.from(wrap.querySelectorAll('img')).map(img =>
-      img.complete ? Promise.resolve() : new Promise<void>(r => { img.onload = r; img.onerror = r; })
-    ));
+    await Promise.all(
+      Array.from(wrap.querySelectorAll('img')).map(img =>
+        img.complete ? Promise.resolve() : new Promise<void>(r => { img.onload = r; img.onerror = r; })
+      )
+    );
+    await document.fonts.ready;
+    return await html2canvas(wrap, { scale: 2, backgroundColor: '#fff', useCORS: true, allowTaint: true, logging: false });
+  } finally {
+    wrap.remove();
+  }
+}
+
+async function renderAnswerKeyPage(
+  problems: SixWProblem[],
+  pageTitle: string,
+): Promise<HTMLCanvasElement> {
+  const W = 794;
+  const H = 1123;
+  const pad = 40;
+
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `position:absolute;left:-99999px;top:0;width:${W}px;height:${H}px;background:#fff;padding:${pad}px;box-sizing:border-box;font-family:Jua,Noto Sans KR,sans-serif;`;
+
+  // Header
+  const header = document.createElement('div');
+  header.style.cssText = `display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;padding-bottom:10px;border-bottom:2.5px solid #d1d5db;`;
+  header.innerHTML = `
+    <span style="font-size:19px;font-weight:700;color:#111;">${pageTitle}</span>
+    <span style="font-size:13px;font-weight:700;color:hsl(340,75%,55%);">✔ 모범 답안</span>
+  `;
+  wrap.appendChild(header);
+
+  // 안내 문구
+  const hasHow = problems.some(p => p.wType === '어떻게');
+  const note = document.createElement('p');
+  note.textContent = hasHow
+    ? '※ 아이의 다양한 표현을 인정해 주세요. 특히 어떻게 문제의 답은 개인에 따라 달라질 수 있으니 모범답안으로만 활용해 주세요.'
+    : '※ 아이의 다양한 표현을 인정해 주세요. 아래는 모범 답안입니다.';
+  note.style.cssText = `font-size:12px;color:#888;margin:0 0 16px;`;
+  wrap.appendChild(note);
+
+  // Answer list — 3 columns
+  const grid = document.createElement('div');
+  grid.style.cssText = `display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;`;
+
+  for (const p of problems) {
+    const item = document.createElement('div');
+    item.style.cssText = `font-size:14px;color:#333;padding:6px 0;border-bottom:1px solid #e5e7eb;word-break:keep-all;`;
+    item.innerHTML = `<span style="font-weight:700;color:hsl(340,75%,55%);">${p.num}번</span>&nbsp;&nbsp;${p.answer}`;
+    grid.appendChild(item);
+  }
+
+  wrap.appendChild(grid);
+  document.body.appendChild(wrap);
+
+  try {
     await document.fonts.ready;
     return await html2canvas(wrap, { scale: 2, backgroundColor: '#fff', useCORS: true, allowTaint: true, logging: false });
   } finally {
@@ -284,24 +257,22 @@ async function renderPageToCanvas(
 
 export default function Worksheet() {
   const navigate = useNavigate();
-  const [selectedDecks, setSelectedDecks] = useState<DeckId[]>(ALL_DECK_IDS);
-  const [selectedTypes, setSelectedTypes] = useState<ProblemType[]>(['fill-blank']);
+  const [selectedTypes, setSelectedTypes] = useState<SixWType[]>([]);
   const [problemCount, setProblemCount] = useState(12);
-  const [perPage, setPerPage] = useState<4 | 6 | 8>(4);
-  const [problems, setProblems] = useState<WorksheetProblem[]>([]);
+  const [perPage, setPerPage] = useState<4 | 6>(6);
+  const [problems, setProblems] = useState<SixWProblem[]>([]);
   const [downloading, setDownloading] = useState(false);
   const [generated, setGenerated] = useState(false);
 
-  const toggleDeck = (id: DeckId) =>
-    setSelectedDecks(prev => prev.includes(id) ? prev.filter(d => d !== id) : [...prev, id]);
-
-  const toggleType = (id: ProblemType) =>
+  const toggleType = (id: SixWType) =>
     setSelectedTypes(prev => prev.includes(id) ? prev.filter(t => t !== id) : [...prev, id]);
 
+  const deleteProblem = (id: string) =>
+    setProblems(prev => prev.filter(p => p.id !== id).map((p, i) => ({ ...p, num: i + 1 })));
+
   const handleGenerate = () => {
-    if (!selectedDecks.length || !selectedTypes.length) return;
-    const p = generateProblems(problemCount, selectedTypes, selectedDecks);
-    setProblems(p);
+    if (!selectedTypes.length) return;
+    setProblems(generateSixWProblems(problemCount, selectedTypes));
     setGenerated(true);
   };
 
@@ -309,50 +280,36 @@ export default function Worksheet() {
     if (!problems.length) return;
     setDownloading(true);
     try {
-      const isLandscape = perPage === 8;
-      const orientation = isLandscape ? 'landscape' : 'portrait';
-      const pdf = new jsPDF({ orientation, unit: 'mm', format: 'a4', compress: true });
-      const pageW = isLandscape ? 297 : 210;
-      const pageH = isLandscape ? 210 : 297;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true });
+      const pageW = 210, pageH = 297;
 
-      // Chunk problems into pages
-      const chunks: WorksheetProblem[][] = [];
-      for (let i = 0; i < problems.length; i += perPage) {
-        chunks.push(problems.slice(i, i + perPage));
-      }
-      // Answer key pages (one page per perPage chunk)
-      const answerChunks: WorksheetProblem[][] = [];
-      for (let i = 0; i < problems.length; i += perPage) {
-        answerChunks.push(problems.slice(i, i + perPage));
-      }
+      const chunks: SixWProblem[][] = [];
+      for (let i = 0; i < problems.length; i += perPage) chunks.push(problems.slice(i, i + perPage));
 
-      const addPage = async (chunk: WorksheetProblem[], title: string, isKey: boolean, isFirst: boolean) => {
-        const canvas = await renderPageToCanvas(chunk, perPage, title, isKey);
-        if (!isFirst) pdf.addPage('a4', orientation);
+      const addCanvas = async (canvas: HTMLCanvasElement, isFirst: boolean) => {
+        if (!isFirst) pdf.addPage('a4', 'portrait');
         const ratio = canvas.width / canvas.height;
         let w = pageW, h = w / ratio;
         if (h > pageH - 6) { h = pageH - 6; w = h * ratio; }
         pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', (pageW - w) / 2, (pageH - h) / 2, w, h);
       };
 
-      // Problem pages
-      await addPage(chunks[0], '학습지 문제', false, true);
+      const title = '6하원칙 질문';
+      await addCanvas(await renderProblemPage(chunks[0], title, perPage), true);
       for (let i = 1; i < chunks.length; i++) {
-        await addPage(chunks[i], '학습지 문제', false, false);
+        await addCanvas(await renderProblemPage(chunks[i], title, perPage), false);
       }
-      // Answer key pages
-      for (let i = 0; i < answerChunks.length; i++) {
-        await addPage(answerChunks[i], '학습지 정답', true, false);
-      }
+      // Single compact answer key page
+      await addCanvas(await renderAnswerKeyPage(problems, title), false);
 
-      pdf.save('학습지.pdf');
+      const typeStr = selectedTypes.join('_');
+      pdf.save(`6하원칙_질문_${typeStr}.pdf`);
     } finally {
       setDownloading(false);
     }
   };
 
-  const cols = perPage === 8 ? 'grid-cols-4' : 'grid-cols-2';
-  const pageChunks: WorksheetProblem[][] = [];
+  const pageChunks: SixWProblem[][] = [];
   for (let i = 0; i < problems.length; i += perPage) pageChunks.push(problems.slice(i, i + perPage));
 
   return (
@@ -364,8 +321,8 @@ export default function Worksheet() {
             <Home className="w-5 h-5 text-primary" />
           </button>
           <div>
-            <h1 className="font-bold text-xl leading-tight">학습지 만들기 📄</h1>
-            <p className="text-xs text-muted-foreground">문제 유형과 덱을 선택해서 학습지를 만들어요</p>
+            <h1 className="font-bold text-xl leading-tight">6하원칙 질문 만들기 ❓</h1>
+            <p className="text-xs text-muted-foreground">누가·어디서·언제·왜·어떻게 질문으로 문장 이해력을 키워요</p>
           </div>
         </div>
       </header>
@@ -375,48 +332,27 @@ export default function Worksheet() {
         {/* Settings */}
         <div className="rounded-2xl border-2 border-primary/15 bg-card p-5 card-shadow space-y-5">
 
-          {/* Deck selection */}
+          {/* 6W type selection */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h2 className="font-bold text-base">덱 선택</h2>
+              <h2 className="font-bold text-base">질문 종류 선택</h2>
               <div className="flex gap-2">
-                <button onClick={() => setSelectedDecks(ALL_DECK_IDS)} className="text-xs text-primary font-bold hover:underline">전체 선택</button>
+                <button onClick={() => setSelectedTypes(SIX_W_TYPES.map(t => t.id))}
+                  className="text-xs text-primary font-bold hover:underline">전체</button>
                 <span className="text-muted-foreground">·</span>
-                <button onClick={() => setSelectedDecks([])} className="text-xs text-muted-foreground hover:underline">전체 해제</button>
+                <button onClick={() => setSelectedTypes([])}
+                  className="text-xs text-muted-foreground hover:underline">전체 해제</button>
               </div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {ALL_DECK_IDS.map(id => {
-                const info = DECK_INFO[id];
-                const on = selectedDecks.includes(id);
+            <div className="flex flex-wrap gap-2">
+              {SIX_W_TYPES.map(({ id, label, emoji }) => {
+                const on = selectedTypes.includes(id);
+                const ws = W_STYLE[id];
                 return (
-                  <button key={id} onClick={() => toggleDeck(id)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-left text-sm font-medium transition-all ${on ? 'border-primary bg-primary/10 text-primary' : 'border-muted bg-muted/30 text-muted-foreground'}`}>
-                    <span>{info.emoji}</span>
-                    <span className="truncate text-xs">{info.name}</span>
-                    {info.premium && <span className="ml-auto text-[10px] bg-amber-100 text-amber-600 px-1 rounded font-bold">P</span>}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Problem types */}
-          <div>
-            <h2 className="font-bold text-base mb-2">문제 유형 <span className="text-xs font-normal text-muted-foreground">(복수 선택 가능 — 순서대로 반복)</span></h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {PROBLEM_TYPES.map(pt => {
-                const on = selectedTypes.includes(pt.id);
-                return (
-                  <button key={pt.id} onClick={() => toggleType(pt.id)}
-                    className={`flex items-start gap-2 px-3 py-2 rounded-xl border-2 text-left transition-all ${on ? 'border-primary bg-primary/10' : 'border-muted bg-muted/30'}`}>
-                    <div className={`w-4 h-4 mt-0.5 rounded border-2 flex-shrink-0 flex items-center justify-center ${on ? 'border-primary bg-primary' : 'border-muted-foreground'}`}>
-                      {on && <span className="text-white text-[10px] font-bold">✓</span>}
-                    </div>
-                    <div>
-                      <p className={`text-sm font-bold ${on ? 'text-primary' : 'text-foreground'}`}>{pt.label}</p>
-                      <p className="text-xs text-muted-foreground">{pt.desc}</p>
-                    </div>
+                  <button key={id} onClick={() => toggleType(id)}
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl border-2 font-bold text-sm transition-all ${on ? `${ws.bg} ${ws.text} ${ws.border}` : 'border-muted bg-muted/30 text-muted-foreground'}`}>
+                    <span>{emoji}</span>
+                    {label}
                   </button>
                 );
               })}
@@ -431,26 +367,26 @@ export default function Worksheet() {
                 <button onClick={() => setProblemCount(c => Math.max(4, c - 4))}
                   className="w-8 h-8 rounded-xl border-2 font-bold text-lg flex items-center justify-center hover:bg-muted">−</button>
                 <span className="w-10 text-center font-bold text-lg">{problemCount}</span>
-                <button onClick={() => setProblemCount(c => Math.min(40, c + 4))}
+                <button onClick={() => setProblemCount(c => Math.min(60, c + 4))}
                   className="w-8 h-8 rounded-xl border-2 font-bold text-lg flex items-center justify-center hover:bg-muted">+</button>
               </div>
             </div>
             <div>
               <h2 className="font-bold text-base mb-2">페이지당 문제 수</h2>
               <div className="flex gap-2">
-                {PER_PAGE_OPTIONS.map(n => (
+                {([4, 6] as const).map(n => (
                   <button key={n} onClick={() => setPerPage(n)}
                     className={`px-4 py-2 rounded-xl border-2 font-bold text-sm transition-all ${perPage === n ? 'border-primary bg-primary/10 text-primary' : 'border-muted bg-muted/30 text-muted-foreground'}`}>
-                    {n}문제{n === 8 ? ' (가로)' : ''}
+                    {n}문제
                   </button>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Generate button */}
+          {/* Generate */}
           <button onClick={handleGenerate}
-            disabled={!selectedDecks.length || !selectedTypes.length}
+            disabled={!selectedTypes.length}
             className="w-full flex items-center justify-center gap-2 rounded-2xl bg-primary text-primary-foreground py-4 text-lg font-bold disabled:opacity-30 btn-puffy">
             <RefreshCw className="w-5 h-5" />
             문제 생성하기
@@ -461,7 +397,12 @@ export default function Worksheet() {
         {generated && problems.length > 0 && (
           <div className="rounded-2xl border-2 border-accent/20 bg-card p-5 card-shadow">
             <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-              <h2 className="font-bold text-lg">미리보기 <span className="text-sm font-normal text-muted-foreground">({problems.length}문제 · {pageChunks.length}페이지 + 정답지 {pageChunks.length}페이지)</span></h2>
+              <h2 className="font-bold text-lg">
+                미리보기
+                <span className="text-sm font-normal text-muted-foreground ml-2">
+                  {problems.length}문제 · 문제지 {pageChunks.length}p + 정답지 1p
+                </span>
+              </h2>
               {downloading ? (
                 <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-muted text-muted-foreground text-sm font-bold animate-pulse">
                   <Loader2 className="w-4 h-4 animate-spin" /> 생성 중...
@@ -483,17 +424,32 @@ export default function Worksheet() {
                     </span>
                     <div className="flex-1 border-t border-dashed border-muted-foreground/20" />
                   </div>
-                  <div className={`grid ${cols} gap-3`}>
-                    {chunk.map(p => (
-                      <ProblemCard key={p.id} problem={p} small={perPage === 8} />
-                    ))}
+                  {/* A4 세로 비율 컨테이너 */}
+                  <div className="w-full border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden"
+                    style={{ aspectRatio: '794 / 1123' }}>
+                    <div className="p-4 h-full flex flex-col box-border">
+                      {/* Page header */}
+                      <div className="flex items-center justify-between pb-2 mb-3 border-b-2 border-gray-200 flex-shrink-0">
+                        <span className="font-bold text-sm">6하원칙 질문</span>
+                        <div className="flex gap-4 text-xs text-gray-400">
+                          <span>이름: ___________</span>
+                          <span>날짜: _________</span>
+                        </div>
+                      </div>
+                      {/* Problem grid — rows fill remaining height */}
+                      <div className={`grid grid-cols-2 gap-3 flex-1 min-h-0 ${perPage === 4 ? 'grid-rows-2' : 'grid-rows-3'}`}>
+                        {chunk.map(p => (
+                          <ProblemCard key={p.id} problem={p} onDelete={() => deleteProblem(p.id)} perPage={perPage} />
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
 
             <p className="mt-4 text-xs text-muted-foreground text-center">
-              ※ PDF에는 문제지 {pageChunks.length}페이지 + 정답지 {pageChunks.length}페이지가 포함됩니다.
+              ※ PDF에는 문제지 {pageChunks.length}페이지 + 모범 답안 1페이지가 포함됩니다. 아이의 다양한 표현을 인정해 주세요.
             </p>
           </div>
         )}
