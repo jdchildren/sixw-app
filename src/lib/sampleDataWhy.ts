@@ -64,4 +64,18 @@ export const whyQuestions: CustomWQuestion[] = [
   { id: 'why-22', question: '양이 왜 빗자루를 가져와요?',    answer: '청소를 하려고',   imageUrl: purposeSheepCleanGetBroom },
   { id: 'why-23', question: '양이 왜 창문을 열어요?',        answer: '환기를 하려고',   imageUrl: purposeSheepVentilateOpenWindow },
   { id: 'why-24', question: '양이 왜 사과를 씻어요?',        answer: '사과를 먹으려고', imageUrl: purposeSheepEatAppleWashApple },
+
+  // ── 추가 ──
+  { id: 'why-25', question: '곰이 왜 약을 먹어요?',            answer: '아파서',                              imageUrl: '/images/when/언제약먹어요_아플때.png' },
+  { id: 'why-26', question: '곰이 왜 불을 꺼요?',              answer: '자려고',                              imageUrl: '/images/why/왜불을꺼요_자려고.png' },
+  { id: 'why-27', question: '곰이 왜 꽃바구니를 만들어요?',    answer: '아픈 친구한테 선물하려고 / 병문안 가려고', imageUrl: '/images/why/꽃바구니를_왜만들어요.png' },
+  { id: 'why-28', question: '토끼가 왜 물을 마셔요?',          answer: '목이 말라서',                         imageUrl: '/images/why/왜물마셔요.png' },
+  { id: 'why-29', question: '여우가 왜 선물을 포장해요?',       answer: '생일 선물을 주려고',                  imageUrl: '/images/why/왜선물포장해요.png' },
+  { id: 'why-30', question: '여우가 왜 소리를 질러요?',         answer: '벌레가 무서워서',                     imageUrl: '/images/why/왜소리질러요_벌레놀라서.png' },
+  { id: 'why-31', question: '양이 왜 양산을 써요?',             answer: '햇빛이 뜨거워서',                     imageUrl: '/images/why/왜양산써요.png' },
+  { id: 'why-32', question: '곰이 왜 장갑을 끼고 목도리를 해요?', answer: '추워서',                            imageUrl: '/images/why/왜장갑껴요목도리해요.png' },
+  { id: 'why-33', question: '곰이 왜 준비운동을 해요?',         answer: '수영하려고',                          imageUrl: '/images/why/왜준비운동해요.png' },
+  { id: 'why-34', question: '양이 왜 컴퓨터를 켜요?',           answer: '게임을 하려고',                       imageUrl: '/images/why/왜컴퓨터켜요게임하려고.png' },
+  { id: 'why-35', question: '토끼가 왜 뛰어요?',               answer: '친구가 기다려서 / 약속시간에 늦어서',  imageUrl: '/images/why/왜뛰어요친구가기다려서.png' },
+  { id: 'why-36', question: '곰이 왜 저금해요?',               answer: '로봇을 사려고',                       imageUrl: '/images/why/왜저금해요로봇사려고.png' },
 ];
